@@ -816,7 +816,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
         <div class="order-field" style="grid-column:1/-1">
           <label class="order-label" for="ordCoupon">할인 쿠폰 (선택)</label>
           <div style="display:flex;gap:8px;align-items:center">
-            <input type="text" class="order-inp" id="ordCoupon" style="flex:1" placeholder="쿠폰 번호만 입력 (예: AUBE2027)">
+            <input type="text" class="order-inp" id="ordCoupon" style="flex:1" placeholder="쿠폰 번호만 입력">
             <button type="button" id="ordCouponBtn" class="btn btn-dark" style="padding:10px 16px;font-size:12.5px;white-space:nowrap">적용</button>
           </div>
           <span id="ordCouponMsg" style="font-size:12px;color:#B86B7E;font-weight:600;display:none"></span>
@@ -899,7 +899,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
   function loadCart(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)||"[]")||[]; }catch(e){ return []; } }
   function saveCart(items){ try{ localStorage.setItem(CART_KEY, JSON.stringify(items)); }catch(e){} }
 
-  var VALID_COUPONS = { "AUBE2027": 1000 };
+  var VALID_COUPONS = (new Date().getFullYear() <= 2026) ? { "221005050005": 1000 } : {};
   var appliedCoupon = { code:"", amount:0 };
   function hasResProd(items){
     return items.some(function(it){
