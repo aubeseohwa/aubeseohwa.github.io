@@ -615,9 +615,9 @@ br.m-br-m{display:none}
 .m-reel-stage.is-l2{background:var(--accent-soft);border-color:var(--accent-line)}
 .m-reel-stage.is-l3{background:var(--ink);border-color:var(--ink);color:#fff}
 @media(min-width:700px){
-  .m-reel-samples{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 12px}
-  .m-reel-samples .m-reel-badge{left:6px;right:6px;bottom:7px;padding:6px 4px;font-size:9px}
-  .m-reel-samples .m-reel-caption{font-size:11.5px;letter-spacing:.02em}
+  .m-reel-samples{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+  .m-reel-samples .m-reel-badge{left:10px;right:10px;bottom:10px;padding:7px 8px;font-size:11px}
+  .m-reel-samples .m-reel-caption{font-size:12px;letter-spacing:.02em}
   .m-reel-filter{font-size:11px;padding:4px 11px 3px}
   .m-reel-stage{font-size:10px}
 }
@@ -1173,11 +1173,12 @@ br.m-br-m{display:none}
   var PRODUCTS = [
     {
       id:"composite-work", cat:"Photo", name:"합성 작업", img:"assets/product-composite-work.jpg",
+      noCopyNotice:true,
       badges:[{t:"상담 문의",c:""}],
       price:"₩5,000", priceNote:"난이도별 상이 · 상담 문의",
       composition:"JPG 파일",
       summary:"인물·배경 경계와 색감을 맞춰 자연스러운 화면을 만드는 작업 및 상품입니다.",
-      desc:"사진 합성 작업을 단독으로 진행해 드립니다.\n작업 난이도에 따라 1단계 · 2단계 · 3단계로 나뉘며, 단계별 기준과 가격은 아래 난이도별 가격표에서 확인하실 수 있습니다.",
+      desc:"사진 합성 작업만 단독으로 진행해 드립니다.\n난이도에 따라 1·2·3단계로 나뉘며,\n아래 가격표에서 단계별 기준을 확인하실 수 있습니다.",
       info:[["작업 소요 시간","평균 3~5일 이내 (주말 및 공휴일 제외)"]],
       priceTable:[["1단계","5,000원~ — 배경이 단색이고 확대컷이 아닌 난이도가 쉬운 작업"],["2단계","10,000원~ — 중간 난이도 합성 작업"],["3단계","30,000원~ — 확대컷 등 난이도가 높은 작업"]],
       included:[["개인 보정","미진행 (합성 작업만 단독 진행)"]],
@@ -1535,7 +1536,7 @@ br.m-br-m{display:none}
       price:"₩20,000", deposit:"₩10,000", w:1024, h:576,
       composition:"jpg 이미지 파일 · CMYK (옵션별 선택)", img:"assets/product-wedding-poster-collage.jpg",
       summary:"식장 안내, SNS 공유, 인테리어 소장용으로 활용할 수 있는 고해상도 디지털 이미지 포스터입니다.",
-      desc:"‘웨딩 포스터’란? 웨딩 및 스냅 사진으로 제작하는 영화 같은 포스터입니다. 예식장 포토홀이나 신혼집 인테리어로 활용하시면 좋아요!\n디자인은 식전영상 ‘프리미엄’ 버전과 동일합니다.",
+      desc:"‘웨딩 포스터’란? 웨딩 및 스냅 사진으로 제작하는 영화 같은 포스터입니다.\n예식장 포토홀이나 신혼집 인테리어로 활용하시면 좋아요!\n디자인은 식전영상 ‘프리미엄’ 버전과 동일합니다.",
       info:[["필요한 파일 개수","옵션에 따라 1~2장"],["기본 사이즈","A2 사이즈 (420*594)"]],
       included:[["수정 횟수","1회"],["합성 작업·워터마크 제거","선택 옵션 기준 1~2장"]],
       priceTableTitle:"옵션별 가격 안내",
@@ -1757,15 +1758,17 @@ br.m-br-m{display:none}
   function reelSamplesBlock(list){
     var counts = { "1단계": 0, "2단계": 0, "3단계": 0 };
     list.forEach(function(r){ if(Object.prototype.hasOwnProperty.call(counts, r.stage)) counts[r.stage]++; });
+    var defaultStage = REEL_STAGE_META[0].key;
     var filters = '<div class="m-reel-filters" role="group" aria-label="합성 난이도별 비포·애프터 릴스 필터">'
-      + '<button class="m-reel-filter" type="button" data-reel-stage="all" aria-pressed="true">전체 ('+list.length+')</button>'
       + REEL_STAGE_META.map(function(m){
-          return '<button class="m-reel-filter" type="button" data-reel-stage="'+esc(m.key)+'" aria-pressed="false">'+esc(m.key+' · '+m.price+' ('+counts[m.key]+')')+'</button>';
+          var pressed = (m.key === defaultStage) ? "true" : "false";
+          return '<button class="m-reel-filter" type="button" data-reel-stage="'+esc(m.key)+'" aria-pressed="'+pressed+'">'+esc(m.key+' · '+m.price+' ('+counts[m.key]+')')+'</button>';
         }).join('')
       + '</div>';
     var cards = list.map(function(r){
       var stageCls = r.stage === "2단계" ? ' is-l2' : (r.stage === "3단계" ? ' is-l3' : '');
-      return '<figure class="m-reel m-reel-sample" data-stage="'+esc(r.stage||'')+'"><a class="m-reel-link" href="'+esc(r.href)+'" target="_blank" rel="noopener" aria-label="'+esc(r.label+' 비포·애프터 릴스 보기')+'">'
+      var hiddenAttr = (r.stage !== defaultStage) ? ' hidden' : '';
+      return '<figure class="m-reel m-reel-sample" data-stage="'+esc(r.stage||'')+'"'+hiddenAttr+'><a class="m-reel-link" href="'+esc(r.href)+'" target="_blank" rel="noopener" aria-label="'+esc(r.label+' 비포·애프터 릴스 보기')+'">'
         + (r.img ? '<img src="'+r.img+'" alt="'+esc(r.alt||r.label)+'" width="360" height="640" loading="lazy" decoding="async">' : '')
         + '<span class="m-reel-badge">비포·애프터 릴스 보기 <span aria-hidden="true">↗</span></span></a>'
         + '<figcaption class="m-reel-caption">'
@@ -2105,7 +2108,7 @@ br.m-br-m{display:none}
     if(p.faq && p.faq.items && p.faq.items.length){ html += faqBlock(p.faq); }
     if(p.levels && p.levels.length){ html += '<div class="m-block"><h4>작업 레벨별 제공 범위 (1·2·3레벨)</h4>'+levelTable(p)+'</div>'; }
     /* 디자인 카피 경고 박스는 자체 창작 안내(craftGuide) 유무와 관계없이 모든 판매 상품에서 가이드 뒤 · 꼭 확인해 주세요 앞에 동일하게 표시 (축가영상은 craftGuide의 경고 문구를 그대로 사용) */
-    if(!p.soon && !p.hidden){ html += craftWarnBox((p.craftGuide && (p.craftGuide.warn || p.craftGuide.warnTitle)) ? p.craftGuide : CRAFT_WARN, true); }
+    if(!p.soon && !p.hidden && !p.noCopyNotice){ html += craftWarnBox((p.craftGuide && (p.craftGuide.warn || p.craftGuide.warnTitle)) ? p.craftGuide : CRAFT_WARN, true); }
     if(p.id.indexOf("prewedding-film-") === 0 || p.id === "premium-film"){
       html += '<div class="m-block"><h4>예약일별 자료 전달 기한 확인</h4>'
         + '<p class="m-gallery-lead">1차 편집본 수령 희망일을 선택하면 자료(사진·음원) 전달 마감 기한을 바로 확인할 수 있어요.</p>'
