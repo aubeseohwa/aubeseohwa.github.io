@@ -243,7 +243,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
 .products{display:grid;grid-template-columns:1fr;gap:20px}
 @media(min-width:720px){.products{grid-template-columns:repeat(2,1fr);gap:26px}}
-.p-card{background:#fff;border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease;box-shadow:0 14px 40px -36px rgba(120,110,105,.28)}
+.p-card{background:#fff;border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;cursor:pointer;transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease;box-shadow:0 14px 40px -36px rgba(120,110,105,.28)}
 .p-card:hover{border-color:#CFC8C3;transform:translateY(-2px);box-shadow:0 20px 44px -32px rgba(120,110,105,.32)}
 .p-thumb{position:relative;aspect-ratio:16/9;background:#FAF8F7;overflow:hidden}
 .p-thumb img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;transition:transform 1.1s cubic-bezier(.2,.6,.2,1)}
@@ -1762,7 +1762,7 @@ br.m-br-m{display:none}
     var filters = '<div class="m-reel-filters" role="group" aria-label="합성 난이도별 비포·애프터 릴스 필터">'
       + REEL_STAGE_META.map(function(m){
           var pressed = (m.key === defaultStage) ? "true" : "false";
-          return '<button class="m-reel-filter" type="button" data-reel-stage="'+esc(m.key)+'" aria-pressed="'+pressed+'">'+esc(m.key+' · '+m.price+' ('+counts[m.key]+')')+'</button>';
+          return '<button class="m-reel-filter" type="button" data-reel-stage="'+esc(m.key)+'" aria-pressed="'+pressed+'">'+esc(m.key+' · '+m.price)+'</button>';
         }).join('')
       + '</div>';
     var cards = list.map(function(r){
@@ -2223,8 +2223,8 @@ br.m-br-m{display:none}
     }
   }
   grid.addEventListener("click", function(e){
-    var btn = e.target.closest("[data-open]");
-    if(btn) openProduct(btn.getAttribute("data-open"));
+    var card = e.target.closest(".p-card[data-id]");
+    if(card) openProduct(card.getAttribute("data-id"));
   });
   modal.addEventListener("click", function(e){
     if(e.target === modal || e.target.closest("[data-close]")) closeModal();
