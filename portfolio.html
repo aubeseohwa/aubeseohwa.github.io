@@ -122,6 +122,18 @@ section[id],#notice,#process{scroll-margin-top:calc(var(--hd-h) + 8px)}
 .dl-main{font-family:var(--ko);font-weight:400;font-size:14.5px;line-height:1.5;letter-spacing:.28em;color:var(--ink)}
 .dl-sub{margin-top:2px;font-family:var(--en);font-weight:600;font-size:9px;line-height:1.3;letter-spacing:.26em;text-transform:uppercase;color:#A39D98}
 .dl-chev{width:15px;height:15px;flex:none;color:#B5AEA9}
+.drawer-group{border-bottom:1px solid var(--line);position:relative}
+.drawer-group-head{display:flex;align-items:stretch;justify-content:space-between;min-height:66px;padding:0 12px 0 24px;transition:background .15s ease}
+.drawer-group-head:hover{background:#FAF8F7}
+.drawer-group-head .drawer-link{flex:1;min-height:66px;padding:0;border-bottom:0;background:transparent!important}
+.dl-tog{flex:none;width:44px;display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;color:#B5AEA9;cursor:pointer;padding:0}
+.dl-tog:hover{color:var(--ink)}
+.dl-tog .dl-chev{transition:transform .2s ease}
+.dl-tog[aria-expanded="true"] .dl-chev{transform:rotate(90deg);color:var(--ink)}
+.drawer-sub{display:flex;flex-direction:column;padding:2px 24px 12px 32px;gap:2px;background:#FAF8F7}
+.drawer-sub[hidden]{display:none}
+.drawer-sub a{display:block;padding:7px 0;font-family:var(--ko);font-size:12.5px;line-height:1.5;letter-spacing:.08em;color:var(--sub);transition:color .15s ease}
+.drawer-sub a:hover{color:var(--ink)}
 .drawer-foot{margin-top:auto;padding:36px 24px 0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:11px;line-height:1.7;letter-spacing:.03em;color:var(--sub)}
 .drawer-foot .df-handle{font-family:var(--ko);font-weight:700;font-size:13.5px;letter-spacing:.02em;color:var(--accent)}
 .drawer-foot .df-hours{display:flex;flex-direction:column;gap:2px;font-size:11px;line-height:1.7;letter-spacing:.03em;color:var(--sub)}
@@ -549,14 +561,83 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 <!-- ══════════ DRAWER ══════════ -->
 <div class="scrim" id="scrim" aria-hidden="true"></div>
 <aside class="drawer" id="drawer" aria-hidden="true" aria-label="메뉴" role="dialog" aria-modal="true">
-<nav class="drawer-nav" aria-label="주요 메뉴">
-    <a class="drawer-link" href="index.html"><span class="dl-main">[ HOME ]</span></a>
-    <a class="drawer-link" href="announcement.html"><span class="dl-txt"><span class="dl-main">공지</span><span class="dl-sub">Announcement</span></span><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5 L8 10.5 L13.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a class="drawer-link" href="notice.html"><span class="dl-txt"><span class="dl-main">유의사항</span><span class="dl-sub">Notice</span></span><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5 L8 10.5 L13.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a class="drawer-link" href="products.html"><span class="dl-txt"><span class="dl-main">상품 소개</span><span class="dl-sub">Products</span></span><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5 L8 10.5 L13.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a class="drawer-link is-home" href="portfolio.html" aria-current="page"><span class="dl-txt"><span class="dl-main">샘플 확인</span><span class="dl-sub">Portfolio</span></span><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5 L8 10.5 L13.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a class="drawer-link" href="reviews.html"><span class="dl-txt"><span class="dl-main">리뷰 확인</span><span class="dl-sub">Reviews</span></span><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5 L8 10.5 L13.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a class="drawer-link" href="faq.html"><span class="dl-txt"><span class="dl-main">FAQ</span><span class="dl-sub">Q&amp;A</span></span><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5 L8 10.5 L13.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <nav class="drawer-nav" aria-label="주요 메뉴">
+    <a class="drawer-link is-home" href="index.html"><span class="dl-main">[ HOME ]</span></a>
+    <div class="drawer-group">
+      <div class="drawer-group-head">
+        <a class="drawer-link" href="announcement.html"><span class="dl-txt"><span class="dl-main">공지</span><span class="dl-sub">Announcement</span></span></a>
+        <button type="button" class="dl-tog" aria-expanded="false" aria-label="공지 하위 메뉴"><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 2.5 L11 8 L5.5 13.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="drawer-sub" hidden>
+        <a href="announcement.html">전체 보기</a>
+        <a href="announcement.html#about">스튜디오 소개</a>
+        <a href="announcement.html#booking">예약 현황 · 상담 시간</a>
+      </div>
+    </div>
+    <div class="drawer-group">
+      <div class="drawer-group-head">
+        <a class="drawer-link" href="notice.html"><span class="dl-txt"><span class="dl-main">유의사항</span><span class="dl-sub">Notice</span></span></a>
+        <button type="button" class="dl-tog" aria-expanded="false" aria-label="유의사항 하위 메뉴"><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 2.5 L11 8 L5.5 13.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="drawer-sub" hidden>
+        <a href="notice.html">전체 보기</a>
+        <a href="notice.html#scope">작업 내용 및 범위</a>
+        <a href="notice.html#process">주문 방법 6단계</a>
+        <a href="notice.html#schedule-calc">자료 전달 캘린더</a>
+        <a href="notice.html#caution">주의사항 · 환불</a>
+      </div>
+    </div>
+    <div class="drawer-group">
+      <div class="drawer-group-head">
+        <a class="drawer-link" href="products.html"><span class="dl-txt"><span class="dl-main">상품 소개</span><span class="dl-sub">Products</span></span></a>
+        <button type="button" class="dl-tog" aria-expanded="false" aria-label="상품 소개 하위 메뉴"><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 2.5 L11 8 L5.5 13.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="drawer-sub" hidden>
+        <a href="products.html">전체 보기</a>
+        <a href="products.html?cat=Photo">Photo</a>
+        <a href="products.html?cat=Propose">Propose</a>
+        <a href="products.html?cat=Wedding">Wedding</a>
+        <a href="products.html?cat=Present">Present</a>
+        <a href="products.html?cat=Baby">Baby</a>
+      </div>
+    </div>
+    <div class="drawer-group">
+      <div class="drawer-group-head">
+        <a class="drawer-link" href="portfolio.html" aria-current="page"><span class="dl-txt"><span class="dl-main">샘플 확인</span><span class="dl-sub">Portfolio</span></span></a>
+        <button type="button" class="dl-tog" aria-expanded="false" aria-label="샘플 확인 하위 메뉴"><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 2.5 L11 8 L5.5 13.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="drawer-sub" hidden>
+        <a href="portfolio.html">식전영상</a>
+        <a href="portfolio.html?cat=영상포스터">영상 포스터</a>
+      </div>
+    </div>
+    <div class="drawer-group">
+      <div class="drawer-group-head">
+        <a class="drawer-link" href="reviews.html"><span class="dl-txt"><span class="dl-main">리뷰 확인</span><span class="dl-sub">Reviews</span></span></a>
+        <button type="button" class="dl-tog" aria-expanded="false" aria-label="리뷰 확인 하위 메뉴"><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 2.5 L11 8 L5.5 13.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="drawer-sub" hidden>
+        <a href="reviews.html">전체 보기</a>
+        <a href="reviews.html?tag=식전%20영상">식전 영상</a>
+        <a href="reviews.html?tag=영상%20포스터">영상 포스터</a>
+        <a href="reviews.html?tag=웨딩%20포스터">웨딩 포스터</a>
+        <a href="reviews.html?tag=땡큐%20카드">땡큐 카드</a>
+      </div>
+    </div>
+    <div class="drawer-group">
+      <div class="drawer-group-head">
+        <a class="drawer-link" href="faq.html"><span class="dl-txt"><span class="dl-main">FAQ</span><span class="dl-sub">Q&amp;A</span></span></a>
+        <button type="button" class="dl-tog" aria-expanded="false" aria-label="FAQ 하위 메뉴"><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 2.5 L11 8 L5.5 13.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="drawer-sub" hidden>
+        <a href="faq.html">전체 보기</a>
+        <a href="faq.html?cat=예약%20관련">예약 관련</a>
+        <a href="faq.html?cat=결제%20관련">결제 관련</a>
+        <a href="faq.html?cat=파일%20관련">파일 관련</a>
+        <a href="faq.html?cat=제작%20관련">제작 관련</a>
+        <a href="faq.html?cat=수정%20관련">수정 관련</a>
+      </div>
+    </div>
   </nav>
   <div class="drawer-foot">
     <div class="df-handle">@aube.seohwa</div>
@@ -661,6 +742,16 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
   }
 
   menuBtn.addEventListener("click", function(){ setDrawer(true); });
+  drawer.addEventListener("click", function(e){
+    var tog = e.target.closest ? e.target.closest("button.dl-tog") : null;
+    if(!tog) return;
+    var grp = tog.closest(".drawer-group");
+    var sub = grp ? grp.querySelector(".drawer-sub") : null;
+    if(!sub) return;
+    var open = !sub.hidden;
+    sub.hidden = open;
+    tog.setAttribute("aria-expanded", open ? "false" : "true");
+  });
   drawerClose.addEventListener("click", function(){ setDrawer(false); });
   scrim.addEventListener("click", function(){ setDrawer(false); });
   document.addEventListener("keydown", function(e){
@@ -1504,5 +1595,6 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     if(el){ el.textContent = y > 2024 ? "2024–" + y : "2024"; }
   })();
 </script>
+<script>(function(){var c=new URLSearchParams(location.search).get("cat");if(!c)return;var b=document.querySelector('.chip[data-cat="'+c+'"]');if(b)b.click();})();</script>
 </body>
 </html>
