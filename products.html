@@ -280,13 +280,13 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 .p-actions .more:hover i{transform:translate(3px,-1px)}
 /* ── Coming soon cards (white flower placeholder) ── */
 .p-thumb.is-soon{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#FFFFFF}
-.p-thumb.is-soon img.ph-flower{width:auto;height:62%;max-width:58%;object-fit:contain;object-position:center;filter:drop-shadow(0 9px 13px rgba(140,118,122,.24));transition:transform 1.1s cubic-bezier(.2,.6,.2,1)}
+.p-thumb.is-soon img.ph-flower{width:auto;height:44%;max-width:42%;object-fit:contain;object-position:center;filter:drop-shadow(0 9px 13px rgba(140,118,122,.24));transition:transform 1.1s cubic-bezier(.2,.6,.2,1)}
 .p-card:hover .p-thumb.is-soon img.ph-flower{transform:scale(1.04)}
 .ph-soon-label{font-family:var(--ko);font-weight:400;font-size:11.5px;line-height:1.5;letter-spacing:.18em;color:var(--sub)}
 .p-price.is-soon{font-family:var(--ko);font-weight:400;font-size:15px;letter-spacing:.05em;color:var(--sub)}
 .p-price.is-soon small{margin-left:8px;font-size:11.5px}
 .m-soon-banner{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:16/9;border-bottom:1px solid var(--line);overflow:hidden;background:#FFFFFF}
-.m-soon-banner img.ph-flower{width:auto;height:64%;max-width:56%;object-fit:contain;filter:drop-shadow(0 9px 13px rgba(140,118,122,.24))}
+.m-soon-banner img.ph-flower{width:auto;height:44%;max-width:42%;object-fit:contain;filter:drop-shadow(0 9px 13px rgba(140,118,122,.24))}
 .m-soon-banner .ph-soon-label{font-size:10.5px;letter-spacing:.16em}
 .m-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .product-hidden{display:none!important}
@@ -2171,9 +2171,8 @@ br.m-br-m{display:none}
       var adjusted = ymd(end2w) !== ymd(raw2w), bookedOut = Boolean(URGENT_DATES[ymd(selected)]), expired = end2w < today;
       var h = ''
         + '<div class="cal-res-row"><span>1차 편집본 수령 희망일</span><strong>' + fmtKo(selected) + '</strong></div>'
-        + '<div class="cal-res-row"><span>자료 전달 권장 기간</span><strong>' + fmtKo(start3w) + ' ~ ' + fmtKo(end2w) + '</strong></div>'
         + '<div class="cal-res-row"><span>최종 자료 전달 마감</span><strong class="accent">' + fmtKo(end2w) + ' 오전 9시까지</strong></div>'
-        + '<p class="cal-res-note">• 본 계산기는 <b>식전영상(평균 소요 기간 2~3주)</b> 기준입니다.<br>• 모든 자료(사진·음원·가사 해석본 등)는 <b>평일(월·화·목·금) 오전 9시</b>까지 전달해 주셔야 당일 접수로 확인됩니다.<br>• 일반 예약으로 진행하더라도 안내된 기한 내 자료 전달이 지연될 경우, 일정에 따라 <b>긴급 제작(추가 비용 발생)으로 전환</b>될 수 있습니다.'
+        + '<p class="cal-res-note">• 본 계산기는 <b>식전영상(평균 소요 기간 2~3주)</b> 기준입니다.<br>• 모든 자료(사진·음원·가사 해석본 등)는 <b>나눠서 전달하실 수 없으며</b>, 위 마감일 <b>평일(월·화·목·금) 오전 9시까지 한꺼번에</b> 모두 전달해 주셔야 당일 접수로 확인됩니다.<br>• 일반 예약으로 진행하더라도 안내된 기한 내 자료 전달이 지연될 경우, 일정에 따라 <b>긴급 제작(추가 비용 발생)으로 전환</b>될 수 있습니다.'
         + (adjusted ? '<br>• 2주 전 날짜가 휴무일(수·주말·공휴일)에 해당해 직전 영업일로 자동 조정되었습니다.' : '') + '</p>';
       if(bookedOut){
         h = '<div class="cal-res-warn"><b>⚡ 긴급 제작만 가능한 일정이에요</b><br>선택하신 날짜는 일반 예약 슬롯이 마감되어 긴급 제작으로만 진행 가능합니다.<br>긴급 제작 가능 여부 및 추가 비용은 카카오톡 채널로 먼저 문의해 주세요.</div>' + h;
