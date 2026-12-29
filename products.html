@@ -2233,7 +2233,9 @@ br.m-br-m{display:none}
         + AUDIO_OPTIONS.map(function(a, idx){
             return '<option value="'+idx+'">'+esc(a.label)+'</option>';
           }).join('')
-        + '</select></div>';
+        + '</select>'
+        + '<p style="margin:6px 0 0;font-size:11.5px;color:var(--pink);line-height:1.5">※ 3분 30초 초과 시 1절→2절 하이라이트 연결 편집(+10,000원)이 가능하며, 원곡 풀버전·2곡 연결은 사전 문의 부탁드립니다.</p>'
+        + '</div>';
     }
     out += '<div class="m-links">'
       + (cartOpts ? '<button type="button" class="btn btn-dark" data-add-cart="'+esc(p.id)+'">🛒 견적함에 담기</button>' : '')

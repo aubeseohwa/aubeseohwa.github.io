@@ -575,7 +575,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
   function openHomeModal(id){
     var frame = getFrame();
     if(!frame){ location.href = "products.html?product=" + encodeURIComponent(id); return; }
-    var targetUrl = "products.html?product=" + encodeURIComponent(id) + "&embed=1";
+    var targetUrl = "products.html?product=" + encodeURIComponent(id) + "&embed=1&v=20261229a";
     try {
       if(frame.contentWindow && frame.contentWindow.location){
         frame.contentWindow.location.replace(targetUrl);
