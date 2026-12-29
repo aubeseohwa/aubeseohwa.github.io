@@ -754,7 +754,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
           <input type="text" class="order-inp" id="ordWedDate" inputmode="numeric" maxlength="8" placeholder="예: 270515">
         </div>
         <div class="order-field">
-          <label class="order-label" for="ordWishDate">1차 수령 희망일 (필수 · 6자리)</label>
+          <label class="order-label" for="ordWishDate">1차 편집본 수령일(예약 날짜) (필수 · 6자리)</label>
           <input type="text" class="order-inp" id="ordWishDate" inputmode="numeric" maxlength="8" placeholder="예: 270215">
         </div>
         <div class="order-field">
@@ -766,6 +766,10 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
           <input type="text" class="order-inp" id="ordCash" inputmode="numeric" placeholder="휴대폰 또는 사업자번호">
           <label class="order-check-inline"><input type="checkbox" id="ordCashNone"> 현금영수증 미신청</label>
         </div>
+      </div>
+            <div class="order-field" style="margin-top:10px">
+        <label class="order-label" for="ordMemo">그 외 요청사항 (선택)</label>
+        <textarea class="order-inp" id="ordMemo" rows="3" placeholder="강조하고 싶은 내용이나 별도 전달사항이 있다면 적어주세요."></textarea>
       </div>
       <div class="order-status" id="ordDateStatus" hidden></div>
     </div>
@@ -967,7 +971,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     lines.push("신랑 : "+groom);
     lines.push("신부 : "+bride);
     lines.push("예식일 : "+wed);
-    lines.push("1차 수령 희망일 : "+wish);
+    lines.push("1차 편집본 수령일(예약일) : "+wish);
     if(ev&&!ev.invalid){
       if(ev.filmDead&&ev.shortDead){
         lines.push("자료 마감(식전) : "+shortKo(ev.filmDead)+" 오전 9시");
@@ -977,6 +981,8 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     }
     lines.push("입금자명 : "+dep);
     lines.push("현금영수증 : "+cash);
+    var memo=document.getElementById("ordMemo").value.trim();
+    if(memo) lines.push("요청사항 : "+memo);
     lines.push("");
     lines.push("■ 선택 상품 ("+items.length+"건)");
     items.forEach(function(it,idx){
@@ -1009,6 +1015,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     } else { msg.textContent=txt; msg.hidden=false; }
   });
 
+  try{ var sw=localStorage.getItem("aube_estimate_wishdate_v1")||""; if(sw) wishEl.value=sw; }catch(e){}
   renderOrder();
 })();
 </script>

@@ -2755,6 +2755,11 @@ br.m-br-m{display:none}
   }
   function openCartModal(){
     renderCartModal();
+    try{
+      var savedW = localStorage.getItem("aube_estimate_wishdate_v1") || "";
+      var dInp = document.getElementById("cartDateInput");
+      if(dInp && savedW){ dInp.value = savedW; updateCartDateStatus(); }
+    }catch(err){}
     if(typeof cartModal.showModal === "function"){ cartModal.showModal(); }
     else { cartModal.setAttribute("open",""); }
   }
@@ -2811,7 +2816,7 @@ br.m-br-m{display:none}
       if(digits.length > 4){ formatted = digits.slice(0,2) + "-" + digits.slice(2,4) + "-" + digits.slice(4); }
       else if(digits.length > 2){ formatted = digits.slice(0,2) + "-" + digits.slice(2); }
       e.target.value = formatted;
-      if(e.target.id === "cartDateInput") updateCartDateStatus();
+      if(e.target.id === "cartDateInput"){ try{ localStorage.setItem("aube_estimate_wishdate_v1", e.target.value); }catch(err){} updateCartDateStatus(); }
     } else if(e.target && e.target.id === "cartPhoneInput"){
       var pd = e.target.value.replace(/\D/g, "").slice(0, 11);
       if(pd.length > 7) e.target.value = pd.slice(0,3)+"-"+pd.slice(3,7)+"-"+pd.slice(7);
