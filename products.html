@@ -2320,6 +2320,7 @@ br.m-br-m{display:none}
       "2027-01-12":"일반 예약 마감","2027-01-18":"일반 예약 마감",
       "2027-02-05":"일반 예약 마감","2027-03-04":"일반 예약 마감"
     };
+    function isBookedOut(k){ return Boolean(URGENT_DATES[k]) || (k >= "2027-01-06" && k <= "2027-01-18"); }
     var WDAYS = ["일","월","화","수","목","금","토"];
     function pad(n){ return n < 10 ? "0" + n : String(n); }
     function ymd(d){ return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
@@ -2345,7 +2346,7 @@ br.m-br-m{display:none}
       for(var i = 0; i < firstDow; i++) h += '<button class="cal-day is-empty" type="button" disabled tabindex="-1" aria-hidden="true"></button>';
       for(var day = 1; day <= lastDate; day++){
         var d = new Date(viewY, viewM, day), key = ymd(d), closed = isClosed(d), disabled = closed || (d < minBookDay);
-        var bookedOut = Boolean(URGENT_DATES[key]);
+        var bookedOut = isBookedOut(key);
         var urgent = !disabled && (bookedOut || (isSerenade ? (subBizDays(d, 5) < today) : (prevOpenDay(addDays(d, -14)) < today)));
         var cls = "cal-day" + (closed ? " is-closed" : "") + (urgent ? " is-urgent" : "") + (key === ymd(today) ? " is-today" : "") + (selected && key === ymd(selected) ? " is-selected" : "");
         var hName = HOLIDAYS[key] ? " (" + HOLIDAYS[key] + ")" : (d.getDay() === 3 ? " (수요일 휴무)" : (bookedOut ? " (일반 예약 마감 · 긴급 제작 문의)" : (urgent ? " (긴급 제작 문의)" : "")));
@@ -2355,7 +2356,7 @@ br.m-br-m{display:none}
     }
     function renderResult(){
       if(!selected) return;
-      var bookedOut = Boolean(URGENT_DATES[ymd(selected)]);
+      var bookedOut = isBookedOut(ymd(selected));
       if(isSerenade){
         var sDead = subBizDays(selected, 5), sUrg = subBizDays(selected, 2);
         var sExpired = sDead < today, sVeryUrg = sUrg >= today ? false : true;
