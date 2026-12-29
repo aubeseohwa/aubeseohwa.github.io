@@ -988,6 +988,12 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
       "2028-06-06":"현충일","2028-08-15":"광복절","2028-10-02":"추석 연휴","2028-10-03":"추석",
       "2028-10-04":"추석 연휴","2028-10-05":"대체공휴일","2028-10-09":"한글날","2028-12-25":"성탄절"
     };
+    var URGENT_DATES = {
+      "2027-01-12":"일반 예약 마감",
+      "2027-01-18":"일반 예약 마감",
+      "2027-02-05":"일반 예약 마감",
+      "2027-03-04":"일반 예약 마감"
+    };
     var WDAYS = ["일","월","화","수","목","금","토"];
     function pad(n){ return n < 10 ? "0" + n : String(n); }
     function ymd(d){ return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
@@ -1034,13 +1040,14 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
         var closed = isClosed(d);
         var tooSoon = d < minBookDay;
         var disabled = closed || tooSoon;
-        var urgent = !disabled && (prevOpenDay(addDays(d, -14)) < today);
+        var bookedOut = Boolean(URGENT_DATES[key]);
+        var urgent = !disabled && (bookedOut || prevOpenDay(addDays(d, -14)) < today);
         var cls = "cal-day";
         if(closed) cls += " is-closed";
         if(urgent) cls += " is-urgent";
         if(key === ymd(today)) cls += " is-today";
         if(selected && key === ymd(selected)) cls += " is-selected";
-        var hName = HOLIDAYS[key] ? " (" + HOLIDAYS[key] + ")" : (d.getDay() === 3 ? " (수요일 휴무)" : (urgent ? " (긴급 제작 문의)" : ""));
+        var hName = HOLIDAYS[key] ? " (" + HOLIDAYS[key] + ")" : (d.getDay() === 3 ? " (수요일 휴무)" : (bookedOut ? " (일반 예약 마감 · 긴급 제작 문의)" : (urgent ? " (긴급 제작 문의)" : "")));
         html += '<button class="' + cls + '" type="button" data-date="' + key + '"' + (disabled ? ' disabled' : '') + ' title="' + key + hName + '">' + day + '</button>';
       }
       calGrid.innerHTML = html;
@@ -1053,6 +1060,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
       var start3w = prevOpenDay(raw3w);
       var end2w = prevOpenDay(raw2w);
       var adjusted = ymd(end2w) !== ymd(raw2w);
+      var bookedOut = Boolean(URGENT_DATES[ymd(selected)]);
       var expired = end2w < today;
       var html = ''
         + '<div class="cal-res-row"><span>1차 편집본 수령 희망일</span><strong>' + fmtKo(selected) + '</strong></div>'
@@ -1060,7 +1068,9 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
         + '<div class="cal-res-row"><span>최종 자료 전달 마감</span><strong class="accent">' + fmtKo(end2w) + ' 오후 3시까지</strong></div>'
         + '<p class="cal-res-note">• 본 계산기는 <b>식전영상(평균 소요 기간 2~3주)</b> 기준입니다.<br>• 모든 자료(사진·음원·가사 해석본 등)는 <b>평일(월·화·목·금) 오후 3시</b>까지 전달해 주셔야 당일 접수로 확인됩니다.'
         + (adjusted ? '<br>• 2주 전 날짜가 휴무일(수·주말·공휴일)에 해당해 직전 영업일로 자동 조정되었습니다.' : '') + '</p>';
-      if(expired){
+      if(bookedOut){
+        html = '<div class="cal-res-warn" style="margin-top:0;margin-bottom:10px"><b>⚡ 긴급 제작만 가능한 일정이에요</b><br>선택하신 날짜는 일반 예약 슬롯이 마감되어 긴급 제작으로만 진행 가능합니다.<br>긴급 제작 가능 여부 및 추가 비용은 카카오톡 채널로 먼저 문의해 주세요.</div>' + html;
+      } else if(expired){
         html = '<div class="cal-res-warn" style="margin-top:0;margin-bottom:10px"><b>⚡ 긴급 제작만 가능한 일정이에요</b><br>기본 자료 전달 마감일(2주 전)이 이미 지나 일반 예약은 어렵습니다.<br>긴급 제작 가능 여부 및 추가 비용은 카카오톡 채널로 먼저 문의해 주세요.</div>' + html;
       }
       calResult.innerHTML = html;
