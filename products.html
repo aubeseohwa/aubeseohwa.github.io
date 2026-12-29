@@ -1667,12 +1667,27 @@ br.m-br-m{display:none}
     sortState = mode;
     var items = [];
     PRODUCTS.forEach(function(p, i){ if(!p.hidden) items.push({p:p, i:i}); });
+  var POPULAR_ORDER = [
+    "prewedding-film-포스터",
+    "premium-film",
+    "prewedding-film-베이직",
+    "video-poster",
+    "thankyou-card",
+    "wedding-poster",
+    "prewedding-film-기본",
+    "cheering-video",
+    "composite-work"
+  ];
+  function popRank(id){
+    var idx = POPULAR_ORDER.indexOf(id);
+    return idx === -1 ? 999 : idx;
+  }
     items.sort(function(a, b){
       var soon = (a.p.soon ? 1 : 0) - (b.p.soon ? 1 : 0);
       if(soon) return soon;
       if(mode === "price-asc") return (priceNum(a.p) - priceNum(b.p)) || (a.i - b.i);
       if(mode === "price-desc") return (priceNum(b.p) - priceNum(a.p)) || (a.i - b.i);
-      return a.i - b.i;
+      return (popRank(a.p.id) - popRank(b.p.id)) || (a.i - b.i);
     });
     items.forEach(function(it){
       var card = grid.querySelector('.p-card[data-id="'+it.p.id+'"]');
