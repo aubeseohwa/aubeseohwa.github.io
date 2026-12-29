@@ -130,6 +130,7 @@ button.drawer-group-head{width:100%;padding:0 12px 0 24px;border:0;background:tr
 .drawer-group-head .drawer-link{flex:1;min-height:66px;padding:0;border-bottom:0;background:transparent!important}
 .dl-tog:hover .dl-tog-ico{color:var(--ink)}
 .dl-tog .dl-chev{transition:transform .2s ease}
+.dl-tog[aria-expanded="true"] .dl-main,.drawer-link[aria-current="page"] .dl-main,.drawer-group.is-current .dl-main{font-weight:700;color:var(--ink)}
 .dl-tog[aria-expanded="true"] .dl-chev{transform:rotate(90deg);color:var(--ink)}
 .drawer-sub{display:flex;flex-direction:column;padding:2px 24px 12px 32px;gap:2px;background:#FAF8F7}
 .drawer-sub[hidden]{display:none}

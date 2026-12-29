@@ -118,6 +118,7 @@ button.drawer-group-head{width:100%;padding:0 12px 0 24px;border:0;background:tr
 .drawer-group-head .drawer-link{flex:1;min-height:66px;padding:0;border-bottom:0;background:transparent!important}
 .dl-tog:hover .dl-tog-ico{color:var(--ink)}
 .dl-tog .dl-chev{transition:transform .2s ease}
+.dl-tog[aria-expanded="true"] .dl-main,.drawer-link[aria-current="page"] .dl-main,.drawer-group.is-current .dl-main{font-weight:700;color:var(--ink)}
 .dl-tog[aria-expanded="true"] .dl-chev{transform:rotate(90deg);color:var(--ink)}
 .drawer-sub{display:flex;flex-direction:column;padding:2px 24px 12px 32px;gap:2px;background:#FAF8F7}
 .drawer-sub[hidden]{display:none}
@@ -327,7 +328,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 <aside class="drawer" id="drawer" aria-hidden="true" aria-label="메뉴" role="dialog" aria-modal="true">
   <nav class="drawer-nav" aria-label="주요 메뉴">
     <a class="drawer-link is-home" href="index.html"><span class="dl-main">[ HOME ]</span></a>
-    <div class="drawer-group">
+    <div class="drawer-group is-current">
       <button type="button" class="drawer-group-head dl-tog" aria-expanded="false" aria-label="공지 하위 메뉴"><span class="drawer-link"><span class="dl-txt"><span class="dl-main">공지</span><span class="dl-sub">Announcement</span></span></span><span class="dl-tog-ico" aria-hidden="true"><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 2.5 L11 8 L5.5 13.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       <div class="drawer-sub" hidden>
         <a href="announcement.html">전체 보기</a>
