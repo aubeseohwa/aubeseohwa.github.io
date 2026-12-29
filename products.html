@@ -2568,7 +2568,7 @@ br.m-br-m{display:none}
       + '<div class="cart-sum-row is-total"><span>총 예상 금액</span><span>'+t.total.toLocaleString('ko-KR')+'원</span></div>'
       + '</div>'
       + '<div class="cart-fields">'
-      + '<input type="text" class="cart-input" id="cartDateInput" inputmode="numeric" maxlength="10" placeholder="1차 수령 희망일 (필수 · 숫자 8자리 예: 20270215)" required>'
+      + '<input type="text" class="cart-input" id="cartDateInput" inputmode="numeric" maxlength="8" placeholder="1차 수령 희망일 (필수 · 6자리 예: 270215)" required>'
       + '</div>'
       + '<div class="m-links">'
       + '<button type="button" class="btn btn-dark" id="cartCopyBtn">📋 주문서 복사하기</button>'
@@ -2629,10 +2629,10 @@ br.m-br-m{display:none}
   if(modalCartFab) modalCartFab.addEventListener("click", openCartModal);
   if(cartModal) cartModal.addEventListener("input", function(e){
     if(e.target && e.target.id === "cartDateInput"){
-      var digits = e.target.value.replace(/\D/g, "").slice(0, 8);
+      var digits = e.target.value.replace(/\D/g, "").slice(0, 6);
       var formatted = digits;
-      if(digits.length > 6){ formatted = digits.slice(0,4) + "-" + digits.slice(4,6) + "-" + digits.slice(6); }
-      else if(digits.length > 4){ formatted = digits.slice(0,4) + "-" + digits.slice(4); }
+      if(digits.length > 4){ formatted = digits.slice(0,2) + "-" + digits.slice(2,4) + "-" + digits.slice(4); }
+      else if(digits.length > 2){ formatted = digits.slice(0,2) + "-" + digits.slice(2); }
       e.target.value = formatted;
     }
   });
@@ -2689,8 +2689,8 @@ br.m-br-m{display:none}
       var dateEl = document.getElementById("cartDateInput");
       var wdate = (dateEl || {}).value || "";
       var msgEl = document.getElementById("cartCopyMsg");
-      if(wdate.replace(/\D/g, "").length !== 8){
-        if(msgEl){ msgEl.textContent = "⚠️ 1차 수령 희망일 숫자 8자리(예: 20270215)를 입력해 주세요."; msgEl.hidden = false; }
+      if(wdate.replace(/\D/g, "").length !== 6){
+        if(msgEl){ msgEl.textContent = "⚠️ 1차 수령 희망일 숫자 6자리(예: 270215)를 입력해 주세요."; msgEl.hidden = false; }
         if(dateEl){ dateEl.focus(); }
         return;
       }
