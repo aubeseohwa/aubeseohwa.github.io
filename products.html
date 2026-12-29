@@ -1492,7 +1492,7 @@ br.m-br-m{display:none}
       included:[
         ["수정 횟수","1회"],
         ["음원 기준","1곡 기준"],
-        ["기본 해상도","1920 × 1080 (FHD)"],
+        ["기본 해상도","1920 × 1080 (FHD) · 그 외 해상도는 카톡 문의"],
         ["합성 작업","미포함[br-m] (별도 합성 작업은 진행하지 않습니다)"]
       ],
       priceTableTitle:"가격 및 옵션",
@@ -2078,9 +2078,7 @@ br.m-br-m{display:none}
       var tag = isSale ? " (출시 특가)" : "";
       return [
         { label:"기본 디자인" + tag, price:base, origPrice:55000, deposit:30000 },
-        { label:"기본 + CD 케이스·배경 이미지 변경" + tag, price:base + 10000, origPrice:65000, deposit:30000 },
-        { label:"기본 + 해상도 변경" + tag, price:base + 20000, origPrice:75000, deposit:30000 },
-        { label:"기본 + 이미지·해상도 모두 변경" + tag, price:base + 30000, origPrice:85000, deposit:30000 }
+        { label:"기본 + CD 케이스·배경 이미지 변경" + tag, price:base + 10000, origPrice:65000, deposit:30000 }
       ];
     })(),
     "video-poster": [
@@ -2101,6 +2099,15 @@ br.m-br-m{display:none}
       { label:"3단계 (상담 확정)", price:30000, deposit:0 }
     ]
   };
+  var RES_OPTIONS = [
+    { label:"FHD 1920×1080 (기본)", add:0 },
+    { label:"4K 3840×2160 (+20,000원)", add:20000 },
+    { label:"4:3 1280×960 (+20,000원)", add:20000 },
+    { label:"그 외 해상도 문의 (+20,000원~)", add:20000 }
+  ];
+  function hasResOption(id){
+    return id.indexOf("prewedding-film-") === 0 || id === "premium-film" || id === "cheering-video" || id === "video-poster";
+  }
   function cartActionHtml(p){
     var cartOpts = CART_OPTIONS[p.id];
     var out = '';
@@ -2108,6 +2115,13 @@ br.m-br-m{display:none}
       out += '<div class="m-opt-wrap" data-cart-opts><p class="m-opt-label">견적함 옵션 선택</p><div class="m-opt-list">'
         + cartOpts.map(function(o, idx){
             return '<button type="button" class="m-opt-btn" data-opt-idx="'+idx+'" aria-pressed="'+(idx===0?'true':'false')+'">'+esc(o.label)+' · '+o.price.toLocaleString('ko-KR')+'원</button>';
+          }).join('')
+        + '</div></div>';
+    }
+    if(cartOpts && hasResOption(p.id)){
+      out += '<div class="m-opt-wrap" data-res-opts><p class="m-opt-label">영상 해상도 선택</p><div class="m-opt-list">'
+        + RES_OPTIONS.map(function(r, idx){
+            return '<button type="button" class="m-opt-btn" data-res-idx="'+idx+'" aria-pressed="'+(idx===0?'true':'false')+'">'+esc(r.label)+'</button>';
           }).join('')
         + '</div></div>';
     }
@@ -2496,6 +2510,14 @@ br.m-br-m{display:none}
       });
       return;
     }
+    var resBtn = e.target.closest ? e.target.closest("button[data-res-idx]") : null;
+    if(resBtn && modalContent.contains(resBtn)){
+      var rIdx = resBtn.getAttribute("data-res-idx");
+      modalContent.querySelectorAll("[data-res-opts] button[data-res-idx]").forEach(function(b){
+        b.setAttribute("aria-pressed", b.getAttribute("data-res-idx") === rIdx ? "true" : "false");
+      });
+      return;
+    }
     var addBtn = e.target.closest ? e.target.closest("button[data-add-cart]") : null;
     if(addBtn && modalContent.contains(addBtn)){
       var pid = addBtn.getAttribute("data-add-cart");
@@ -2505,8 +2527,17 @@ br.m-br-m{display:none}
       var activeOpt = modalContent.querySelector("[data-cart-opts] button[aria-pressed='true']");
       var idx = activeOpt ? parseInt(activeOpt.getAttribute("data-opt-idx"), 10) : 0;
       var chosen = opts[idx] || opts[0];
+      var optLabel = chosen.label;
+      var addFee = 0;
+      if(hasResOption(pid)){
+        var activeRes = modalContent.querySelector("[data-res-opts] button[aria-pressed='true']");
+        var rIdx = activeRes ? parseInt(activeRes.getAttribute("data-res-idx"), 10) : 0;
+        var resChosen = RES_OPTIONS[rIdx] || RES_OPTIONS[0];
+        optLabel += " · " + resChosen.label;
+        addFee = resChosen.add || 0;
+      }
       var cart = loadCart();
-      cart.push({ id:prod.id, name:prod.name, optLabel:chosen.label, price:chosen.price, origPrice:(chosen.origPrice||chosen.price), deposit:chosen.deposit });
+      cart.push({ id:prod.id, name:prod.name, optLabel:optLabel, price:chosen.price + addFee, origPrice:(chosen.origPrice||chosen.price) + addFee, deposit:chosen.deposit });
       saveCart(cart);
       addBtn.textContent = "✓ 견적함에 담았어요 (" + cart.length + ")";
       setTimeout(function(){ if(addBtn) addBtn.textContent = "🛒 견적함에 담기"; }, 1400);
