@@ -789,8 +789,11 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
         <label for="ordAgree">주문 전 유의사항을 모두 확인하였으며 이에 동의합니다.<a href="notice.html" target="_blank" rel="noopener">유의사항 보기</a></label>
       </div>
       <div class="order-actions">
-        <button type="button" class="btn btn-dark" id="ordCopyBtn">📋 최종 주문서 복사하기</button>
+        <button type="button" class="btn btn-dark" id="ordSubmitBtn">✉️ 주문서 제출하기</button>
         <a class="btn btn-line" href="http://pf.kakao.com/_LxoGxiG" target="_blank" rel="noopener">카카오톡 채널 열기</a>
+      </div>
+      <div style="margin-top:8px;text-align:right">
+        <button type="button" id="ordCopyBtn" style="background:none;border:0;padding:2px 0;font-family:var(--ko);font-size:11.5px;color:var(--sub);text-decoration:underline;text-underline-offset:3px;cursor:pointer">주문서 텍스트만 복사하기</button>
       </div>
       <p class="order-msg" id="ordMsg" hidden></p>
     </div>
