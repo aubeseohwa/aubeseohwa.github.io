@@ -526,7 +526,9 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 }
 .cal-day:not(:disabled):hover{background:var(--pink-soft);border-color:rgba(184,107,126,.3)}
 .cal-day.is-today{border-color:#d8c2c9}
-.cal-day.is-selected{background:var(--pink);color:#fff;font-weight:600;border-color:var(--pink)}
+.cal-day.is-urgent{background:#fff5f2;border-color:#ecc6ba;color:#9d4a36}
+.cal-day.is-urgent:not(:disabled):hover{background:#ffebe5;border-color:#df9f8c}
+.cal-day.is-selected,.cal-day.is-urgent.is-selected{background:var(--pink);color:#fff;font-weight:600;border-color:var(--pink)}
 .cal-day:disabled{color:#c8c8c8;background:#fafafa;cursor:not-allowed}
 .cal-day.is-closed:disabled{color:#c5b8bc;background:#faf7f8}
 .cal-day.is-empty{background:transparent;pointer-events:none}
@@ -537,6 +539,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 .cal-legend span{display:inline-flex;align-items:center;gap:6px}
 .cal-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
 .cal-dot.open{background:var(--pink)}
+.cal-dot.urgent{background:#d97b62}
 .cal-dot.closed{background:#dfd4d8}
 .cal-result{
   margin-top:16px;padding:16px 18px;border-radius:12px;
@@ -671,7 +674,8 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
       </div>
       <div class="cal-grid" id="calGrid" role="grid" aria-label="예약 날짜 선택 달력"></div>
       <div class="cal-legend">
-        <span><i class="cal-dot open"></i>예약 가능 (월·화·목·금)</span>
+        <span><i class="cal-dot open"></i>일반 예약 가능 (월·화·목·금)</span>
+        <span><i class="cal-dot urgent"></i>긴급 제작 문의 필요</span>
         <span><i class="cal-dot closed"></i>휴무일 (매주 수요일·주말·공휴일)</span>
       </div>
       <div class="cal-result" id="calResult" aria-live="polite">
@@ -1029,11 +1033,13 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
         var closed = isClosed(d);
         var past = d < today;
         var disabled = closed || past;
+        var urgent = !disabled && (prevOpenDay(addDays(d, -14)) < today);
         var cls = "cal-day";
         if(closed) cls += " is-closed";
+        if(urgent) cls += " is-urgent";
         if(key === ymd(today)) cls += " is-today";
         if(selected && key === ymd(selected)) cls += " is-selected";
-        var hName = HOLIDAYS[key] ? " (" + HOLIDAYS[key] + ")" : (d.getDay() === 3 ? " (수요일 휴무)" : "");
+        var hName = HOLIDAYS[key] ? " (" + HOLIDAYS[key] + ")" : (d.getDay() === 3 ? " (수요일 휴무)" : (urgent ? " (긴급 제작 문의)" : ""));
         html += '<button class="' + cls + '" type="button" data-date="' + key + '"' + (disabled ? ' disabled' : '') + ' title="' + key + hName + '">' + day + '</button>';
       }
       calGrid.innerHTML = html;
@@ -1054,7 +1060,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
         + '<p class="cal-res-note">• 본 계산기는 <b>식전영상(평균 소요 기간 2~3주)</b> 기준입니다.<br>• 모든 자료(사진·음원·가사 해석본 등)는 <b>평일(월·화·목·금) 오후 3시</b>까지 전달해 주셔야 당일 접수로 확인됩니다.'
         + (adjusted ? '<br>• 2주 전 날짜가 휴무일(수·주말·공휴일)에 해당해 직전 영업일로 자동 조정되었습니다.' : '') + '</p>';
       if(expired){
-        html += '<div class="cal-res-warn">⚠️ 선택하신 수령일은 기본 자료 전달 마감일(2주 전)이 이미 지났습니다. 긴급 제작 가능 여부는 카카오톡 채널로 먼저 문의해 주세요.</div>';
+        html = '<div class="cal-res-warn" style="margin-top:0;margin-bottom:10px"><b>⚡ 긴급 제작만 가능한 일정이에요</b><br>기본 자료 전달 마감일(2주 전)이 이미 지나 일반 예약은 어렵습니다. 긴급 제작 가능 여부 및 추가 비용은 카카오톡 채널로 먼저 문의해 주세요.</div>' + html;
       }
       calResult.innerHTML = html;
     }
