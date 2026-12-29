@@ -123,13 +123,12 @@ section[id],#notice,#process{scroll-margin-top:calc(var(--hd-h) + 8px)}
 .dl-sub{margin-top:2px;font-family:var(--en);font-weight:600;font-size:9px;line-height:1.3;letter-spacing:.26em;text-transform:uppercase;color:#A39D98}
 .dl-chev{width:15px;height:15px;flex:none;color:#B5AEA9}
 .drawer-group{border-bottom:1px solid var(--line);position:relative}
-button.drawer-group-head{width:100%;border:0;background:transparent;text-align:left;cursor:pointer;font:inherit}
+button.drawer-group-head{width:100%;padding:0 12px 0 24px;border:0;background:transparent;text-align:left;cursor:pointer;font:inherit}
 .dl-tog-ico{flex:none;width:44px;display:inline-flex;align-items:center;justify-content:center;color:#B5AEA9}
 .drawer-group-head{display:flex;align-items:stretch;justify-content:space-between;min-height:66px;padding:0 12px 0 24px;transition:background .15s ease}
 .drawer-group-head:hover{background:#FAF8F7}
 .drawer-group-head .drawer-link{flex:1;min-height:66px;padding:0;border-bottom:0;background:transparent!important}
-.dl-tog{flex:none;width:44px;display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;color:#B5AEA9;cursor:pointer;padding:0}
-.dl-tog:hover{color:var(--ink)}
+.dl-tog:hover .dl-tog-ico{color:var(--ink)}
 .dl-tog .dl-chev{transition:transform .2s ease}
 .dl-tog[aria-expanded="true"] .dl-chev{transform:rotate(90deg);color:var(--ink)}
 .drawer-sub{display:flex;flex-direction:column;padding:2px 24px 12px 32px;gap:2px;background:#FAF8F7}
@@ -727,9 +726,17 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     var grp = tog.closest(".drawer-group");
     var sub = grp ? grp.querySelector(".drawer-sub") : null;
     if(!sub) return;
-    var open = !sub.hidden;
-    sub.hidden = open;
-    tog.setAttribute("aria-expanded", open ? "false" : "true");
+    var wasOpen = !sub.hidden;
+    drawer.querySelectorAll(".drawer-group").forEach(function(g){
+      var s = g.querySelector(".drawer-sub");
+      var b = g.querySelector("button.dl-tog");
+      if(s) s.hidden = true;
+      if(b) b.setAttribute("aria-expanded", "false");
+    });
+    if(!wasOpen){
+      sub.hidden = false;
+      tog.setAttribute("aria-expanded", "true");
+    }
   });
   drawerClose.addEventListener("click", function(){ setDrawer(false); });
   scrim.addEventListener("click", function(){ setDrawer(false); });
@@ -1576,6 +1583,6 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 </script>
 <script>(function(){var c=new URLSearchParams(location.search).get("cat");if(!c)return;var b=document.querySelector('.chip[data-cat="'+c+'"]');if(b)b.click();})();</script>
 <button class="cart-fab" id="globalCartFab" type="button" hidden aria-label="견적함 열기">🛒 견적함 <span class="cart-fab-badge" id="globalCartCount">0</span></button>
-<script>(function(){var fab=document.getElementById("globalCartFab"),cnt=document.getElementById("globalCartCount");function sync(){try{var d=JSON.parse(localStorage.getItem("aube_cart_v1")||"[]");if(Array.isArray(d)&&d.length>0){cnt.textContent=d.length;fab.hidden=false;}else{fab.hidden=true;}}catch(e){fab.hidden=true;}}if(fab){fab.addEventListener("click",function(){location.href="products.html?openCart=1";});sync();window.addEventListener("pageshow",sync);window.addEventListener("storage",sync);window.addEventListener("focus",sync);}})();</script>
+<script>(function(){var fab=document.getElementById("globalCartFab"),cnt=document.getElementById("globalCartCount");function sync(){try{var d=JSON.parse(localStorage.getItem("aube_estimate_cart_v1")||"[]");if(Array.isArray(d)&&d.length>0){cnt.textContent=d.length;fab.hidden=false;}else{fab.hidden=true;}}catch(e){fab.hidden=true;}}if(fab){fab.addEventListener("click",function(){location.href="products.html?openCart=1";});sync();window.addEventListener("pageshow",sync);window.addEventListener("storage",sync);window.addEventListener("focus",sync);}})();</script>
 </body>
 </html>
