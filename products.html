@@ -2664,12 +2664,15 @@ br.m-br-m{display:none}
       el.innerHTML = "⚠️ 올바른 날짜(예: 270215)를 입력해 주세요.";
       return;
     }
+    if(ev.closed){
+      el.className = "cart-date-status is-urgent";
+      el.innerHTML = "⚠️ 선택하신 날짜는 휴무일(수·주말·공휴일)입니다.<br>다른 평일(월·화·목·금)을 입력해 주세요.";
+      el.hidden = false;
+      return;
+    }
     var parts = [];
     if(ev.urgent){
       parts.push("<b>⚡ 긴급 제작 대상 일정이에요</b><br>진행 가능 여부를 카카오톡 채널로 먼저 문의해 주세요.");
-    }
-    if(ev.closed){
-      parts.push("선택하신 날짜는 휴무일(수·주말·공휴일)입니다.");
     }
     if(ev.filmDead) parts.push("• 식전영상 자료 마감: <b>" + cartShortKo(ev.filmDead) + " 오전 9시</b>");
     if(ev.shortDead) parts.push("• 축가/영상포스터 자료 마감: <b>" + cartShortKo(ev.shortDead) + " 오전 9시</b>");
@@ -2890,6 +2893,9 @@ br.m-br-m{display:none}
       var msgEl = document.getElementById("cartCopyMsg");
       var wdate = ((dateEl||{}).value||"").trim();
       if(wdate.replace(/\D/g,"").length !== 6){ if(msgEl){ msgEl.textContent = "⚠️ 1차 수령 희망일 숫자 6자리(예: 270215)를 입력해 주세요."; msgEl.hidden = false; } if(dateEl) dateEl.focus(); return; }
+      var cev = evalCartWishDate(wdate, loadCart());
+      if(!cev || cev.invalid){ if(msgEl){ msgEl.textContent = "⚠️ 올바른 1차 수령 희망일(예: 270215)을 입력해 주세요."; msgEl.hidden = false; } if(dateEl) dateEl.focus(); return; }
+      if(cev.closed){ if(msgEl){ msgEl.textContent = "⚠️ 휴무일(수·주말·공휴일)은 선택할 수 없어요. 다른 평일(월·화·목·금)을 입력해 주세요."; msgEl.hidden = false; } if(dateEl) dateEl.focus(); return; }
       var txt = buildOrderText(loadCart(), { wishDate:wdate });
       if(navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(txt).then(function(){

@@ -943,9 +943,14 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     if(v.replace(/\D/g,"").length!==6){ statusEl.hidden=true; return; }
     var ev=evalWish(v, loadCart());
     if(!ev||ev.invalid){ statusEl.hidden=false; statusEl.className="order-status is-urgent"; statusEl.innerHTML="⚠️ 올바른 날짜(예: 270215)를 입력해 주세요."; return; }
+    if(ev.closed){
+      statusEl.className="order-status is-urgent";
+      statusEl.innerHTML="⚠️ 선택하신 날짜는 휴무일(수·주말·공휴일)입니다.<br>다른 평일(월·화·목·금)을 입력해 주세요.";
+      statusEl.hidden=false;
+      return;
+    }
     var parts=[];
     if(ev.urgent) parts.push("<b>⚡ 긴급 제작 대상 일정입니다</b>");
-    if(ev.closed) parts.push("선택하신 날짜는 휴무일(수·주말·공휴일)입니다.");
     if(ev.filmDead) parts.push("• 식전영상 자료 마감: <b style=\"color:#B86B7E\">"+shortKo(ev.filmDead)+" 오전 9시</b>");
     if(ev.shortDead) parts.push("• 축가/영상포스터 자료 마감: <b style=\"color:#B86B7E\">"+shortKo(ev.shortDead)+" 오전 9시</b>");
     if(!parts.length){ statusEl.hidden=true; return; }
@@ -977,6 +982,9 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     if(hasBasic&&!venue){ msg.textContent="⚠️ 식전영상 – 베이직 포함 시 예식장(영문)을 입력해 주세요."; msg.hidden=false; document.getElementById("ordVenue").focus(); return null; }
     if(wed.replace(/\D/g,"").length!==6){ msg.textContent="⚠️ 예식일 6자리(예: 270515)를 입력해 주세요."; msg.hidden=false; wedEl.focus(); return null; }
     if(wish.replace(/\D/g,"").length!==6){ msg.textContent="⚠️ 1차 수령 희망일 6자리(예: 270215)를 입력해 주세요."; msg.hidden=false; wishEl.focus(); return null; }
+    var evCheck=evalWish(wish, items);
+    if(!evCheck||evCheck.invalid){ msg.textContent="⚠️ 올바른 1차 편집본 수령일(예: 270215)을 입력해 주세요."; msg.hidden=false; wishEl.focus(); return null; }
+    if(evCheck.closed){ msg.textContent="⚠️ 휴무일(수·주말·공휴일)은 선택할 수 없어요. 다른 평일(월·화·목·금)을 입력해 주세요."; msg.hidden=false; wishEl.focus(); return null; }
     if(!dep){ msg.textContent="⚠️ 예약금 입금자명을 입력해 주세요."; msg.hidden=false; return null; }
     if(!cashNone.checked && !cash){ msg.textContent="⚠️ 현금영수증 발급 번호를 입력하거나 '미신청'을 체크해 주세요."; msg.hidden=false; return null; }
     if(!agree){ msg.textContent="⚠️ 주문 전 유의사항 확인 및 동의에 체크해 주세요."; msg.hidden=false; return null; }
@@ -1033,13 +1041,13 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     btn.disabled=true;
     btn.textContent="제출 중...";
     msg.hidden=true;
-    fetch("https://formsubmit.co/ajax/aubeseohwa@gmail.com", {
+    fetch("https://api.web3forms.com/submit", {
       method:"POST",
       headers:{"Content-Type":"application/json","Accept":"application/json"},
       body:JSON.stringify({
-        _subject:"[오브서화 주문서] "+data.groom+" · "+data.bride+" (1차 "+data.wish+")",
-        _template:"box",
-        _captcha:"false",
+        access_key:"95b40f8a-0fd8-47b3-a204-b67b34fad80a",
+        subject:"[오브서화 주문서] "+data.groom+" · "+data.bride+" (1차 "+data.wish+")",
+        from_name:"오브서화 주문서",
         신랑성함:data.groom,
         신부성함:data.bride,
         예식일:data.wed,
@@ -1054,7 +1062,8 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     }).then(function(r){
       if(!r.ok) throw new Error("http_"+r.status);
       return r.json();
-    }).then(function(){
+    }).then(function(res){
+      if(!res || !res.success) throw new Error("web3forms_failed");
       btn.textContent="✓ 제출 완료";
       msg.textContent="✓ 주문서가 오브서화로 정상 제출되었습니다!\n카카오톡 채널에 '주문서 제출 완료'라고만 남겨주시면 확인 후 안내드릴게요.";
       msg.hidden=false;
