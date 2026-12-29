@@ -2624,10 +2624,12 @@ br.m-br-m{display:none}
     var urgentFee = 0, hasCompUrg = false;
     if(urgent && !cartIsClosed(d)){
       items.forEach(function(it){
-        if(it.id.indexOf("prewedding-film-")===0 || it.id==="premium-film") urgentFee += 50000;
-        else if(it.id==="cheering-video" || it.id==="video-poster") urgentFee += 20000;
-        else if(it.id==="wedding-poster") urgentFee += 10000;
-        else if(it.id==="composite-work"){ urgentFee += 5000; hasCompUrg = true; }
+        var f = 0;
+        if(it.id.indexOf("prewedding-film-")===0 || it.id==="premium-film") f = 50000;
+        else if(it.id==="cheering-video" || it.id==="video-poster") f = 20000;
+        else if(it.id==="wedding-poster") f = 10000;
+        else if(it.id==="composite-work") f = 5000;
+        if(f > urgentFee){ urgentFee = f; hasCompUrg = (it.id==="composite-work"); }
       });
     }
     return { date:d, closed:cartIsClosed(d), urgent:urgent, urgentFee:urgentFee, hasCompUrg:hasCompUrg, bookedOut:bookedOut, earliestDead:earliestDead, hasThankyou:hasThankyou, hasFilm:hasFilm, hasShort:hasShort };
@@ -2703,7 +2705,7 @@ br.m-br-m{display:none}
     }
     var parts = [];
     if(ev.urgent){
-      parts.push("• 제작 방식: <b style=\"color:#9A2B1B\">⚡ 긴급 제작 (+" + ev.urgentFee.toLocaleString("ko-KR") + "원" + (ev.hasCompUrg ? "~" : "") + ")</b><br>진행 가능 여부를 카카오톡 채널로 먼저 문의해 주세요.");
+      parts.push("• 제작 방식: <b style=\"color:#9A2B1B\">⚡ 긴급 제작 (+" + ev.urgentFee.toLocaleString("ko-KR") + "원" + (ev.hasCompUrg ? "~" : "") + ")</b><br>진행 가능 여부를 카카오톡 채널로 먼저 문의해 주세요.<br><span style=\"font-size:11.5px;color:#6E6266\">※ 여러 상품을 함께 긴급 제작하실 경우, 가장 높은 기준의 긴급 제작비 1회만 적용됩니다.</span>");
     } else {
       parts.push("• 제작 방식: <b>일반 제작</b>");
     }

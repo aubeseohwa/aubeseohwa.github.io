@@ -583,6 +583,25 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 .cart-fab[hidden]{display:none}
 .cart-fab:hover{transform:translateY(-2px)}
 .cart-fab-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#E8B3BF;color:#1E1B1C;font-size:11px;font-weight:700}
+
+.ord-done-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(20,16,18,.62);backdrop-filter:blur(4px)}
+.ord-done-modal[hidden]{display:none}
+.ord-done-box{width:100%;max-width:420px;background:#fff;border-radius:18px;padding:26px 22px 22px;box-shadow:0 24px 60px rgba(0,0,0,.28);text-align:center;color:var(--ink);animation:ordPop .22s ease}
+@keyframes ordPop{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.ord-done-badge{display:inline-block;padding:4px 11px;border-radius:999px;background:#fdf1f4;color:#B86B7E;font-size:11.5px;font-weight:700;margin-bottom:10px}
+.ord-done-title{font-size:19px;font-weight:700;line-height:1.4;margin:0 0 6px}
+.ord-done-sub{font-size:12.5px;color:var(--sub);line-height:1.6;margin:0 0 16px}
+.ord-done-pay{background:#fcf9fa;border:1.5px solid #e9ccd5;border-radius:14px;padding:16px 14px;margin-bottom:14px}
+.ord-done-amt-lbl{font-size:12px;color:var(--sub);margin-bottom:4px}
+.ord-done-amt{font-size:24px;font-weight:800;color:#B86B7E;letter-spacing:-.02em;margin-bottom:12px}
+.ord-done-acct{font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.5}
+.ord-done-copy{width:100%;padding:11px 14px;border-radius:10px;border:0;background:#1E1B1C;color:#fff;font-family:var(--ko);font-size:13.5px;font-weight:700;cursor:pointer}
+.ord-done-copy:active{transform:scale(.99)}
+.ord-done-tip{font-size:12px;color:var(--sub);line-height:1.65;margin:0 0 16px}
+.ord-done-btns{display:flex;gap:8px}
+.ord-done-btns a,.ord-done-btns button{flex:1;padding:11px 10px;border-radius:10px;font-family:var(--ko);font-size:13px;font-weight:600;text-align:center;cursor:pointer}
+.ord-done-talk{background:#FEE500;color:#191600;border:0;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.ord-done-close{background:#f5f3f4;color:var(--ink);border:1px solid var(--line)}
 </style>
 
 <style>
@@ -801,6 +820,24 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
   </div>
 </section>
 </main>
+<div class="ord-done-modal" id="ordDoneModal" hidden role="dialog" aria-modal="true" aria-labelledby="ordDoneTitle">
+  <div class="ord-done-box">
+    <span class="ord-done-badge">주문서 제출 완료</span>
+    <h3 class="ord-done-title" id="ordDoneTitle">예약금 입금 안내</h3>
+    <p class="ord-done-sub">주문서가 오브서화로 정상 접수되었어요.<br>아래 계좌로 예약금을 입금해 주시면 예약이 최종 확정됩니다.</p>
+    <div class="ord-done-pay">
+      <div class="ord-done-amt-lbl" id="ordDoneAmtLbl">입금하실 예약금</div>
+      <div class="ord-done-amt" id="ordDoneAmt">100,000원</div>
+      <div class="ord-done-acct">카카오뱅크 3333-31-8109462<br>(예금주: 서화필름)</div>
+      <button type="button" class="ord-done-copy" id="ordDoneCopyBtn">계좌번호 복사하기</button>
+    </div>
+    <p class="ord-done-tip">입금 후 카카오톡 채널에 <b>&lsquo;주문서 제출 및 입금 완료&rsquo;</b>라고 남겨주시면 확인 후 바로 안내드릴게요.</p>
+    <div class="ord-done-btns">
+      <a class="ord-done-talk" href="http://pf.kakao.com/_LxoGxiG" target="_blank" rel="noopener">카카오톡 채널 열기</a>
+      <button type="button" class="ord-done-close" id="ordDoneCloseBtn">닫기</button>
+    </div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -893,10 +930,12 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     var urgentFee=0, hasCompUrg=false;
     if(urgent&&!isClosed(d)){
       items.forEach(function(it){
-        if(it.id.indexOf("prewedding-film-")===0||it.id==="premium-film") urgentFee+=50000;
-        else if(it.id==="cheering-video"||it.id==="video-poster") urgentFee+=20000;
-        else if(it.id==="wedding-poster") urgentFee+=10000;
-        else if(it.id==="composite-work"){ urgentFee+=5000; hasCompUrg=true; }
+        var f=0;
+        if(it.id.indexOf("prewedding-film-")===0||it.id==="premium-film") f=50000;
+        else if(it.id==="cheering-video"||it.id==="video-poster") f=20000;
+        else if(it.id==="wedding-poster") f=10000;
+        else if(it.id==="composite-work") f=5000;
+        if(f>urgentFee){ urgentFee=f; hasCompUrg=(it.id==="composite-work"); }
       });
     }
     return {closed:isClosed(d), urgent:urgent, urgentFee:urgentFee, hasCompUrg:hasCompUrg, earliestDead:earliestDead, hasThankyou:hasThankyou};
@@ -981,7 +1020,8 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     }
     var parts=[];
     if(ev.urgent){
-      parts.push("• 제작 방식: <b style=\"color:#9A2B1B\">⚡ 긴급 제작 (+"+ev.urgentFee.toLocaleString("ko-KR")+"원"+(ev.hasCompUrg?"~":"")+")</b>");
+      parts.push("• 여러 상품을 함께 긴급 제작하실 경우, <b>가장 높은 기준의 긴급 제작비 1회만</b> 적용됩니다.");
+    parts.push("• 제작 방식: <b style=\"color:#9A2B1B\">⚡ 긴급 제작 (+"+ev.urgentFee.toLocaleString("ko-KR")+"원"+(ev.hasCompUrg?"~":"")+")</b>");
     } else {
       parts.push("• 제작 방식: <b>일반 제작</b>");
     }
@@ -1109,24 +1149,16 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     }).then(function(res){
       if(!res || !res.success) throw new Error("web3forms_failed");
       btn.textContent="✓ 제출 완료";
-      var payLine = data.onlyComp
-        ? "입금 안내 : <b>상담 확정 후 전액 선입금</b>"
-        : "입금하실 예약금 : <b style=\"color:#B86B7E\">"+data.totals.deposit.toLocaleString("ko-KR")+"원</b>";
-      msg.innerHTML=''
-        +'<div style="margin-top:6px;padding:14px 16px;border-radius:12px;border:1px solid #f0e1e6;background:#fcf9fa;line-height:1.75">'
-        +'<b>✓ 주문서가 오브서화로 정상 제출되었습니다!</b><br>'
-        +payLine+'<br>'
-        +'입금 계좌 : <b>카카오뱅크 3333-31-8109462 (서화필름)</b> '
-        +'<button type="button" id="copyAcctBtn" style="margin-left:4px;padding:3px 9px;border-radius:999px;border:1px solid #1E1B1C;background:#1E1B1C;color:#fff;font-family:var(--ko);font-size:11px;font-weight:700;cursor:pointer">계좌 복사</button>'
-        +'<div style="margin-top:6px;font-size:12px;color:var(--sub)">입금 후 카카오톡 채널에 <b>&lsquo;주문서 제출 및 입금 완료&rsquo;</b>라고 남겨주시면 확인 후 안내드릴게요.</div>'
-        +'</div>';
+      var modal=document.getElementById("ordDoneModal"), amtLbl=document.getElementById("ordDoneAmtLbl"), amtEl=document.getElementById("ordDoneAmt"), cbtn=document.getElementById("ordDoneCopyBtn"), clbtn=document.getElementById("ordDoneCloseBtn");
+      if(amtLbl) amtLbl.textContent = data.onlyComp ? "결제 안내" : "입금하실 예약금";
+      if(amtEl) amtEl.textContent = data.onlyComp ? "상담 확정 후 전액 선입금" : (data.totals.deposit.toLocaleString("ko-KR")+"원");
+      if(cbtn){ cbtn.textContent="계좌번호 복사하기"; cbtn.onclick=function(){ if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText("3333-31-8109462").then(function(){ cbtn.textContent="✓ 계좌번호 복사 완료"; }); } }; }
+      if(clbtn && modal){ clbtn.onclick=function(){ modal.hidden=true; }; }
+      if(modal){ modal.onclick=function(ev){ if(ev.target===modal) modal.hidden=true; }; modal.hidden=false; }
+      msg.innerHTML='✓ 주문서가 정상 제출되었습니다! <button type="button" id="reopenPayBtn" style="margin-left:6px;background:none;border:0;padding:0;color:#B86B7E;font-weight:700;text-decoration:underline;cursor:pointer">입금 계좌 다시 보기</button>';
       msg.hidden=false;
-      var cb=document.getElementById("copyAcctBtn");
-      if(cb){ cb.addEventListener("click", function(){
-        if(navigator.clipboard&&navigator.clipboard.writeText){
-          navigator.clipboard.writeText("3333-31-8109462").then(function(){ cb.textContent="✓ 복사됨"; });
-        }
-      }); }
+      var rb=document.getElementById("reopenPayBtn");
+      if(rb && modal) rb.onclick=function(){ modal.hidden=false; };
     }).catch(function(){
       btn.disabled=false;
       btn.textContent="✉️ 주문서 제출하기";
