@@ -883,6 +883,13 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
       posterDead=subBiz(d,3);
       if(bookedOut||posterDead<today) urgent=true;
     }
+    if(urgent){
+      if(hasFilm) filmDead=subBiz(d,3);
+      if(hasShort) shortDead=subBiz(d,2);
+      if(hasPoster3) posterDead=subBiz(d,1);
+    }
+    var cands=[filmDead,shortDead,posterDead].filter(Boolean);
+    var earliestDead=cands.length?cands.reduce(function(a,b){ return a<b?a:b; }):null;
     var urgentFee=0, hasCompUrg=false;
     if(urgent&&!isClosed(d)){
       items.forEach(function(it){
@@ -892,7 +899,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
         else if(it.id==="composite-work"){ urgentFee+=5000; hasCompUrg=true; }
       });
     }
-    return {closed:isClosed(d), urgent:urgent, urgentFee:urgentFee, hasCompUrg:hasCompUrg, filmDead:filmDead, shortDead:shortDead, posterDead:posterDead, hasThankyou:hasThankyou};
+    return {closed:isClosed(d), urgent:urgent, urgentFee:urgentFee, hasCompUrg:hasCompUrg, earliestDead:earliestDead, hasThankyou:hasThankyou};
   }
 
   var listEl=document.getElementById("orderList"), sumEl=document.getElementById("orderSum");
@@ -927,7 +934,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     sumEl.innerHTML=''
       +'<div class="order-sum-row"><span>정가 합계</span><span>'+t.origTotal.toLocaleString('ko-KR')+'원</span></div>'
       +(t.discount>0?'<div class="order-sum-row is-disc"><span>총 할인 혜택</span><span>-'+t.discount.toLocaleString('ko-KR')+'원</span></div>':'')
-      +(uf>0?'<div class="order-sum-row is-disc"><span>⚡ 긴급 제작 추가</span><span>+'+uf.toLocaleString('ko-KR')+'원'+(wev.hasCompUrg?'~':'')+'</span></div>':'')
+      +(uf>0?'<div class="order-sum-row is-disc"><span>긴급 제작 추가</span><span>+'+uf.toLocaleString('ko-KR')+'원'+(wev.hasCompUrg?'~':'')+'</span></div>':'')
       +(items.every(function(it){ return it.id==="composite-work"; })
           ? '<div class="order-sum-row"><span>결제 안내</span><span>상담 확정 후 전액 선입금</span></div>'
           : '<div class="order-sum-row"><span>예약금 (선입금)</span><span>'+t.deposit.toLocaleString('ko-KR')+'원</span></div>'
@@ -978,10 +985,8 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     } else {
       parts.push("• 제작 방식: <b>일반 제작</b>");
     }
-    if(ev.filmDead) parts.push("• 식전영상 자료 마감: <b style=\"color:#B86B7E\">"+shortKo(ev.filmDead)+" 오전 9시</b>");
-    if(ev.shortDead) parts.push("• 축가/영상포스터 자료 마감: <b style=\"color:#B86B7E\">"+shortKo(ev.shortDead)+" 오전 9시</b>");
-    if(ev.posterDead) parts.push("• 웨딩포스터/합성 자료 마감: <b style=\"color:#B86B7E\">"+shortKo(ev.posterDead)+" 오전 9시</b>");
-    if(ev.hasThankyou) parts.push("• 땡큐카드: <b style=\"color:#B86B7E\">당일 제작 가능</b> (당일 오전 9시까지 전달)");
+    if(ev.earliestDead) parts.push("• 자료 마감: <b style=\"color:#B86B7E\">"+shortKo(ev.earliestDead)+" 오전 9시</b>");
+    else if(ev.hasThankyou) parts.push("• 자료 마감: <b style=\"color:#B86B7E\">당일 제작 가능</b> (당일 오전 9시까지 전달)");
     if(!parts.length){ statusEl.hidden=true; return; }
     statusEl.className="order-status"+(ev.urgent?" is-urgent":"");
     statusEl.innerHTML=parts.join("<br>");
@@ -1019,7 +1024,6 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     if(!agree){ msg.textContent="⚠️ 주문 전 유의사항 확인 및 동의에 체크해 주세요."; msg.hidden=false; return null; }
 
     var t=calcTotals(items), ev=evalWish(wish, items), lines=[];
-    if(ev&&ev.urgent) lines.push("⚡ [긴급 제작 문의 · 일정 확인 필요]");
     lines.push("[주문서]");
     lines.push("신랑 : "+groom);
     lines.push("신부 : "+bride);
@@ -1030,11 +1034,9 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     lines.push("1차 편집본 수령일(예약일) : "+wish);
     var submittedAt=new Date().toLocaleString("ko-KR",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
     lines.push("제출일시 : "+submittedAt);
-    if(ev&&!ev.invalid){
-      if(ev.filmDead) lines.push("자료 마감(식전) : "+shortKo(ev.filmDead)+" 오전 9시");
-      if(ev.shortDead) lines.push("자료 마감(축가/영상포스터) : "+shortKo(ev.shortDead)+" 오전 9시");
-      if(ev.posterDead) lines.push("자료 마감(웨딩포스터/합성) : "+shortKo(ev.posterDead)+" 오전 9시");
-      if(ev.hasThankyou) lines.push("자료 마감(땡큐카드) : 당일 제작 가능 (당일 오전 9시까지 전달)");
+    if(ev&&!ev.invalid&&!ev.closed){
+      if(ev.earliestDead) lines.push("자료 마감 : "+shortKo(ev.earliestDead)+" 오전 9시");
+      else if(ev.hasThankyou) lines.push("자료 마감 : 당일 제작 가능 (당일 오전 9시까지 전달)");
     }
     lines.push("입금자명 : "+dep);
     lines.push("현금영수증 : "+cash);
@@ -1061,7 +1063,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     var finalTotal=t.total+urgFee, finalBal=Math.max(0,finalTotal-t.deposit);
     lines.push("- 정가 합계 : "+t.origTotal.toLocaleString("ko-KR")+"원");
     if(t.discount>0) lines.push("- 총 할인 : -"+t.discount.toLocaleString("ko-KR")+"원");
-    if(urgFee>0) lines.push("- ⚡ 긴급 제작 추가 : +"+urgFee.toLocaleString("ko-KR")+"원"+(ev.hasCompUrg?"~":""));
+    if(urgFee>0) lines.push("- 긴급 제작 추가 : +"+urgFee.toLocaleString("ko-KR")+"원"+(ev.hasCompUrg?"~":""));
     lines.push("- 최종 금액 : "+finalTotal.toLocaleString("ko-KR")+"원");
     var onlyComp=items.length>0&&items.every(function(it){ return it.id==="composite-work"; });
     if(onlyComp){
