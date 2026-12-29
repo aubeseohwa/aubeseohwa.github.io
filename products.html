@@ -2587,7 +2587,7 @@ br.m-br-m{display:none}
     if(t.discount > 0){
       lines.push("• 총 할인 혜택: -" + t.discount.toLocaleString("ko-KR") + "원");
       t.itemDiscs.forEach(function(d){
-        lines.push("  - " + d.name + " 기본 할인: -" + d.amount.toLocaleString("ko-KR") + "원");
+        lines.push("  - " + d.name + " 출시 기념 할인: -" + d.amount.toLocaleString("ko-KR") + "원");
       });
       if(t.posterDisc > 0) lines.push("  - 식전영상 + 웨딩 포스터 함께 제작 할인: -" + t.posterDisc.toLocaleString("ko-KR") + "원");
       if(t.serenadeDisc > 0) lines.push("  - 식전영상 + 축가영상 함께 제작 할인: -" + t.serenadeDisc.toLocaleString("ko-KR") + "원");
@@ -2654,7 +2654,7 @@ br.m-br-m{display:none}
       + '<div class="cart-summary">'
       + '<div class="cart-sum-row"><span>상품 정가 합계</span><span>'+t.origTotal.toLocaleString('ko-KR')+'원</span></div>'
       + (t.discount > 0 ? '<div class="cart-sum-row is-disc"><span>총 할인 혜택</span><span>-'+t.discount.toLocaleString('ko-KR')+'원</span></div>' : '')
-      + t.itemDiscs.map(function(d){ return '<div class="cart-sum-row is-disc"><span>└ '+esc(d.name)+' 기본 할인</span><span>-'+d.amount.toLocaleString('ko-KR')+'원</span></div>'; }).join('')
+      + t.itemDiscs.map(function(d){ return '<div class="cart-sum-row is-disc"><span>└ '+esc(d.name)+' 출시 기념 할인</span><span>-'+d.amount.toLocaleString('ko-KR')+'원</span></div>'; }).join('')
       + (t.posterDisc > 0 ? '<div class="cart-sum-row is-disc"><span>└ 식전영상+웨딩 포스터 함께 제작</span><span>-'+t.posterDisc.toLocaleString('ko-KR')+'원</span></div>' : '')
       + (t.serenadeDisc > 0 ? '<div class="cart-sum-row is-disc"><span>└ 식전영상+축가영상 함께 제작</span><span>-'+t.serenadeDisc.toLocaleString('ko-KR')+'원</span></div>' : '')
       + (t.videoPosterDisc > 0 ? '<div class="cart-sum-row is-disc"><span>└ 식전영상+영상 포스터 함께 제작</span><span>-'+t.videoPosterDisc.toLocaleString('ko-KR')+'원</span></div>' : '')
