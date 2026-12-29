@@ -1669,7 +1669,7 @@ br.m-br-m{display:none}
       composition:"jpg 이미지 파일 · CMYK (옵션별 선택)", img:"assets/product-wedding-poster-collage.jpg",
       summary:"식장 안내, SNS 공유, 인테리어 소장용으로 활용할 수 있는 고해상도 디지털 이미지 포스터입니다.",
       desc:"‘웨딩 포스터’란? 웨딩 및 스냅 사진으로 제작하는 영화 같은 포스터입니다.\n예식장 포토홀이나 신혼집 인테리어로 활용하시면 좋아요!\n디자인은 식전영상 ‘프리미엄’ 버전과 동일합니다.",
-      info:[["필요한 파일 개수","옵션에 따라 1~2장"],["기본 사이즈","A2 사이즈 (420*594)"]],
+      info:[["제작 소요 기간","평균 3~5일 이내 (주말·공휴일 제외)"],["필요한 파일 개수","옵션에 따라 1~2장"],["기본 사이즈","A2 사이즈 (420*594)"]],
       included:[["수정 횟수","1회"],["합성 작업·워터마크 제거","선택 옵션 기준 1~2장"]],
       priceTableTitle:"옵션별 가격 안내",
       priceTable:[
@@ -1709,7 +1709,7 @@ br.m-br-m{display:none}
       composition:"jpg 파일 (2장 set)", img:"assets/product-11-thankyou-collage.jpg",
       summary:"예식 후 축하해 준 분들께 전하는 감사 인사 디지털 카드로, 여운이 남는 컷과 문구 중심으로 정리합니다.",
       desc:"‘땡큐 카드’란? 결혼식에 참석해주신 하객분들께 전달드리기 좋은 이미지 카드입니다.",
-      info:[["필요한 파일 개수","2장"],["색상 모드","RGB"],["사이즈","4:5 사이즈"]],
+      info:[["제작 소요 기간","당일 제작 가능 (당일 오전 9시까지 자료 전달)"],["필요한 파일 개수","2장"],["색상 모드","RGB"],["사이즈","4:5 사이즈"]],
       included:[["수정 횟수","1회"]],
       eventsGuide:{
         title:"함께 제작 할인 이벤트",
@@ -2591,8 +2591,10 @@ br.m-br-m{display:none}
     var hasFilm = items.some(function(it){ return it.id.indexOf("prewedding-film-")===0 || it.id==="premium-film"; });
     var hasShort = items.some(function(it){ return it.id==="cheering-video" || it.id==="video-poster"; });
     var hasVideoPoster = items.some(function(it){ return it.id==="video-poster"; });
+    var hasPoster3 = items.some(function(it){ return it.id==="wedding-poster" || it.id==="composite-work"; });
+    var hasThankyou = items.some(function(it){ return it.id==="thankyou-card"; });
     var bookedOut = Boolean(CART_URGENT_DATES[key]) || (key >= "2027-01-06" && key <= "2027-01-18");
-    var filmDead = null, shortDead = null, urgent = false;
+    var filmDead = null, shortDead = null, posterDead = null, urgent = false;
     if(hasFilm){
       var raw2w = new Date(d.getTime()); raw2w.setDate(raw2w.getDate()-14);
       filmDead = cartPrevOpen(raw2w);
@@ -2602,7 +2604,11 @@ br.m-br-m{display:none}
       shortDead = cartSubBiz(d, 5);
       if(hasVideoPoster && (bookedOut || shortDead < today)) urgent = true;
     }
-    return { date:d, closed:cartIsClosed(d), urgent:urgent, bookedOut:bookedOut, filmDead:filmDead, shortDead:shortDead, hasFilm:hasFilm, hasShort:hasShort };
+    if(hasPoster3){
+      posterDead = cartSubBiz(d, 3);
+      if(bookedOut || posterDead < today) urgent = true;
+    }
+    return { date:d, closed:cartIsClosed(d), urgent:urgent, bookedOut:bookedOut, filmDead:filmDead, shortDead:shortDead, posterDead:posterDead, hasThankyou:hasThankyou, hasFilm:hasFilm, hasShort:hasShort };
   }
 
   function cleanOptForOrder(lbl){
@@ -2616,14 +2622,10 @@ br.m-br-m{display:none}
     lines.push("[견적 문의]");
     if(info.wishDate) lines.push("1차 수령 희망일 : " + info.wishDate);
     if(ev && !ev.invalid){
-      if(ev.filmDead && ev.shortDead){
-        lines.push("자료 마감(식전) : " + cartShortKo(ev.filmDead) + " 오전 9시");
-        lines.push("자료 마감(축가/포스터) : " + cartShortKo(ev.shortDead) + " 오전 9시");
-      } else if(ev.filmDead){
-        lines.push("자료 전달 마감 : " + cartShortKo(ev.filmDead) + " 오전 9시");
-      } else if(ev.shortDead){
-        lines.push("자료 전달 마감 : " + cartShortKo(ev.shortDead) + " 오전 9시");
-      }
+      if(ev.filmDead) lines.push("자료 마감(식전) : " + cartShortKo(ev.filmDead) + " 오전 9시");
+      if(ev.shortDead) lines.push("자료 마감(축가/영상포스터) : " + cartShortKo(ev.shortDead) + " 오전 9시");
+      if(ev.posterDead) lines.push("자료 마감(웨딩포스터/합성) : " + cartShortKo(ev.posterDead) + " 오전 9시");
+      if(ev.hasThankyou) lines.push("자료 마감(땡큐카드) : 당일 제작 가능 (당일 오전 9시까지 전달)");
     }
     lines.push("");
     lines.push("■ 선택 상품 (" + items.length + "건)");
@@ -2650,7 +2652,12 @@ br.m-br-m{display:none}
     lines.push("- 정가 합계 : " + t.origTotal.toLocaleString("ko-KR") + "원");
     if(t.discount > 0) lines.push("- 총 할인 : -" + t.discount.toLocaleString("ko-KR") + "원");
     lines.push("- 최종 금액 : " + t.total.toLocaleString("ko-KR") + "원");
-    lines.push("  (예약금 " + t.deposit.toLocaleString("ko-KR") + "원 / 잔금 " + t.balance.toLocaleString("ko-KR") + "원)");
+    var onlyComp = items.length > 0 && items.every(function(it){ return it.id==="composite-work"; });
+    if(onlyComp){
+      lines.push("  (상담 확정 후 전액 선입금)");
+    } else {
+      lines.push("  (예약금 " + t.deposit.toLocaleString("ko-KR") + "원 / 잔금 " + t.balance.toLocaleString("ko-KR") + "원)");
+    }
     return lines.join("\n");
   }
   function updateCartDateStatus(){
@@ -2677,6 +2684,8 @@ br.m-br-m{display:none}
     }
     if(ev.filmDead) parts.push("• 식전영상 자료 마감: <b>" + cartShortKo(ev.filmDead) + " 오전 9시</b>");
     if(ev.shortDead) parts.push("• 축가/영상포스터 자료 마감: <b>" + cartShortKo(ev.shortDead) + " 오전 9시</b>");
+    if(ev.posterDead) parts.push("• 웨딩포스터/합성 자료 마감: <b>" + cartShortKo(ev.posterDead) + " 오전 9시</b>");
+    if(ev.hasThankyou) parts.push("• 땡큐카드: <b>당일 제작 가능</b> (당일 오전 9시까지 전달)");
     if(!parts.length){ el.hidden = true; return; }
     el.className = "cart-date-status" + (ev.urgent ? " is-urgent" : "");
     el.innerHTML = parts.join("<br>");
@@ -2743,8 +2752,10 @@ br.m-br-m{display:none}
       + (t.serenadeDisc > 0 ? '<div class="cart-sum-row is-disc"><span>└ 식전영상+축가영상 함께 제작</span><span>-'+t.serenadeDisc.toLocaleString('ko-KR')+'원</span></div>' : '')
       + (t.videoPosterDisc > 0 ? '<div class="cart-sum-row is-disc"><span>└ 식전영상+영상 포스터 함께 제작</span><span>-'+t.videoPosterDisc.toLocaleString('ko-KR')+'원</span></div>' : '')
       + (t.thankyouDisc > 0 ? '<div class="cart-sum-row is-disc"><span>└ 식전영상+땡큐 카드 함께 제작</span><span>-'+t.thankyouDisc.toLocaleString('ko-KR')+'원</span></div>' : '')
-      + '<div class="cart-sum-row"><span>예약금 합계 (선입금)</span><span>'+t.deposit.toLocaleString('ko-KR')+'원</span></div>'
-      + '<div class="cart-sum-row"><span>잔금 (작업 마무리 후 최종본 수령 전)</span><span>'+t.balance.toLocaleString('ko-KR')+'원</span></div>'
+      + (items.every(function(it){ return it.id==="composite-work"; })
+          ? '<div class="cart-sum-row"><span>결제 안내</span><span>상담 확정 후 전액 선입금</span></div>'
+          : '<div class="cart-sum-row"><span>예약금 합계 (선입금)</span><span>'+t.deposit.toLocaleString('ko-KR')+'원</span></div>'
+            + '<div class="cart-sum-row"><span>잔금 (작업 마무리 후 최종본 수령 전)</span><span>'+t.balance.toLocaleString('ko-KR')+'원</span></div>')
       + '<div class="cart-sum-row is-total"><span>총 예상 금액</span><span>'+t.total.toLocaleString('ko-KR')+'원</span></div>'
       + '</div>'
       + '<div class="cart-fields">'

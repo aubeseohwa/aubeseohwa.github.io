@@ -866,8 +866,10 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     var hasFilm=items.some(function(it){ return it.id.indexOf("prewedding-film-")===0||it.id==="premium-film"; });
     var hasShort=items.some(function(it){ return it.id==="cheering-video"||it.id==="video-poster"; });
     var hasVP=items.some(function(it){ return it.id==="video-poster"; });
+    var hasPoster3=items.some(function(it){ return it.id==="wedding-poster"||it.id==="composite-work"; });
+    var hasThankyou=items.some(function(it){ return it.id==="thankyou-card"; });
     var bookedOut=Boolean(URGENT[key])||(key>="2027-01-06"&&key<="2027-01-18");
-    var filmDead=null, shortDead=null, urgent=false;
+    var filmDead=null, shortDead=null, posterDead=null, urgent=false;
     if(hasFilm){
       var raw2w=new Date(d.getTime()); raw2w.setDate(raw2w.getDate()-14);
       filmDead=prevOpen(raw2w);
@@ -877,7 +879,11 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
       shortDead=subBiz(d,5);
       if(hasVP&&(bookedOut||shortDead<today)) urgent=true;
     }
-    return {closed:isClosed(d), urgent:urgent, filmDead:filmDead, shortDead:shortDead};
+    if(hasPoster3){
+      posterDead=subBiz(d,3);
+      if(bookedOut||posterDead<today) urgent=true;
+    }
+    return {closed:isClosed(d), urgent:urgent, filmDead:filmDead, shortDead:shortDead, posterDead:posterDead, hasThankyou:hasThankyou};
   }
 
   var listEl=document.getElementById("orderList"), sumEl=document.getElementById("orderSum");
@@ -908,8 +914,10 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     sumEl.innerHTML=''
       +'<div class="order-sum-row"><span>정가 합계</span><span>'+t.origTotal.toLocaleString('ko-KR')+'원</span></div>'
       +(t.discount>0?'<div class="order-sum-row is-disc"><span>총 할인 혜택</span><span>-'+t.discount.toLocaleString('ko-KR')+'원</span></div>':'')
-      +'<div class="order-sum-row"><span>예약금 (선입금)</span><span>'+t.deposit.toLocaleString('ko-KR')+'원</span></div>'
-      +'<div class="order-sum-row"><span>잔금 (최종본 수령 전)</span><span>'+t.balance.toLocaleString('ko-KR')+'원</span></div>'
+      +(items.every(function(it){ return it.id==="composite-work"; })
+          ? '<div class="order-sum-row"><span>결제 안내</span><span>상담 확정 후 전액 선입금</span></div>'
+          : '<div class="order-sum-row"><span>예약금 (선입금)</span><span>'+t.deposit.toLocaleString('ko-KR')+'원</span></div>'
+            +'<div class="order-sum-row"><span>잔금 (최종본 수령 전)</span><span>'+t.balance.toLocaleString('ko-KR')+'원</span></div>')
       +'<div class="order-sum-row is-total"><span>최종 금액</span><span>'+t.total.toLocaleString('ko-KR')+'원</span></div>';
     var vf=document.getElementById("ordVenueField");
     if(vf) vf.hidden=!items.some(function(it){ return it.id==="prewedding-film-베이직"; });
@@ -954,6 +962,8 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     if(ev.urgent) parts.push("<b>⚡ 긴급 제작 대상 일정입니다</b>");
     if(ev.filmDead) parts.push("• 식전영상 자료 마감: <b style=\"color:#B86B7E\">"+shortKo(ev.filmDead)+" 오전 9시</b>");
     if(ev.shortDead) parts.push("• 축가/영상포스터 자료 마감: <b style=\"color:#B86B7E\">"+shortKo(ev.shortDead)+" 오전 9시</b>");
+    if(ev.posterDead) parts.push("• 웨딩포스터/합성 자료 마감: <b style=\"color:#B86B7E\">"+shortKo(ev.posterDead)+" 오전 9시</b>");
+    if(ev.hasThankyou) parts.push("• 땡큐카드: <b style=\"color:#B86B7E\">당일 제작 가능</b> (당일 오전 9시까지 전달)");
     if(!parts.length){ statusEl.hidden=true; return; }
     statusEl.className="order-status"+(ev.urgent?" is-urgent":"");
     statusEl.innerHTML=parts.join("<br>");
@@ -998,12 +1008,13 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     lines.push("예식일 : "+wed);
     if(hasBasic&&venue) lines.push("예식장(영문) : "+venue);
     lines.push("1차 편집본 수령일(예약일) : "+wish);
+    var submittedAt=new Date().toLocaleString("ko-KR",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:false});
+    lines.push("제출일시 : "+submittedAt);
     if(ev&&!ev.invalid){
-      if(ev.filmDead&&ev.shortDead){
-        lines.push("자료 마감(식전) : "+shortKo(ev.filmDead)+" 오전 9시");
-        lines.push("자료 마감(축가/포스터) : "+shortKo(ev.shortDead)+" 오전 9시");
-      } else if(ev.filmDead){ lines.push("자료 전달 마감 : "+shortKo(ev.filmDead)+" 오전 9시"); }
-      else if(ev.shortDead){ lines.push("자료 전달 마감 : "+shortKo(ev.shortDead)+" 오전 9시"); }
+      if(ev.filmDead) lines.push("자료 마감(식전) : "+shortKo(ev.filmDead)+" 오전 9시");
+      if(ev.shortDead) lines.push("자료 마감(축가/영상포스터) : "+shortKo(ev.shortDead)+" 오전 9시");
+      if(ev.posterDead) lines.push("자료 마감(웨딩포스터/합성) : "+shortKo(ev.posterDead)+" 오전 9시");
+      if(ev.hasThankyou) lines.push("자료 마감(땡큐카드) : 당일 제작 가능 (당일 오전 9시까지 전달)");
     }
     lines.push("입금자명 : "+dep);
     lines.push("현금영수증 : "+cash);
@@ -1029,10 +1040,15 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     lines.push("- 정가 합계 : "+t.origTotal.toLocaleString("ko-KR")+"원");
     if(t.discount>0) lines.push("- 총 할인 : -"+t.discount.toLocaleString("ko-KR")+"원");
     lines.push("- 최종 금액 : "+t.total.toLocaleString("ko-KR")+"원");
-    lines.push("  (예약금 "+t.deposit.toLocaleString("ko-KR")+"원 / 잔금 "+t.balance.toLocaleString("ko-KR")+"원)");
+    var onlyComp=items.length>0&&items.every(function(it){ return it.id==="composite-work"; });
+    if(onlyComp){
+      lines.push("  (상담 확정 후 전액 선입금)");
+    } else {
+      lines.push("  (예약금 "+t.deposit.toLocaleString("ko-KR")+"원 / 잔금 "+t.balance.toLocaleString("ko-KR")+"원)");
+    }
     lines.push("");
     lines.push("■ 유의사항 동의 : 확인 및 동의함 ✓");
-    return { groom:groom, bride:bride, wed:wed, wish:wish, venue:venue, dep:dep, cash:cash, memo:memo, items:items, totals:t, text:lines.join("\n") };
+    return { groom:groom, bride:bride, wed:wed, wish:wish, venue:venue, dep:dep, cash:cash, memo:memo, items:items, totals:t, onlyComp:onlyComp, submittedAt:submittedAt, text:lines.join("\n") };
   }
 
   document.getElementById("ordSubmitBtn").addEventListener("click", function(){
@@ -1049,6 +1065,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
         access_key:"95b40f8a-0fd8-47b3-a204-b67b34fad80a",
         subject:"[오브서화 주문서] "+data.groom+" · "+data.bride+" (1차 "+data.wish+")",
         from_name:"오브서화 주문서",
+        제출일시:data.submittedAt,
         신랑성함:data.groom,
         신부성함:data.bride,
         예식일:data.wed,
@@ -1066,8 +1083,24 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     }).then(function(res){
       if(!res || !res.success) throw new Error("web3forms_failed");
       btn.textContent="✓ 제출 완료";
-      msg.textContent="✓ 주문서가 오브서화로 정상 제출되었습니다!\n카카오톡 채널에 '주문서 제출 완료'라고만 남겨주시면 확인 후 안내드릴게요.";
+      var payLine = data.onlyComp
+        ? "입금 안내 : <b>상담 확정 후 전액 선입금</b>"
+        : "입금하실 예약금 : <b style=\"color:#B86B7E\">"+data.totals.deposit.toLocaleString("ko-KR")+"원</b>";
+      msg.innerHTML=''
+        +'<div style="margin-top:6px;padding:14px 16px;border-radius:12px;border:1px solid #f0e1e6;background:#fcf9fa;line-height:1.75">'
+        +'<b>✓ 주문서가 오브서화로 정상 제출되었습니다!</b><br>'
+        +payLine+'<br>'
+        +'입금 계좌 : <b>카카오뱅크 3333-31-8109462 (서화필름)</b> '
+        +'<button type="button" id="copyAcctBtn" style="margin-left:4px;padding:3px 9px;border-radius:999px;border:1px solid #1E1B1C;background:#1E1B1C;color:#fff;font-family:var(--ko);font-size:11px;font-weight:700;cursor:pointer">계좌 복사</button>'
+        +'<div style="margin-top:6px;font-size:12px;color:var(--sub)">입금 후 카카오톡 채널에 <b>'주문서 제출 및 입금 완료'</b>라고 남겨주시면 확인 후 안내드릴게요.</div>'
+        +'</div>';
       msg.hidden=false;
+      var cb=document.getElementById("copyAcctBtn");
+      if(cb){ cb.addEventListener("click", function(){
+        if(navigator.clipboard&&navigator.clipboard.writeText){
+          navigator.clipboard.writeText("3333-31-8109462").then(function(){ cb.textContent="✓ 복사됨"; });
+        }
+      }); }
     }).catch(function(){
       btn.disabled=false;
       btn.textContent="✉️ 주문서 제출하기";
