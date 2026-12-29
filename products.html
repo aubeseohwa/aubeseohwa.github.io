@@ -531,7 +531,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 .m-interlude-label{font-family:var(--ko);font-weight:700;font-size:12.5px;line-height:1.55;letter-spacing:.005em;color:var(--ink);word-break:keep-all}
 .m-interlude-desc{margin-top:4px;font-size:11.5px;line-height:1.75;color:var(--ink-2);word-break:keep-all;text-wrap:balance}
 html.is-embed,html.is-embed body{background:transparent!important}
-html.is-embed body > *:not(#productModal){display:none!important}
+html.is-embed body > *:not(#productModal):not(#cartModal):not(#cartFab){display:none!important}
 @media(min-width:600px){
   .m-interlude-grid{grid-template-columns:1fr;gap:14px}
   .m-interlude-card{padding:11px 11px 14px}
@@ -805,6 +805,36 @@ br.m-br-m{display:none}
 }
 .m-links{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
 .m-links .btn{flex:1 1 140px;min-height:46px;padding:0 14px;font-size:12.5px}
+/* ── Cart / Estimate Bag ── */
+.m-opt-wrap{margin-top:20px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
+.m-opt-label{margin:0 0 8px;font-family:var(--ko);font-weight:700;font-size:12px;color:var(--ink)}
+.m-opt-list{display:flex;flex-wrap:wrap;gap:6px}
+.m-opt-btn{padding:6px 11px 5px;border:1px solid var(--line-2);border-radius:999px;background:#fff;font-family:var(--ko);font-size:11.5px;line-height:1.45;color:var(--ink-2);transition:all .18s ease}
+.m-opt-btn:hover{border-color:var(--ink);color:var(--ink)}
+.m-opt-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cart-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:var(--ink);color:#fff;font-family:var(--ko);font-weight:700;font-size:13px;box-shadow:0 16px 36px -12px rgba(30,29,27,.45);transition:transform .2s ease,background .2s ease}
+.cart-fab:hover{transform:translateY(-2px);background:#34322F}
+.cart-fab[hidden]{display:none}
+.cart-fab-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:700}
+.cart-body{padding:26px 22px 28px}
+.cart-title{margin:0;font-family:var(--ko);font-weight:700;font-size:20px;color:var(--ink)}
+.cart-sub{margin:6px 0 0;font-size:12.5px;line-height:1.7;color:var(--sub);word-break:keep-all}
+.cart-items{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.cart-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+.cart-item-info{min-width:0;flex:1}
+.cart-item-name{margin:0;font-weight:700;font-size:13.5px;color:var(--ink)}
+.cart-item-opt{margin:2px 0 0;font-size:11.5px;color:var(--sub)}
+.cart-item-price{margin:4px 0 0;font-size:12.5px;font-weight:700;color:var(--accent)}
+.cart-item-del{flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-2);background:#fff;color:var(--sub);font-size:15px;display:grid;place-items:center}
+.cart-item-del:hover{border-color:var(--ink);color:var(--ink)}
+.cart-summary{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.cart-sum-row{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;line-height:1.8;color:var(--ink-2)}
+.cart-sum-row.is-disc{color:var(--accent);font-weight:700}
+.cart-sum-row.is-total{margin-top:6px;padding-top:8px;border-top:1px solid var(--line-2);font-size:14.5px;font-weight:700;color:var(--ink)}
+.cart-fields{margin-top:14px;display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:560px){.cart-fields{grid-template-columns:1fr 1fr}}
+.cart-input{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line-2);border-radius:10px;background:#fff;font-family:var(--ko);font-size:12.5px;color:var(--ink)}
+.cart-copy-msg{margin:10px 0 0;font-size:12px;font-weight:700;color:var(--accent);text-align:center}
 @media(max-width:640px){
   dialog.modal{width:100vw;max-width:none;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
   .modal-scroll{height:100dvh;max-height:100dvh}
@@ -982,6 +1012,18 @@ br.m-br-m{display:none}
   <div class="modal-scroll">
     <button class="modal-close" type="button" aria-label="닫기" data-close>×</button>
     <div id="modalContent"></div>
+  </div>
+</dialog>
+
+<!-- ══════════ CART / ESTIMATE MODAL & FAB ══════════ -->
+<button type="button" class="cart-fab" id="cartFab" hidden>
+  <span>🛒 견적함</span>
+  <span class="cart-fab-count" id="cartFabCount">0</span>
+</button>
+<dialog class="modal" id="cartModal" aria-labelledby="cartTitle">
+  <div class="modal-scroll">
+    <button class="modal-close" type="button" aria-label="닫기" data-cart-close>×</button>
+    <div class="cart-body" id="cartContent"></div>
   </div>
 </dialog>
 <script>
@@ -2004,6 +2046,54 @@ br.m-br-m{display:none}
       + '</div>'
       + '</div>';
   }
+  var CART_OPTIONS = {
+    "prewedding-film-기본": [
+      { label:"1레벨 (기본)", price:120000, deposit:50000 },
+      { label:"2레벨", price:135000, deposit:50000 },
+      { label:"3레벨", price:160000, deposit:50000 }
+    ],
+    "prewedding-film-베이직": [
+      { label:"1레벨 (기본)", price:120000, deposit:50000 },
+      { label:"2레벨", price:135000, deposit:50000 },
+      { label:"3레벨", price:160000, deposit:50000 }
+    ],
+    "prewedding-film-포스터": [
+      { label:"1레벨 (기본)", price:120000, deposit:50000 },
+      { label:"2레벨", price:135000, deposit:50000 },
+      { label:"3레벨", price:160000, deposit:50000 }
+    ],
+    "premium-film": [
+      { label:"1레벨 (기본)", price:175000, deposit:100000 },
+      { label:"2레벨", price:190000, deposit:100000 },
+      { label:"3레벨", price:215000, deposit:100000 }
+    ],
+    "cheering-video": [
+      (function(){
+        var now = new Date();
+        var end = new Date(2027, 1, 4, 23, 59, 59);
+        return now <= end
+          ? { label:"출시 기념 특가 (01.04–02.04)", price:39000, deposit:30000 }
+          : { label:"기본 (정가)", price:55000, deposit:30000 };
+      })()
+    ],
+    "video-poster": [
+      { label:"1레벨 (기본)", price:30000, deposit:10000 }
+    ],
+    "wedding-poster": [
+      { label:"메인 단품", price:20000, deposit:10000 },
+      { label:"메인+단색 세트", price:25000, deposit:10000 },
+      { label:"6컷 콜라주", price:30000, deposit:10000 },
+      { label:"6컷 콜라주+단색 세트", price:35000, deposit:10000 }
+    ],
+    "thankyou-card": [
+      { label:"기본", price:7000, deposit:0 }
+    ],
+    "composite-work": [
+      { label:"1단계 (상담 확정)", price:5000, deposit:0 },
+      { label:"2단계 (상담 확정)", price:10000, deposit:0 },
+      { label:"3단계 (상담 확정)", price:30000, deposit:0 }
+    ]
+  };
   function openProduct(id){
     var p = PRODUCTS.filter(function(x){ return x.id === id; })[0];
     if(!p || p.hidden) return;
@@ -2121,8 +2211,17 @@ br.m-br-m{display:none}
         + '</div></div>';
     }
     if(p.notes && p.notes.length){ html += '<div class="m-notes">'+(p.notesTitle ? '<p class="m-notes-title">'+esc(p.notesTitle)+'</p>' : '')+'<ul>'+p.notes.map(function(n){ return '<li>'+escLines(n)+'</li>'; }).join("")+'</ul></div>'; }
+    var cartOpts = CART_OPTIONS[p.id];
+    if(cartOpts && cartOpts.length > 1){
+      html += '<div class="m-opt-wrap" data-cart-opts><p class="m-opt-label">견적함 옵션 선택</p><div class="m-opt-list">'
+        + cartOpts.map(function(o, idx){
+            return '<button type="button" class="m-opt-btn" data-opt-idx="'+idx+'" aria-pressed="'+(idx===0?'true':'false')+'">'+esc(o.label)+' · '+o.price.toLocaleString('ko-KR')+'원</button>';
+          }).join('')
+        + '</div></div>';
+    }
     html += '<div class="m-links">'
-      + '<a class="btn btn-dark" href="'+KAKAO+'" target="_blank" rel="noopener">카카오톡으로 문의</a>'
+      + (cartOpts ? '<button type="button" class="btn btn-dark" data-add-cart="'+esc(p.id)+'">🛒 견적함에 담기</button>' : '')
+      + '<a class="btn '+(cartOpts ? 'btn-line' : 'btn-dark')+'" href="'+KAKAO+'" target="_blank" rel="noopener">카카오톡으로 문의</a>'
       + '</div></div>';
     modalContent.innerHTML = html;
     initModalDeadlineCalendar(modalContent);
@@ -2245,6 +2344,155 @@ br.m-br-m{display:none}
       else { card.setAttribute("hidden", ""); }
     });
   });
+
+  /* ── Cart / Estimate Bag ── */
+  var CART_KEY = "aube_estimate_cart_v1";
+  var cartFab = document.getElementById("cartFab");
+  var cartFabCount = document.getElementById("cartFabCount");
+  var cartModal = document.getElementById("cartModal");
+  var cartContent = document.getElementById("cartContent");
+
+  function loadCart(){
+    try { return JSON.parse(localStorage.getItem(CART_KEY) || "[]") || []; }
+    catch(e){ return []; }
+  }
+  function saveCart(items){
+    try { localStorage.setItem(CART_KEY, JSON.stringify(items)); } catch(e){}
+    updateCartFab(items);
+  }
+  function updateCartFab(items){
+    var list = items || loadCart();
+    if(cartFabCount) cartFabCount.textContent = String(list.length);
+    if(cartFab) cartFab.hidden = list.length === 0;
+  }
+  function calcCartTotals(items){
+    var subtotal = 0, deposit = 0, hasFilm = false, hasPoster = false;
+    items.forEach(function(it){
+      subtotal += Number(it.price || 0);
+      deposit += Number(it.deposit || 0);
+      if(it.id.indexOf("prewedding-film-") === 0 || it.id === "premium-film") hasFilm = true;
+      if(it.id === "wedding-poster") hasPoster = true;
+    });
+    var discount = (hasFilm && hasPoster) ? 5000 : 0;
+    var total = Math.max(0, subtotal - discount);
+    var balance = Math.max(0, total - deposit);
+    return { subtotal:subtotal, discount:discount, total:total, deposit:deposit, balance:balance };
+  }
+  function buildOrderText(items, clientName, wishDate){
+    var t = calcCartTotals(items);
+    var lines = ["[오브서화 주문서]"];
+    if(clientName) lines.push("• 성함: " + clientName);
+    if(wishDate) lines.push("• 1차 편집본 수령 희망일: " + wishDate);
+    lines.push("• 선택 상품 (" + items.length + "건):");
+    items.forEach(function(it, idx){
+      lines.push("  " + (idx + 1) + ". " + it.name + " (" + it.optLabel + ") — " + Number(it.price).toLocaleString("ko-KR") + "원");
+    });
+    if(t.discount > 0) lines.push("• 식전영상 + 웨딩 포스터 함께 제작 할인: -" + t.discount.toLocaleString("ko-KR") + "원");
+    lines.push("• 총 예상 금액: " + t.total.toLocaleString("ko-KR") + "원");
+    lines.push("• 예약금 합계: " + t.deposit.toLocaleString("ko-KR") + "원 / 잔금: " + t.balance.toLocaleString("ko-KR") + "원");
+    return lines.join("\n");
+  }
+  function renderCartModal(){
+    var items = loadCart();
+    if(!items.length){
+      cartContent.innerHTML = '<h3 class="cart-title" id="cartTitle">🛒 견적함</h3>'
+        + '<p class="cart-sub">아직 담긴 상품이 없어요. 원하시는 상품을 눌러 <b>견적함에 담기</b>를 선택해 보세요.</p>';
+      return;
+    }
+    var t = calcCartTotals(items);
+    var rows = items.map(function(it, idx){
+      return '<div class="cart-item">'
+        + '<div class="cart-item-info">'
+        + '<p class="cart-item-name">'+esc(it.name)+'</p>'
+        + '<p class="cart-item-opt">'+esc(it.optLabel)+(it.deposit ? ' · 예약금 '+Number(it.deposit).toLocaleString('ko-KR')+'원' : '')+'</p>'
+        + '<p class="cart-item-price">'+Number(it.price).toLocaleString('ko-KR')+'원</p>'
+        + '</div>'
+        + '<button type="button" class="cart-item-del" data-cart-del="'+idx+'" aria-label="삭제">×</button>'
+        + '</div>';
+    }).join('');
+    cartContent.innerHTML = '<h3 class="cart-title" id="cartTitle">🛒 견적함</h3>'
+      + '<p class="cart-sub">선택하신 상품의 예상 금액과 예약금을 한 번에 확인하고, 주문서를 복사해 카카오톡 채널로 보내주세요.</p>'
+      + '<div class="cart-items">'+rows+'</div>'
+      + '<div class="cart-summary">'
+      + '<div class="cart-sum-row"><span>상품 합계</span><span>'+t.subtotal.toLocaleString('ko-KR')+'원</span></div>'
+      + (t.discount > 0 ? '<div class="cart-sum-row is-disc"><span>식전영상+웨딩 포스터 함께 제작 할인</span><span>-'+t.discount.toLocaleString('ko-KR')+'원</span></div>' : '')
+      + '<div class="cart-sum-row"><span>예약금 합계 (선입금)</span><span>'+t.deposit.toLocaleString('ko-KR')+'원</span></div>'
+      + '<div class="cart-sum-row"><span>잔금 (1차 편집본 확인 후)</span><span>'+t.balance.toLocaleString('ko-KR')+'원</span></div>'
+      + '<div class="cart-sum-row is-total"><span>총 예상 금액</span><span>'+t.total.toLocaleString('ko-KR')+'원</span></div>'
+      + '</div>'
+      + '<div class="cart-fields">'
+      + '<input type="text" class="cart-input" id="cartClientInput" placeholder="신랑·신부 성함 (선택)">'
+      + '<input type="text" class="cart-input" id="cartDateInput" placeholder="1차 수령 희망일 (예: 2027-02-15)">'
+      + '</div>'
+      + '<div class="m-links">'
+      + '<button type="button" class="btn btn-dark" id="cartCopyBtn">📋 주문서 복사하기</button>'
+      + '<a class="btn btn-line" href="'+KAKAO+'" target="_blank" rel="noopener">카카오톡 채널 열기</a>'
+      + '</div>'
+      + '<p class="cart-copy-msg" id="cartCopyMsg" hidden></p>';
+  }
+  function openCartModal(){
+    renderCartModal();
+    if(typeof cartModal.showModal === "function"){ cartModal.showModal(); }
+    else { cartModal.setAttribute("open",""); }
+  }
+  function closeCartModal(){
+    if(typeof cartModal.close === "function" && cartModal.open){ cartModal.close(); }
+    else { cartModal.removeAttribute("open"); }
+  }
+
+  modal.addEventListener("click", function(e){
+    var optBtn = e.target.closest ? e.target.closest("button[data-opt-idx]") : null;
+    if(optBtn && modalContent.contains(optBtn)){
+      var wrap = optBtn.closest("[data-cart-opts]");
+      if(wrap) wrap.querySelectorAll("button[data-opt-idx]").forEach(function(b){ b.setAttribute("aria-pressed", b===optBtn ? "true" : "false"); });
+      return;
+    }
+    var addBtn = e.target.closest ? e.target.closest("button[data-add-cart]") : null;
+    if(addBtn && modalContent.contains(addBtn)){
+      var pid = addBtn.getAttribute("data-add-cart");
+      var prod = PRODUCTS.filter(function(x){ return x.id === pid; })[0];
+      var opts = CART_OPTIONS[pid] || [];
+      if(!prod || !opts.length) return;
+      var activeOpt = modalContent.querySelector("[data-cart-opts] button[aria-pressed='true']");
+      var idx = activeOpt ? parseInt(activeOpt.getAttribute("data-opt-idx"), 10) : 0;
+      var chosen = opts[idx] || opts[0];
+      var cart = loadCart();
+      cart.push({ id:prod.id, name:prod.name, optLabel:chosen.label, price:chosen.price, deposit:chosen.deposit });
+      saveCart(cart);
+      addBtn.textContent = "✓ 견적함에 담았어요 (" + cart.length + ")";
+      setTimeout(function(){ if(addBtn) addBtn.textContent = "🛒 견적함에 담기"; }, 1400);
+    }
+  });
+
+  if(cartFab) cartFab.addEventListener("click", openCartModal);
+  if(cartModal) cartModal.addEventListener("click", function(e){
+    if(e.target === cartModal || e.target.closest("[data-cart-close]")){ closeCartModal(); return; }
+    var del = e.target.closest ? e.target.closest("button[data-cart-del]") : null;
+    if(del){
+      var idx = parseInt(del.getAttribute("data-cart-del"), 10);
+      var cart = loadCart();
+      cart.splice(idx, 1);
+      saveCart(cart);
+      renderCartModal();
+      return;
+    }
+    if(e.target && e.target.id === "cartCopyBtn"){
+      var cname = (document.getElementById("cartClientInput") || {}).value || "";
+      var wdate = (document.getElementById("cartDateInput") || {}).value || "";
+      var txt = buildOrderText(loadCart(), cname.trim(), wdate.trim());
+      var msgEl = document.getElementById("cartCopyMsg");
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(function(){
+          if(msgEl){ msgEl.textContent = "✓ 주문서가 복사되었어요! 카카오톡 채널에 붙여넣어 보내주세요."; msgEl.hidden = false; }
+        }).catch(function(){
+          if(msgEl){ msgEl.textContent = txt; msgEl.hidden = false; }
+        });
+      } else if(msgEl){
+        msgEl.textContent = txt; msgEl.hidden = false;
+      }
+    }
+  });
+  updateCartFab();
 
   /* ── Deep link: products.html?product=<id> → 해당 상품 상세 모달 자동 열기 ── */
   (function(){
