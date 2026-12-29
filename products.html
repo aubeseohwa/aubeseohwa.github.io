@@ -827,8 +827,12 @@ br.m-br-m{display:none}
 .cart-items{margin-top:18px;display:flex;flex-direction:column;gap:10px}
 .cart-item{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#fff}
 .cart-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
-.cart-item-edits{display:flex;flex-direction:column;gap:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.cart-item-edits{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px dashed var(--line)}
+.cart-item-edits[hidden]{display:none}
 .cart-item-edits .m-select{padding:7px 30px 7px 10px;font-size:11.5px;border-radius:8px}
+.cart-item-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
+.cart-edit-toggle{padding:0;border:0;background:none;font-family:var(--ko);font-size:11.5px;color:var(--sub);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cart-edit-toggle:hover{color:var(--ink)}
 .cart-item-info{min-width:0;flex:1}
 .cart-item-name{margin:0;font-weight:700;font-size:13.5px;color:var(--ink)}
 .cart-item-opt{margin:2px 0 0;font-size:11.5px;color:var(--sub)}
@@ -2109,9 +2113,9 @@ br.m-br-m{display:none}
     ],
     "wedding-poster": [
       { label:"메인 단품", price:20000, deposit:10000 },
-      { label:"메인+단색 세트", price:25000, deposit:10000 },
-      { label:"6컷 콜라주", price:30000, deposit:10000 },
-      { label:"6컷 콜라주+단색 세트", price:35000, deposit:10000 }
+      { label:"메인+단색", price:25000, deposit:10000 },
+      { label:"메인+메인", price:30000, deposit:10000 },
+      { label:"메인+메인+단색", price:35000, deposit:10000 }
     ],
     "thankyou-card": [
       { label:"기본", price:7000, deposit:0 }
@@ -2525,9 +2529,10 @@ br.m-br-m{display:none}
       if(typeof it.resIdx !== "number" && hasRes){
         RES_OPTIONS.forEach(function(r, ri){ if(String(it.optLabel||"").indexOf(r.label) !== -1) curResIdx = ri; });
       }
+      var hasEdits = (opts.length > 1 || hasRes);
       var editHtml = '';
-      if(opts.length > 1 || hasRes){
-        editHtml += '<div class="cart-item-edits">';
+      if(hasEdits){
+        editHtml += '<div class="cart-item-edits" id="cartEdit_'+idx+'" hidden>';
         if(opts.length > 1){
           editHtml += '<select class="m-select" data-cart-edit-opt="'+idx+'" aria-label="옵션 변경">'
             + opts.map(function(o, oi){ return '<option value="'+oi+'"'+(oi===curOptIdx?' selected':'')+'>'+esc(o.label)+' · '+o.price.toLocaleString('ko-KR')+'원</option>'; }).join('')
@@ -2545,7 +2550,10 @@ br.m-br-m{display:none}
         + '<div class="cart-item-info">'
         + '<p class="cart-item-name">'+esc(it.name)+'</p>'
         + '<p class="cart-item-opt">'+esc(it.optLabel)+(it.deposit ? ' · 예약금 '+Number(it.deposit).toLocaleString('ko-KR')+'원' : '')+'</p>'
+        + '<div class="cart-item-foot">'
         + '<p class="cart-item-price">'+Number(it.price).toLocaleString('ko-KR')+'원</p>'
+        + (hasEdits ? '<button type="button" class="cart-edit-toggle" data-cart-toggle="'+idx+'" aria-expanded="false">옵션 수정</button>' : '')
+        + '</div>'
         + '</div>'
         + '<button type="button" class="cart-item-del" data-cart-del="'+idx+'" aria-label="삭제">×</button>'
         + '</div>'
@@ -2676,6 +2684,18 @@ br.m-br-m{display:none}
   });
   if(cartModal) cartModal.addEventListener("click", function(e){
     if(e.target === cartModal || e.target.closest("[data-cart-close]")){ closeCartModal(); return; }
+    var tog = e.target.closest ? e.target.closest("button[data-cart-toggle]") : null;
+    if(tog){
+      var tIdx = tog.getAttribute("data-cart-toggle");
+      var box = document.getElementById("cartEdit_" + tIdx);
+      if(box){
+        var nextHidden = !box.hidden;
+        box.hidden = nextHidden;
+        tog.setAttribute("aria-expanded", nextHidden ? "false" : "true");
+        tog.textContent = nextHidden ? "옵션 수정" : "닫기";
+      }
+      return;
+    }
     var del = e.target.closest ? e.target.closest("button[data-cart-del]") : null;
     if(del){
       var idx = parseInt(del.getAttribute("data-cart-del"), 10);
