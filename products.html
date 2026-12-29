@@ -1264,7 +1264,7 @@ br.m-br-m{display:none}
       summary:d.summary, desc:d.desc,
       info:[["오프닝 디자인", d.name]].concat(PREWEDDING_INFO),
       included:PREWEDDING_INCLUDED,
-      openings:[{img:d.opening, label:d.name + " 디자인"}],
+      openings:d.openings || [{img:d.opening, label:d.name + " 디자인"}],
       intro:PREWEDDING_INTRO,
       dating:PREWEDDING_DATING,
       wedding:PREWEDDING_WEDDING,
@@ -1320,19 +1320,19 @@ br.m-br-m{display:none}
     },
     preweddingFilm({
       id:"prewedding-film-기본", name:"기본", badges:[{t:"BEST",c:"best"}],
-      img:"assets/product-04-basic.jpg?v=2", opening:"assets/opening-기본-1.jpg?v=2",
+      img:"assets/product-04-basic.jpg?v=2", openings:[{img:"assets/opening-기본-1.jpg?v=2",label:"기본 디자인 · 예시 1"},{img:"assets/opening-기본-2.jpg",label:"기본 디자인 · 예시 2"}],
       summary:"LP 레코드와 감성적인 문구, 은은한 파티클로\n사랑스럽고 포근한 분위기를 담은 오프닝 디자인입니다.",
       desc:"‘기본 · 베이직 · 포스터’는 오프닝 디자인만 다르고\n거의 동일한 구성·가격의 식전영상입니다.\n\n이 상품은 그중 ‘기본’ 오프닝 디자인으로 제작됩니다."
     }),
     preweddingFilm({
       id:"prewedding-film-베이직", name:"베이직", badges:[],
-      img:"assets/product-01-베이직.jpg?v=2", opening:"assets/opening-베이직-1.png?v=2",
+      img:"assets/product-01-베이직.jpg?v=2", openings:[{img:"assets/opening-베이직-1.png?v=2",label:"베이직 디자인 · 예시 1"},{img:"assets/opening-베이직-2.jpg",label:"베이직 디자인 · 예시 2"},{img:"assets/opening-베이직-3.jpg",label:"베이직 디자인 · 예시 3"}],
       summary:"사진 위에 ‘We are getting married!’ 문구와 상·하단 블랙 띠를 더해\n시원하고 모던한 분위기를 담은 오프닝 디자인입니다.",
       desc:"‘기본 · 베이직 · 포스터’는 오프닝 디자인만 다르고\n거의 동일한 구성·가격의 식전영상입니다.\n\n이 상품은 그중 ‘베이직’ 오프닝 디자인으로 제작됩니다."
     }),
     preweddingFilm({
       id:"prewedding-film-포스터", name:"포스터", badges:[],
-      img:"assets/product-01-poster.jpg?v=2", opening:"assets/opening-포스터-1.jpg?v=2",
+      img:"assets/product-01-poster.jpg?v=2", openings:[{img:"assets/opening-포스터-1.jpg?v=2",label:"포스터 디자인 · 예시 1"},{img:"assets/opening-포스터-2.jpg",label:"포스터 디자인 · 예시 2"},{img:"assets/opening-포스터-3.jpg",label:"포스터 디자인 · 예시 3"},{img:"assets/opening-포스터-4.jpg",label:"포스터 디자인 · 예시 4"}],
       summary:"‘welcome’ 스탬프와 손글씨 ‘We are getting married!’ 문구로\n영화 포스터처럼 감성적인 분위기를 담은 오프닝 디자인입니다.",
       desc:"‘기본 · 베이직 · 포스터’는 오프닝 디자인만 다르고\n거의 동일한 구성·가격의 식전영상입니다.\n\n이 상품은 그중 ‘포스터’ 오프닝 디자인으로 제작됩니다."
     }),
