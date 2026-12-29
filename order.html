@@ -779,6 +779,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
           <label class="order-label" for="ordWishDate">1차 편집본 수령일(예약 날짜) (필수 · 6자리)</label>
           <input type="text" class="order-inp" id="ordWishDate" inputmode="numeric" maxlength="8" placeholder="예: 270215">
         </div>
+        <div class="order-status" id="ordDateStatus" hidden style="grid-column:1/-1;margin-top:0"></div>
                 <div class="order-field" id="ordVenueField" hidden style="grid-column:1/-1">
           <label class="order-label" for="ordVenue">예식장 · 영문 표기 (베이직 필수)</label>
           <input type="text" class="order-inp" id="ordVenue" placeholder="예: THE SHILLA SEOUL / GRAND HYATT">
@@ -837,7 +838,6 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
         <textarea class="order-inp" id="ordMemo" rows="3" placeholder="강조하고 싶은 내용이나 별도 전달사항이 있다면 적어주세요."></textarea>
         <span style="font-size:11.5px;color:var(--sub);line-height:1.5">※ 기본으로 제공해 드리는 작업 외 추가 요청 시 추가 비용이 발생할 수 있습니다.</span>
       </div>
-      <div class="order-status" id="ordDateStatus" hidden></div>
     </div>
 
     <div class="order-card">
