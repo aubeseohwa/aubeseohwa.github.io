@@ -2262,6 +2262,8 @@ br.m-br-m{display:none}
     var now = new Date();
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var minBookDay = addDays(today, 3);
+    var minOpenDay = new Date(2027, 0, 6);
+    if(minBookDay < minOpenDay) minBookDay = minOpenDay;
     var viewY = today.getFullYear(), viewM = today.getMonth(), selected = null;
     var calTitle = box.querySelector("[data-cal-title]");
     var calGrid = box.querySelector("[data-cal-grid]");

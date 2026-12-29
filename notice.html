@@ -1017,6 +1017,8 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     var now = new Date();
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var minBookDay = addDays(today, 3);
+    var minOpenDay = new Date(2027, 0, 6);
+    if (minBookDay < minOpenDay) minBookDay = minOpenDay;
     var viewY = today.getFullYear(), viewM = today.getMonth();
     var selected = null;
     var calTitle = document.getElementById("calTitle");
