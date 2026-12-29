@@ -1010,6 +1010,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 
     var now = new Date();
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var minBookDay = addDays(today, 3);
     var viewY = today.getFullYear(), viewM = today.getMonth();
     var selected = null;
     var calTitle = document.getElementById("calTitle");
@@ -1031,8 +1032,8 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
         var d = new Date(viewY, viewM, day);
         var key = ymd(d);
         var closed = isClosed(d);
-        var past = d < today;
-        var disabled = closed || past;
+        var tooSoon = d < minBookDay;
+        var disabled = closed || tooSoon;
         var urgent = !disabled && (prevOpenDay(addDays(d, -14)) < today);
         var cls = "cal-day";
         if(closed) cls += " is-closed";
@@ -1060,7 +1061,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
         + '<p class="cal-res-note">• 본 계산기는 <b>식전영상(평균 소요 기간 2~3주)</b> 기준입니다.<br>• 모든 자료(사진·음원·가사 해석본 등)는 <b>평일(월·화·목·금) 오후 3시</b>까지 전달해 주셔야 당일 접수로 확인됩니다.'
         + (adjusted ? '<br>• 2주 전 날짜가 휴무일(수·주말·공휴일)에 해당해 직전 영업일로 자동 조정되었습니다.' : '') + '</p>';
       if(expired){
-        html = '<div class="cal-res-warn" style="margin-top:0;margin-bottom:10px"><b>⚡ 긴급 제작만 가능한 일정이에요</b><br>기본 자료 전달 마감일(2주 전)이 이미 지나 일반 예약은 어렵습니다. 긴급 제작 가능 여부 및 추가 비용은 카카오톡 채널로 먼저 문의해 주세요.</div>' + html;
+        html = '<div class="cal-res-warn" style="margin-top:0;margin-bottom:10px"><b>⚡ 긴급 제작만 가능한 일정이에요</b><br>기본 자료 전달 마감일(2주 전)이 이미 지나 일반 예약은 어렵습니다.<br>긴급 제작 가능 여부 및 추가 비용은 카카오톡 채널로 먼저 문의해 주세요.</div>' + html;
       }
       calResult.innerHTML = html;
     }
