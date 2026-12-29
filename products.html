@@ -1124,7 +1124,7 @@ br.m-br-m{display:none}
 
   /* ══════════ 식전영상 – 기본 · 베이직 · 포스터 공통 데이터 ══════════
      오프닝 디자인만 다르고 가격 · 구성 · 안내는 같아서 공통 항목을 한곳에 모아 둔다. */
-  var PREWEDDING_INFO = [["기본 영상 해상도","1920*1080 (그 외 해상도는 문의)"],["필요한 파일","사진·영상 (선택한 음원에 따라 상이,[br-m] 평균 80장 / 최대 117장)[br-m][br-d] + 음원 파일 별도 전달 필수"],["음원","원하는 음원 파일 별도 전달 필수[br-m] (MP3, WAV 등)"],["기본 제작","파일 전달일 기준 2~3주 이내"],["긴급 제작","파일 전달일 기준 3일 이내 수령 (+50,000원)"]];
+  var PREWEDDING_INFO = [["기본 영상 해상도","1920*1080 (그 외 해상도는 문의)"],["필요한 파일","사진·영상 (선택한 음원에 따라 상이,[br-m] 평균 80장 / 최대 117장)[br-m][br-d] + 음원 파일 별도 전달 필수"],["음원","1곡 · 3분 30초 이하 기준[br-m](초과 시 음원 편집 +10,000원 / 풀버전·2곡 연결 별도 문의)"],["기본 제작","파일 전달일 기준 2~3주 이내"],["긴급 제작","파일 전달일 기준 3일 이내 수령 (+50,000원)"]];
   var PREWEDDING_INCLUDED = [["수정 횟수","1회 (5구간)"],["기본 가사 자막 위치","하단 (상단 / 제거 선택 가능)"],["합성 작업","예약 시 선택한 작업 레벨 기준 제공"],["워터마크 제거 (단독)","예약 시 선택한 작업 레벨 기준 제공"]];
   var PREWEDDING_INTRO = {
         desc:"별도 요청이 없으시면 전달해 주신 파일 구성을 보고 가장 어울리는 방식으로 담아드리고 있습니다.",
@@ -1261,7 +1261,7 @@ br.m-br-m{display:none}
       ];
   var PREWEDDING_LEVEL_EXTRA = {label:"추가 비용 안내", text:"범위 초과 시 난이도별 별도 안내 (전 레벨 공통)"};
   var PREWEDDING_LEVEL_CAPTION = "작업 레벨별 제공 범위 (1·2·3레벨)";
-  var PREWEDDING_NOTES = ["신랑·신부님께서 전달해 주신 이미지·영상으로만 제작되므로, 원본 파일 컨디션(화질·밝기 등)이 최종 영상 퀄리티에 영향을 줄 수 있습니다.","추가 비용이 발생하지 않는 선에서 장면별 최적의 디자인으로 제작해 드립니다.","영상 디자인별 기본 레이아웃 및 폰트는 변경하실 수 없습니다.","제작이 시작된 이후 오프닝 디자인을 변경하실 경우 추가 비용이 발생합니다.","음원은 기본 제공되지 않으며, 신랑·신부님께서 직접 준비한 음원 파일(MP3, WAV 등)을 전달해 주셔야 합니다. (스트리밍 링크·화면녹화·출처 미확인 파일은 접수 불가하며, 음원 길이에 따른 추가 비용은 없습니다. 단, 음원 편집·구간 조정·페이드 등 별도 가공 요청 시 사전 협의 및 추가 비용이 발생할 수 있습니다.)","작업 레벨(1·2·3레벨)은 합성 및 보정 범위에 따라 나뉘며, 안내되는 합성 파일 개수는 1차 제작과 수정 작업을 모두 포함한 총 개수입니다. 1차 제작 및 수정 과정에서 선택하신 레벨의 합성 개수가 초과되면 이후 작업부터 추가 비용이 발생하므로, 처음부터 여유 있는 레벨로 선택하시는 것을 권장합니다.","기본 제공 항목 외 추가 요청 사항은 내용에 따라 별도 비용이 발생할 수 있습니다.","[추가 요청 사항] 요청 내용에 따라 비용이 상이합니다.","개인 소장 및 게시 목적 외의 영상 재편집·재가공은 금지되어 있습니다.","본 상품에 포함된 모든 디자인 및 영상의 저작권은 오브서화에 있으며, 상업적 목적의 무단 사용 시 민·형사상 책임을 질 수 있습니다."];
+  var PREWEDDING_NOTES = ["신랑·신부님께서 전달해 주신 이미지·영상으로만 제작되므로, 원본 파일 컨디션(화질·밝기 등)이 최종 영상 퀄리티에 영향을 줄 수 있습니다.","추가 비용이 발생하지 않는 선에서 장면별 최적의 디자인으로 제작해 드립니다.","영상 디자인별 기본 레이아웃 및 폰트는 변경하실 수 없습니다.","제작이 시작된 이후 오프닝 디자인을 변경하실 경우 추가 비용이 발생합니다.","음원은 기본 제공되지 않으며, 신랑·신부님께서 직접 준비한 1곡(3분 30초 이하 기준)의 음원 파일(MP3, WAV 등)을 전달해 주셔야 합니다. (스트리밍 링크·화면녹화·출처 미확인 파일은 접수 불가하며, 3분 30초 초과 시 하이라이트 연결 편집 +10,000원, 풀버전 제작·2곡 연결 등 별도 가공 요청 시 사전 협의 및 추가 비용이 발생할 수 있습니다.)","작업 레벨(1·2·3레벨)은 합성 및 보정 범위에 따라 나뉘며, 안내되는 합성 파일 개수는 1차 제작과 수정 작업을 모두 포함한 총 개수입니다. 1차 제작 및 수정 과정에서 선택하신 레벨의 합성 개수가 초과되면 이후 작업부터 추가 비용이 발생하므로, 처음부터 여유 있는 레벨로 선택하시는 것을 권장합니다.","기본 제공 항목 외 추가 요청 사항은 내용에 따라 별도 비용이 발생할 수 있습니다.","[추가 요청 사항] 요청 내용에 따라 비용이 상이합니다.","개인 소장 및 게시 목적 외의 영상 재편집·재가공은 금지되어 있습니다.","본 상품에 포함된 모든 디자인 및 영상의 저작권은 오브서화에 있으며, 상업적 목적의 무단 사용 시 민·형사상 책임을 질 수 있습니다."];
   var PREWEDDING_NOTION = "https://aubeseohwa.notion.site/286934f2dc66805fa013cd89b8c4f1de";
   var PREWEDDING_SAMPLE = "https://aubeseohwa.notion.site/287934f2dc6680df8be2fc0ed39e17b7";
 
@@ -1351,7 +1351,7 @@ br.m-br-m{display:none}
       price:"₩175,000", deposit:"₩100,000",
       composition:"MP4 (최종본 파일 1개)", img:"assets/product-04-premium-no53.jpg?v=2",
       summary:"본식 전 하객들의 시선을 모으는 커스텀 영상으로,\n제출하신 사진과 선택한 작업 레벨에 맞춰 차분한 호흡으로 구성합니다.",
-      info:[["기본 영상 해상도","1920*1080 (그 외 해상도는 문의)"],["필요한 파일","사진·영상 (선택한 음원에 따라 상이,[br-m] 평균 80장 / 최대 117장)[br-m][br-d] + 음원 파일 별도 전달 필수"],["음원","원하는 음원 파일 별도 전달 필수[br-m] (MP3, WAV 등)"],["기본 제작","파일 전달일 기준 2~3주 이내"],["긴급 제작","파일 전달일 기준 3일 이내 수령 (+50,000원)"]],
+      info:[["기본 영상 해상도","1920*1080 (그 외 해상도는 문의)"],["필요한 파일","사진·영상 (선택한 음원에 따라 상이,[br-m] 평균 80장 / 최대 117장)[br-m][br-d] + 음원 파일 별도 전달 필수"],["음원","1곡 · 3분 30초 이하 기준[br-m](초과 시 음원 편집 +10,000원 / 풀버전·2곡 연결 별도 문의)"],["기본 제작","파일 전달일 기준 2~3주 이내"],["긴급 제작","파일 전달일 기준 3일 이내 수령 (+50,000원)"]],
       included:[["수정 횟수","1회 (5구간)"],["기본 가사 자막 위치","하단 (상단 / 제거 선택 가능)"],["합성 작업","예약 시 선택한 작업 레벨 기준 제공"],["워터마크 제거 (단독)","예약 시 선택한 작업 레벨 기준 제공"]],
       openingGuide:{
         defaults:{
@@ -1542,7 +1542,7 @@ br.m-br-m{display:none}
       ],
       levelExtra:{label:"추가 비용 안내", text:"범위 초과 시 난이도별 별도 안내 (전 레벨 공통)"},
       levelCaption:"작업 레벨별 제공 범위 (1·2·3레벨)",
-      notes:["신랑·신부님께서 전달해 주신 이미지·영상으로만 제작되므로, 원본 파일 컨디션(화질·밝기 등)이 최종 영상 퀄리티에 영향을 줄 수 있습니다.","추가 비용이 발생하지 않는 선에서 장면별 최적의 디자인으로 제작해 드립니다.","영상 디자인별 기본 레이아웃 및 폰트는 변경하실 수 없습니다.","제작이 시작된 이후 오프닝 디자인을 변경하실 경우 추가 비용이 발생합니다.","음원은 기본 제공되지 않으며, 신랑·신부님께서 직접 준비한 음원 파일(MP3, WAV 등)을 전달해 주셔야 합니다. (스트리밍 링크·화면녹화·출처 미확인 파일은 접수 불가하며, 음원 길이에 따른 추가 비용은 없습니다. 단, 음원 편집·구간 조정·페이드 등 별도 가공 요청 시 사전 협의 및 추가 비용이 발생할 수 있습니다.)","작업 레벨(1·2·3레벨)은 합성 및 보정 범위에 따라 나뉘며, 합성 작업·워터마크 제거(단독) 범위는 예약 시 선택하신 작업 레벨을 기준으로 제공됩니다. 자세한 범위는 유의사항 1번 ‘작업 내용 및 범위’를 확인해 주세요.","기본 제공 항목 외 추가 요청 사항은 내용에 따라 별도 비용이 발생할 수 있습니다.","[추가 요청 사항] 요청 내용에 따라 비용이 상이합니다.","개인 소장 및 게시 목적 외의 영상 재편집·재가공은 금지되어 있습니다.","본 상품에 포함된 모든 디자인 및 영상의 저작권은 오브서화에 있으며, 상업적 목적의 무단 사용 시 민·형사상 책임을 질 수 있습니다."],
+      notes:["신랑·신부님께서 전달해 주신 이미지·영상으로만 제작되므로, 원본 파일 컨디션(화질·밝기 등)이 최종 영상 퀄리티에 영향을 줄 수 있습니다.","추가 비용이 발생하지 않는 선에서 장면별 최적의 디자인으로 제작해 드립니다.","영상 디자인별 기본 레이아웃 및 폰트는 변경하실 수 없습니다.","제작이 시작된 이후 오프닝 디자인을 변경하실 경우 추가 비용이 발생합니다.","음원은 기본 제공되지 않으며, 신랑·신부님께서 직접 준비한 1곡(3분 30초 이하 기준)의 음원 파일(MP3, WAV 등)을 전달해 주셔야 합니다. (스트리밍 링크·화면녹화·출처 미확인 파일은 접수 불가하며, 3분 30초 초과 시 하이라이트 연결 편집 +10,000원, 풀버전 제작·2곡 연결 등 별도 가공 요청 시 사전 협의 및 추가 비용이 발생할 수 있습니다.)","작업 레벨(1·2·3레벨)은 합성 및 보정 범위에 따라 나뉘며, 합성 작업·워터마크 제거(단독) 범위는 예약 시 선택하신 작업 레벨을 기준으로 제공됩니다. 자세한 범위는 유의사항 1번 ‘작업 내용 및 범위’를 확인해 주세요.","기본 제공 항목 외 추가 요청 사항은 내용에 따라 별도 비용이 발생할 수 있습니다.","[추가 요청 사항] 요청 내용에 따라 비용이 상이합니다.","개인 소장 및 게시 목적 외의 영상 재편집·재가공은 금지되어 있습니다.","본 상품에 포함된 모든 디자인 및 영상의 저작권은 오브서화에 있으며, 상업적 목적의 무단 사용 시 민·형사상 책임을 질 수 있습니다."],
       notion:"https://aubeseohwa.notion.site/286934f2dc668057aa2cc49d4de9086d",
       sample:"https://aubeseohwa.notion.site/287934f2dc6680df8be2fc0ed39e17b7"
     },
@@ -2196,8 +2196,16 @@ br.m-br-m{display:none}
     { label:"기본 해상도 (1920×1080)", add:0 },
     { label:"그 외 해상도 (+20,000원)", add:20000 }
   ];
+  var AUDIO_OPTIONS = [
+    { label:"기본 음원 (3분 30초 이하)", add:0 },
+    { label:"음원 편집 (3분 30초 초과 · +10,000원)", add:10000 },
+    { label:"풀버전 / 2곡 연결 (사전 별도 문의)", add:0 }
+  ];
   function hasResOption(id){
     return id.indexOf("prewedding-film-") === 0 || id === "premium-film" || id === "cheering-video" || id === "video-poster";
+  }
+  function hasAudioOption(id){
+    return id.indexOf("prewedding-film-") === 0 || id === "premium-film";
   }
   function cartActionHtml(p){
     var cartOpts = CART_OPTIONS[p.id];
@@ -2216,6 +2224,14 @@ br.m-br-m{display:none}
         + '<select class="m-select" data-res-select aria-label="영상 해상도 선택">'
         + RES_OPTIONS.map(function(r, idx){
             return '<option value="'+idx+'">'+esc(r.label)+'</option>';
+          }).join('')
+        + '</select></div>';
+    }
+    if(cartOpts && hasAudioOption(p.id)){
+      out += '<div class="m-opt-field" data-audio-opts><p class="m-opt-label">음원 기준 선택</p>'
+        + '<select class="m-select" data-audio-select aria-label="음원 기준 선택">'
+        + AUDIO_OPTIONS.map(function(a, idx){
+            return '<option value="'+idx+'">'+esc(a.label)+'</option>';
           }).join('')
         + '</select></div>';
     }
@@ -2753,7 +2769,12 @@ br.m-br-m{display:none}
       if(typeof it.resIdx !== "number" && hasRes){
         RES_OPTIONS.forEach(function(r, ri){ if(String(it.optLabel||"").indexOf(r.label) !== -1) curResIdx = ri; });
       }
-      var hasEdits = (opts.length > 1 || hasRes);
+      var hasAudio = hasAudioOption(it.id);
+      var curAudioIdx = typeof it.audioIdx === "number" ? it.audioIdx : 0;
+      if(typeof it.audioIdx !== "number" && hasAudio){
+        AUDIO_OPTIONS.forEach(function(a, ai){ if(String(it.optLabel||"").indexOf(a.label) !== -1) curAudioIdx = ai; });
+      }
+      var hasEdits = (opts.length > 1 || hasRes || hasAudio);
       var editHtml = '';
       if(hasEdits){
         editHtml += '<div class="cart-item-edits" id="cartEdit_'+idx+'" hidden>';
@@ -2765,6 +2786,11 @@ br.m-br-m{display:none}
         if(hasRes){
           editHtml += '<select class="m-select" data-cart-edit-res="'+idx+'" aria-label="해상도 변경">'
             + RES_OPTIONS.map(function(r, ri){ return '<option value="'+ri+'"'+(ri===curResIdx?' selected':'')+'>'+esc(r.label)+'</option>'; }).join('')
+            + '</select>';
+        }
+        if(hasAudio){
+          editHtml += '<select class="m-select" data-cart-edit-audio="'+idx+'" aria-label="음원 기준 변경">'
+            + AUDIO_OPTIONS.map(function(a, ai){ return '<option value="'+ai+'"'+(ai===curAudioIdx?' selected':'')+'>'+esc(a.label)+'</option>'; }).join('')
             + '</select>';
         }
         editHtml += '</div>';
@@ -2833,6 +2859,8 @@ br.m-br-m{display:none}
       modalContent.querySelectorAll("select[data-cart-select]").forEach(function(s){ s.value = sel.value; });
     } else if(sel.hasAttribute("data-res-select")){
       modalContent.querySelectorAll("select[data-res-select]").forEach(function(s){ s.value = sel.value; });
+    } else if(sel.hasAttribute("data-audio-select")){
+      modalContent.querySelectorAll("select[data-audio-select]").forEach(function(s){ s.value = sel.value; });
     }
   });
   modal.addEventListener("click", function(e){
@@ -2847,18 +2875,26 @@ br.m-br-m{display:none}
       var chosen = opts[idx] || opts[0];
       var optLabel = chosen.label;
       var addFee = 0;
+      var rIdx = 0, aIdx = 0;
       if(hasResOption(pid)){
         var resSel = modalContent.querySelector("select[data-res-select]");
-        var rIdx = resSel ? parseInt(resSel.value, 10) : 0;
+        rIdx = resSel ? parseInt(resSel.value, 10) : 0;
         var resChosen = RES_OPTIONS[rIdx] || RES_OPTIONS[0];
         optLabel += " · " + resChosen.label;
-        addFee = resChosen.add || 0;
+        addFee += (resChosen.add || 0);
+      }
+      if(hasAudioOption(pid)){
+        var audioSel = modalContent.querySelector("select[data-audio-select]");
+        aIdx = audioSel ? parseInt(audioSel.value, 10) : 0;
+        var audioChosen = AUDIO_OPTIONS[aIdx] || AUDIO_OPTIONS[0];
+        optLabel += " · " + audioChosen.label;
+        addFee += (audioChosen.add || 0);
       }
       var cart = loadCart();
       if(cart.some(function(it){ return it.id === prod.id; })){
         if(!window.confirm("이미 견적함에 담긴 상품이에요.\n한 번 더 추가할까요?")) return;
       }
-      cart.push({ id:prod.id, name:prod.name, optIdx:idx, resIdx:hasResOption(pid)?rIdx:0, optLabel:optLabel, price:chosen.price + addFee, origPrice:(chosen.origPrice||chosen.price) + addFee, deposit:chosen.deposit });
+      cart.push({ id:prod.id, name:prod.name, optIdx:idx, resIdx:rIdx, audioIdx:aIdx, optLabel:optLabel, price:chosen.price + addFee, origPrice:(chosen.origPrice||chosen.price) + addFee, deposit:chosen.deposit });
       saveCart(cart);
       addBtn.textContent = "✓ 견적함에 담았어요 (" + cart.length + ")";
       setTimeout(function(){ if(addBtn) addBtn.textContent = "🛒 견적함에 담기"; }, 1400);
@@ -2887,20 +2923,26 @@ br.m-br-m{display:none}
     if(!sel) return;
     var isOpt = sel.hasAttribute("data-cart-edit-opt");
     var isRes = sel.hasAttribute("data-cart-edit-res");
-    if(!isOpt && !isRes) return;
-    var idx = parseInt(sel.getAttribute(isOpt ? "data-cart-edit-opt" : "data-cart-edit-res"), 10);
+    var isAudio = sel.hasAttribute("data-cart-edit-audio");
+    if(!isOpt && !isRes && !isAudio) return;
+    var idx = parseInt(sel.getAttribute(isOpt ? "data-cart-edit-opt" : (isRes ? "data-cart-edit-res" : "data-cart-edit-audio")), 10);
     var cart = loadCart();
     var it = cart[idx];
     if(!it) return;
     var opts = CART_OPTIONS[it.id] || [];
     var optIdx = isOpt ? parseInt(sel.value, 10) : (typeof it.optIdx === "number" ? it.optIdx : 0);
-    if(isOpt === false && typeof it.optIdx !== "number" && opts.length){
+    if(!isOpt && typeof it.optIdx !== "number" && opts.length){
       opts.forEach(function(o, oi){ if(String(it.optLabel||"").indexOf(o.label) === 0) optIdx = oi; });
     }
     var hasRes = hasResOption(it.id);
     var resIdx = isRes ? parseInt(sel.value, 10) : (typeof it.resIdx === "number" ? it.resIdx : 0);
-    if(isRes === false && typeof it.resIdx !== "number" && hasRes){
+    if(!isRes && typeof it.resIdx !== "number" && hasRes){
       RES_OPTIONS.forEach(function(r, ri){ if(String(it.optLabel||"").indexOf(r.label) !== -1) resIdx = ri; });
+    }
+    var hasAudio = hasAudioOption(it.id);
+    var audioIdx = isAudio ? parseInt(sel.value, 10) : (typeof it.audioIdx === "number" ? it.audioIdx : 0);
+    if(!isAudio && typeof it.audioIdx !== "number" && hasAudio){
+      AUDIO_OPTIONS.forEach(function(a, ai){ if(String(it.optLabel||"").indexOf(a.label) !== -1) audioIdx = ai; });
     }
     var chosen = opts[optIdx] || opts[0];
     if(!chosen) return;
@@ -2909,10 +2951,16 @@ br.m-br-m{display:none}
     if(hasRes){
       var resChosen = RES_OPTIONS[resIdx] || RES_OPTIONS[0];
       optLabel += " · " + resChosen.label;
-      addFee = resChosen.add || 0;
+      addFee += (resChosen.add || 0);
+    }
+    if(hasAudio){
+      var audioChosen = AUDIO_OPTIONS[audioIdx] || AUDIO_OPTIONS[0];
+      optLabel += " · " + audioChosen.label;
+      addFee += (audioChosen.add || 0);
     }
     it.optIdx = optIdx;
     it.resIdx = resIdx;
+    it.audioIdx = audioIdx;
     it.optLabel = optLabel;
     it.price = chosen.price + addFee;
     it.origPrice = (chosen.origPrice || chosen.price) + addFee;
