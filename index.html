@@ -205,6 +205,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
 .np-badges{position:absolute;top:9px;right:9px;left:auto;z-index:2;display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end}
 .badge{display:inline-block;padding:3px 8px 2px;border:1px solid var(--pink-line);border-radius:999px;background:var(--pink-soft);font-family:var(--en);font-weight:600;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;line-height:1.5;color:var(--ink);white-space:nowrap}
 .badge.new{background:var(--mint-soft);border-color:var(--mint-line)}
+.badge.hot{background:var(--butter-soft);border-color:var(--butter-line)}
 .badge.sale{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent);font-family:var(--ko);font-weight:700;font-size:9.5px;letter-spacing:.02em}
 .np-body{display:flex;flex-direction:column;flex:1;padding:13px 14px 14px}
 .np-cat{font-size:9.5px;line-height:1.5;letter-spacing:.16em;color:var(--sub)}
@@ -328,6 +329,17 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
   </div>
 </section>
 
+<!-- ══════════ BEST SELLERS: rendered by BEST_PRODUCTS ══════════ -->
+<section class="new-arrivals" id="best" aria-labelledby="bestTitle" style="padding-top:12px">
+  <div class="wrap">
+    <div class="np-head">
+      <p class="np-kicker">Best Seller</p>
+      <h2 class="np-title" id="bestTitle">인기상품</h2>
+    </div>
+    <div class="np-grid" id="bestProductGrid" data-cols="2"><!-- rendered by BEST_PRODUCTS --></div>
+  </div>
+</section>
+
 </main>
 
 <footer class="site-footer">
@@ -437,15 +449,32 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
     }
   ];
 
-  (function(){
-    var grid = document.getElementById("newProductGrid");
+  var BEST_PRODUCTS = [
+    {
+      id:"prewedding-film-포스터", cat:"Wedding", name:"식전영상 – 포스터",
+      img:"assets/product-01-poster.jpg", w:1600, h:900,
+      badges:[{t:"BEST",c:"hot"}],
+      summary:"‘welcome’ 스탬프와 손글씨 문구로 영화 포스터처럼 감성적인 분위기를 담은 오프닝 디자인입니다.",
+      price:"₩150,000", priceNote:"예약금 ₩100,000"
+    },
+    {
+      id:"premium-film", cat:"Wedding", name:"식전영상 – 프리미엄",
+      img:"assets/product-04-premium-no53.jpg", w:1600, h:900,
+      badges:[{t:"BEST",c:"hot"}],
+      summary:"제출하신 사진과 선택한 작업 레벨에 맞춰 차분하고 완성도 높은 호흡으로 구성합니다.",
+      price:"₩175,000", priceNote:"예약금 ₩100,000"
+    }
+  ];
+
+  function renderShowcaseGrid(list, gridId, sectionId){
+    var grid = document.getElementById(gridId);
     if(!grid) return;
-    var section = document.getElementById("new");
-    if(!NEW_PRODUCTS.length){ if(section) section.hidden = true; return; }
+    var section = document.getElementById(sectionId);
+    if(!list.length){ if(section) section.hidden = true; return; }
     function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
-    var count = NEW_PRODUCTS.length;
+    var count = list.length;
     grid.setAttribute("data-cols", count === 1 ? "1" : (count === 2 ? "2" : "3"));
-    grid.innerHTML = NEW_PRODUCTS.map(function(p){
+    grid.innerHTML = list.map(function(p){
       var href = "products.html?product=" + encodeURIComponent(p.id);
       var badges = (p.badges || []).map(function(b){ return '<span class="badge '+esc(b.c)+'">'+esc(b.t)+'</span>'; }).join("");
       var priceHtml = p.salePrice
@@ -453,7 +482,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
         : (p.price ? '<p class="np-price-plain">'+esc(p.price)+'~'+(p.priceNote ? '<small>'+esc(p.priceNote)+'</small>' : '')+'</p>' : '');
       return '<a class="np-card" href="'+href+'" aria-label="'+esc(p.name)+' 자세히 보기">'
         + '<div class="np-thumb"><img src="'+esc(p.img)+'" alt="'+esc(p.name)+' 예시 이미지" width="'+(p.w || 1600)+'" height="'+(p.h || 900)+'" decoding="async">'
-        + (badges ? '<div class="np-badges'+(p.badgeAlign === 'right' ? ' is-right' : '')+'">'+badges+'</div>' : '') + '</div>'
+        + (badges ? '<div class="np-badges">'+badges+'</div>' : '') + '</div>'
         + '<div class="np-body">'
         + '<span class="np-cat">'+esc(p.cat)+'</span>'
         + '<h3 class="np-name">'+esc(p.name)+'</h3>'
@@ -462,7 +491,10 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
         + '<div class="np-actions"><span class="np-cta">자세히 보기 <i aria-hidden="true">→</i></span></div>'
         + '</div></a>';
     }).join("");
-  })();
+  }
+
+  renderShowcaseGrid(NEW_PRODUCTS, "newProductGrid", "new");
+  renderShowcaseGrid(BEST_PRODUCTS, "bestProductGrid", "best");
 </script>
 
 <script>
