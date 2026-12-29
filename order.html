@@ -783,6 +783,27 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
           <label class="order-label" for="ordVenue">예식장 · 영문 표기 (베이직 필수)</label>
           <input type="text" class="order-inp" id="ordVenue" placeholder="예: THE SHILLA SEOUL / GRAND HYATT">
         </div>
+        <div class="order-field" id="ordSubtitleField" hidden style="grid-column:1/-1">
+          <label class="order-label" for="ordSubtitle">가사 자막 위치 · 식전영상 전용 (필수)</label>
+          <select class="order-inp" id="ordSubtitle">
+            <option value="하단 - 기본">하단 - 기본</option>
+            <option value="상단">상단</option>
+            <option value="자막 없이 제작">자막 없이 제작</option>
+          </select>
+          <span style="font-size:11.5px;color:#B86B7E;line-height:1.5">※ 1차 편집 시작 이후 변경할 시 추가비용이 발생합니다.</span>
+        </div>
+        <div class="order-field" id="ordResField" hidden style="grid-column:1/-1">
+          <label class="order-label" for="ordRes">영상 해상도 (필수)</label>
+          <select class="order-inp" id="ordRes">
+            <option value="1920*1080 (16대 9 비율) - 기본" data-add="0">1920*1080 (16대 9 비율) - 기본</option>
+            <option value="1280*960 (4대 3 비율)" data-add="20000">1280*960 (4대 3 비율) (+20,000원)</option>
+            <option value="3840*2160 (4K)" data-add="20000">3840*2160 (4K) (+20,000원)</option>
+            <option value="그 외 해상도" data-add="20000">그 외 해상도 (+20,000원)</option>
+            <option value="미정 (예식장 확인 필요)" data-add="0">미정 (예식장 확인 필요)</option>
+          </select>
+          <input type="text" class="order-inp" id="ordResCustom" hidden style="margin-top:6px" placeholder="예식장 확인된 해상도를 적어주세요 (예: 2560*1080)">
+          <span style="font-size:11.5px;color:#B86B7E;line-height:1.5">※ 제작이 시작된 후에는 변경이 불가합니다! (추가비용 발생 해상도: 기본 해상도 제외 나머지)</span>
+        </div>
         <div class="order-field">
           <label class="order-label" for="ordDepositor">예약금 입금자명 (필수)</label>
           <input type="text" class="order-inp" id="ordDepositor" placeholder="실제 입금하시는 분 성함">
@@ -791,6 +812,15 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
           <label class="order-label" for="ordCash">현금영수증 발급 번호</label>
           <input type="text" class="order-inp" id="ordCash" inputmode="numeric" placeholder="휴대폰 또는 사업자번호">
           <label class="order-check-inline"><input type="checkbox" id="ordCashNone"> 현금영수증 미신청</label>
+        </div>
+        <div class="order-field" style="grid-column:1/-1">
+          <label class="order-label" for="ordCoupon">할인 쿠폰 (선택)</label>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input type="text" class="order-inp" id="ordCoupon" style="flex:1" placeholder="쿠폰 번호만 입력 (예: AUBE2027)">
+            <button type="button" id="ordCouponBtn" class="btn btn-dark" style="padding:10px 16px;font-size:12.5px;white-space:nowrap">적용</button>
+          </div>
+          <span id="ordCouponMsg" style="font-size:12px;color:#B86B7E;font-weight:600;display:none"></span>
+          <span style="font-size:11.5px;color:var(--sub);line-height:1.55">• 쿠폰 번호 외에는 기재하지 마세요. (오류 시 할인 미적용)<br>• 모든 제작 과정이 마친 후 예약금을 제외한 잔금 입금 시 할인 쿠폰이 적용됩니다.<br>• 카카오톡 채널 친구 쿠폰은 주문서 제출 후 친구추가를 삭제하시면 할인이 제외됩니다.</span>
         </div>
       </div>
             <div class="order-field" style="margin-top:10px">
@@ -869,11 +899,33 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
   function loadCart(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)||"[]")||[]; }catch(e){ return []; } }
   function saveCart(items){ try{ localStorage.setItem(CART_KEY, JSON.stringify(items)); }catch(e){} }
 
+  var VALID_COUPONS = { "AUBE2027": 1000 };
+  var appliedCoupon = { code:"", amount:0 };
+  function hasResProd(items){
+    return items.some(function(it){
+      var pr = PRODS.find(function(x){ return x.id===it.id; });
+      return pr && pr.res;
+    });
+  }
+  function hasFilmProd(items){
+    return items.some(function(it){ return it.id.indexOf("prewedding-film-")===0 || it.id==="premium-film"; });
+  }
+  function getResSurcharge(items){
+    if(!hasResProd(items)) return 0;
+    var rEl=document.getElementById("ordRes");
+    if(!rEl) return 0;
+    var opt=rEl.options[rEl.selectedIndex];
+    return opt ? (parseInt(opt.getAttribute("data-add")||"0",10)||0) : 0;
+  }
+  function stripItemRes(it){
+    var hadAdd = (String(it.optLabel||"").indexOf("그 외 해상도")!==-1) ? 20000 : 0;
+    return { price: Math.max(0, Number(it.price||0) - hadAdd), origPrice: Math.max(0, Number(it.origPrice||it.price||0) - hadAdd) };
+  }
   function calcTotals(items){
     var origTotal=0, subtotal=0, deposit=0, itemDisc=0, itemDiscs=[];
     var hasFilm=false, hasPoster=false, hasSerenade=false, hasVideoPoster=false, hasThankyou=false;
     items.forEach(function(it){
-      var p=Number(it.price||0), op=Number(it.origPrice||p);
+      var base=stripItemRes(it); var p=base.price, op=base.origPrice;
       origTotal+=op; subtotal+=p; deposit+=Number(it.deposit||0);
       if(op>p){ itemDisc+=(op-p); itemDiscs.push({name:it.name, amount:(op-p)}); }
       if(it.id.indexOf("prewedding-film-")===0||it.id==="premium-film") hasFilm=true;
@@ -963,16 +1015,20 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
       return;
     }
     listEl.innerHTML=items.map(function(it,idx){
-      return '<div class="order-item"><div><p class="order-item-name">'+esc(it.name)+'</p><p class="order-item-opt">'+esc(it.optLabel)+'</p><p class="order-item-price">'+Number(it.price).toLocaleString('ko-KR')+'원</p></div><button type="button" class="order-item-del" data-del="'+idx+'" aria-label="삭제">×</button></div>';
+      return '<div class="order-item"><div><p class="order-item-name">'+esc(it.name)+'</p><p class="order-item-opt">'+esc(String(it.optLabel||'').replace(/ · (기본 해상도 \(1920×1080\)|그 외 해상도 \(\+20,000원\))/g,''))+'</p><p class="order-item-price">'+stripItemRes(it).price.toLocaleString('ko-KR')+'원</p></div><button type="button" class="order-item-del" data-del="'+idx+'" aria-label="삭제">×</button></div>';
     }).join("");
     var t=calcTotals(items);
     var wv=wishEl?wishEl.value.trim():"";
     var wev=(wv.replace(/\D/g,"").length===6)?evalWish(wv,items):null;
     var uf=(wev&&!wev.invalid&&!wev.closed&&wev.urgent)?(wev.urgentFee||0):0;
-    var ft=t.total+uf, fb=Math.max(0,ft-t.deposit);
+    var resAdd=getResSurcharge(items);
+    var cDisc=appliedCoupon.amount||0;
+    var ft=Math.max(0, t.total+uf+resAdd-cDisc), fb=Math.max(0,ft-t.deposit);
     sumEl.innerHTML=''
       +'<div class="order-sum-row"><span>정가 합계</span><span>'+t.origTotal.toLocaleString('ko-KR')+'원</span></div>'
       +(t.discount>0?'<div class="order-sum-row is-disc"><span>총 할인 혜택</span><span>-'+t.discount.toLocaleString('ko-KR')+'원</span></div>':'')
+      +(cDisc>0?'<div class="order-sum-row is-disc"><span>할인 쿠폰 ('+esc(appliedCoupon.code)+')</span><span>-'+cDisc.toLocaleString('ko-KR')+'원</span></div>':'')
+      +(resAdd>0?'<div class="order-sum-row is-disc"><span>영상 해상도 추가</span><span>+'+resAdd.toLocaleString('ko-KR')+'원</span></div>':'')
       +(uf>0?'<div class="order-sum-row is-disc"><span>긴급 제작 추가</span><span>+'+uf.toLocaleString('ko-KR')+'원'+(wev.hasCompUrg?'~':'')+'</span></div>':'')
       +(items.every(function(it){ return it.id==="composite-work"; })
           ? '<div class="order-sum-row"><span>결제 안내</span><span>상담 확정 후 전액 선입금</span></div>'
@@ -981,6 +1037,8 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
       +'<div class="order-sum-row is-total"><span>최종 금액</span><span>'+ft.toLocaleString('ko-KR')+'원</span></div>';
     var vf=document.getElementById("ordVenueField");
     if(vf) vf.hidden=!items.some(function(it){ return it.id==="prewedding-film-베이직"; });
+    var sf=document.getElementById("ordSubtitleField"); if(sf) sf.hidden=!hasFilmProd(items);
+    var rf=document.getElementById("ordResField"); if(rf) rf.hidden=!hasResProd(items);
     updateStatus();
   }
 
@@ -1041,6 +1099,28 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     if(cashNone.checked) cashEl.value="";
   });
 
+  var ordResEl=document.getElementById("ordRes"), ordResCustomEl=document.getElementById("ordResCustom");
+  if(ordResEl){
+    ordResEl.addEventListener("change", function(){
+      if(ordResCustomEl) ordResCustomEl.hidden = (ordResEl.value !== "그 외 해상도");
+      renderOrder();
+    });
+  }
+  var ordCouponBtn=document.getElementById("ordCouponBtn"), ordCouponEl=document.getElementById("ordCoupon"), ordCouponMsg=document.getElementById("ordCouponMsg");
+  if(ordCouponBtn && ordCouponEl){
+    ordCouponBtn.addEventListener("click", function(){
+      var code=ordCouponEl.value.trim().toUpperCase();
+      if(!code){ appliedCoupon={code:"",amount:0}; if(ordCouponMsg){ ordCouponMsg.style.display="none"; } renderOrder(); return; }
+      if(VALID_COUPONS[code]){
+        appliedCoupon={code:code,amount:VALID_COUPONS[code]};
+        if(ordCouponMsg){ ordCouponMsg.style.color="#B86B7E"; ordCouponMsg.textContent="✓ 쿠폰 적용 완료 (-"+appliedCoupon.amount.toLocaleString("ko-KR")+"원 · 잔금에서 차감)"; ordCouponMsg.style.display="block"; }
+      } else {
+        appliedCoupon={code:"",amount:0};
+        if(ordCouponMsg){ ordCouponMsg.style.color="#9A2B1B"; ordCouponMsg.textContent="⚠️ 유효한 쿠폰 번호가 아니에요. 쿠폰 번호만 정확히 입력해 주세요."; ordCouponMsg.style.display="block"; }
+      }
+      renderOrder();
+    });
+  }
   function collectOrder(){
     var items=loadCart(), msg=document.getElementById("ordMsg");
     var groom=document.getElementById("ordGroom").value.trim();
@@ -1069,6 +1149,14 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     lines.push("신부 : "+bride);
     lines.push("예식일 : "+wed);
     if(hasBasic&&venue) lines.push("예식장(영문) : "+venue);
+    var subPos=hasFilmProd(items)?document.getElementById("ordSubtitle").value:"";
+    if(subPos) lines.push("가사 자막 위치(식전영상) : "+subPos);
+    var resTxt="";
+    if(hasResProd(items)){
+      var rV=document.getElementById("ordRes").value, rC=document.getElementById("ordResCustom").value.trim();
+      resTxt=(rV==="그 외 해상도"&&rC)?(rV+" ("+rC+")"):rV;
+      lines.push("영상 해상도 : "+resTxt);
+    }
     var modeTxt=ev.urgent?("⚡ 긴급 제작 (+"+ev.urgentFee.toLocaleString("ko-KR")+"원"+(ev.hasCompUrg?"~":"")+")"):"일반 제작";
     lines.push("제작 방식 : "+modeTxt);
     lines.push("1차 편집본 수령일(예약일) : "+wish);
@@ -1100,9 +1188,12 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     lines.push("");
     lines.push("■ 금액 안내");
     var urgFee=(ev&&!ev.invalid&&!ev.closed&&ev.urgent)?(ev.urgentFee||0):0;
-    var finalTotal=t.total+urgFee, finalBal=Math.max(0,finalTotal-t.deposit);
+    var resAdd=getResSurcharge(items), cDisc=appliedCoupon.amount||0;
+    var finalTotal=Math.max(0, t.total+urgFee+resAdd-cDisc), finalBal=Math.max(0,finalTotal-t.deposit);
     lines.push("- 정가 합계 : "+t.origTotal.toLocaleString("ko-KR")+"원");
     if(t.discount>0) lines.push("- 총 할인 : -"+t.discount.toLocaleString("ko-KR")+"원");
+    if(cDisc>0) lines.push("- 할인 쿠폰 ("+appliedCoupon.code+") : -"+cDisc.toLocaleString("ko-KR")+"원");
+    if(resAdd>0) lines.push("- 영상 해상도 추가 : +"+resAdd.toLocaleString("ko-KR")+"원");
     if(urgFee>0) lines.push("- 긴급 제작 추가 : +"+urgFee.toLocaleString("ko-KR")+"원"+(ev.hasCompUrg?"~":""));
     lines.push("- 최종 금액 : "+finalTotal.toLocaleString("ko-KR")+"원");
     var onlyComp=items.length>0&&items.every(function(it){ return it.id==="composite-work"; });
@@ -1113,7 +1204,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     }
     lines.push("");
     lines.push("■ 유의사항 동의 : 확인 및 동의함 ✓");
-    return { groom:groom, bride:bride, wed:wed, wish:wish, modeTxt:modeTxt, finalTotal:finalTotal, finalBal:finalBal, venue:venue, dep:dep, cash:cash, memo:memo, items:items, totals:t, onlyComp:onlyComp, submittedAt:submittedAt, text:lines.join("\n") };
+    return { groom:groom, bride:bride, wed:wed, wish:wish, modeTxt:modeTxt, finalTotal:finalTotal, finalBal:finalBal, venue:venue, subPos:subPos, resTxt:resTxt, coupon:appliedCoupon.code?appliedCoupon.code+" (-"+cDisc.toLocaleString("ko-KR")+"원)":"-", dep:dep, cash:cash, memo:memo, items:items, totals:t, onlyComp:onlyComp, submittedAt:submittedAt, text:lines.join("\n") };
   }
 
   document.getElementById("ordSubmitBtn").addEventListener("click", function(){
@@ -1135,6 +1226,9 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
         신부성함:data.bride,
         예식일:data.wed,
         예식장영문:data.venue||"-",
+        가사자막위치:data.subPos||"-",
+        영상해상도:data.resTxt||"-",
+        할인쿠폰:data.coupon,
         제작방식:data.modeTxt,
         "1차편집본수령일":data.wish,
         입금자명:data.dep,
