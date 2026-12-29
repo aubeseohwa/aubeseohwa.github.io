@@ -2067,15 +2067,18 @@ br.m-br-m{display:none}
       { label:"2레벨", price:190000, deposit:100000 },
       { label:"3레벨", price:215000, deposit:100000 }
     ],
-    "cheering-video": [
-      (function(){
-        var now = new Date();
-        var end = new Date(2027, 1, 4, 23, 59, 59);
-        return now <= end
-          ? { label:"출시 기념 특가 (01.04–02.04)", price:39000, deposit:30000 }
-          : { label:"기본 (정가)", price:55000, deposit:30000 };
-      })()
-    ],
+    "cheering-video": (function(){
+      var now = new Date();
+      var end = new Date(2027, 1, 4, 23, 59, 59);
+      var base = now <= end ? 39000 : 55000;
+      var tag = now <= end ? " (출시 특가)" : "";
+      return [
+        { label:"기본 디자인" + tag, price:base, deposit:30000 },
+        { label:"기본 + CD 케이스·배경 이미지 변경" + tag, price:base + 10000, deposit:30000 },
+        { label:"기본 + 해상도 변경" + tag, price:base + 20000, deposit:30000 },
+        { label:"기본 + 이미지·해상도 모두 변경" + tag, price:base + 30000, deposit:30000 }
+      ];
+    })(),
     "video-poster": [
       { label:"1레벨 (기본)", price:30000, deposit:10000 }
     ],
@@ -2368,17 +2371,20 @@ br.m-br-m{display:none}
     if(cartFab) cartFab.hidden = list.length === 0;
   }
   function calcCartTotals(items){
-    var subtotal = 0, deposit = 0, hasFilm = false, hasPoster = false;
+    var subtotal = 0, deposit = 0, hasFilm = false, hasPoster = false, hasSerenade = false;
     items.forEach(function(it){
       subtotal += Number(it.price || 0);
       deposit += Number(it.deposit || 0);
       if(it.id.indexOf("prewedding-film-") === 0 || it.id === "premium-film") hasFilm = true;
       if(it.id === "wedding-poster") hasPoster = true;
+      if(it.id === "cheering-video") hasSerenade = true;
     });
-    var discount = (hasFilm && hasPoster) ? 5000 : 0;
+    var posterDisc = (hasFilm && hasPoster) ? 5000 : 0;
+    var serenadeDisc = (hasFilm && hasSerenade) ? 3000 : 0;
+    var discount = posterDisc + serenadeDisc;
     var total = Math.max(0, subtotal - discount);
     var balance = Math.max(0, total - deposit);
-    return { subtotal:subtotal, discount:discount, total:total, deposit:deposit, balance:balance };
+    return { subtotal:subtotal, posterDisc:posterDisc, serenadeDisc:serenadeDisc, discount:discount, total:total, deposit:deposit, balance:balance };
   }
   function buildOrderText(items, clientName, wishDate){
     var t = calcCartTotals(items);
@@ -2389,7 +2395,8 @@ br.m-br-m{display:none}
     items.forEach(function(it, idx){
       lines.push("  " + (idx + 1) + ". " + it.name + " (" + it.optLabel + ") — " + Number(it.price).toLocaleString("ko-KR") + "원");
     });
-    if(t.discount > 0) lines.push("• 식전영상 + 웨딩 포스터 함께 제작 할인: -" + t.discount.toLocaleString("ko-KR") + "원");
+    if(t.posterDisc > 0) lines.push("• 식전영상 + 웨딩 포스터 함께 제작 할인: -" + t.posterDisc.toLocaleString("ko-KR") + "원");
+    if(t.serenadeDisc > 0) lines.push("• 식전영상 + 축가영상 함께 제작 할인: -" + t.serenadeDisc.toLocaleString("ko-KR") + "원");
     lines.push("• 총 예상 금액: " + t.total.toLocaleString("ko-KR") + "원");
     lines.push("• 예약금 합계: " + t.deposit.toLocaleString("ko-KR") + "원 / 잔금: " + t.balance.toLocaleString("ko-KR") + "원");
     return lines.join("\n");
@@ -2417,7 +2424,8 @@ br.m-br-m{display:none}
       + '<div class="cart-items">'+rows+'</div>'
       + '<div class="cart-summary">'
       + '<div class="cart-sum-row"><span>상품 합계</span><span>'+t.subtotal.toLocaleString('ko-KR')+'원</span></div>'
-      + (t.discount > 0 ? '<div class="cart-sum-row is-disc"><span>식전영상+웨딩 포스터 함께 제작 할인</span><span>-'+t.discount.toLocaleString('ko-KR')+'원</span></div>' : '')
+      + (t.posterDisc > 0 ? '<div class="cart-sum-row is-disc"><span>식전영상+웨딩 포스터 함께 제작 할인</span><span>-'+t.posterDisc.toLocaleString('ko-KR')+'원</span></div>' : '')
+      + (t.serenadeDisc > 0 ? '<div class="cart-sum-row is-disc"><span>식전영상+축가영상 함께 제작 할인</span><span>-'+t.serenadeDisc.toLocaleString('ko-KR')+'원</span></div>' : '')
       + '<div class="cart-sum-row"><span>예약금 합계 (선입금)</span><span>'+t.deposit.toLocaleString('ko-KR')+'원</span></div>'
       + '<div class="cart-sum-row"><span>잔금 (1차 편집본 확인 후)</span><span>'+t.balance.toLocaleString('ko-KR')+'원</span></div>'
       + '<div class="cart-sum-row is-total"><span>총 예상 금액</span><span>'+t.total.toLocaleString('ko-KR')+'원</span></div>'
