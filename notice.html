@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>유의사항 · Notice | 오브서화 Aube Seohwa</title>
+<meta name="description" content="오브서화(Aube Seohwa) 주문 및 제작 과정과 제작 전 유의사항, 평균 소요 기간.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="유의사항 · Notice | 오브서화 Aube Seohwa">
+<meta property="og:description" content="오브서화(Aube Seohwa) 주문 및 제작 과정과 제작 전 유의사항, 평균 소요 기간.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FFFFFF;
+  --blush-white:#FFFCFD;
+  --ink:#1E1D1B;
+  --ink-2:#3A3835;
+  --sub:#8A8681;
+  --line:#ECE7E3;
+  --line-2:#E2DCD7;
+  --soft:#FAF8F7;
+  --en:"Cormorant Garamond","Gowun Batang",Georgia,"Times New Roman",serif;
+  --ko:"Gowun Batang","Apple SD Gothic Neo","Malgun Gothic",serif;
+  --round:"Baloo 2","Cormorant Garamond",Georgia,serif;
+  --hd-h:58px;
+  --pad-x:22px;
+  --pink-soft:#FFF5F8; --pink-line:#F8E1EA;
+  --accent-soft:#F7E6EA; --accent:#B86B7E; --accent-line:#E8C5D0;
+  --blue-soft:#F2F9FD; --blue-line:#DCEBF5;
+  --mint-soft:#F1FAF6; --mint-line:#D9EEE2;
+  --butter-soft:#FFFAEA; --butter-line:#F5E8C2;
+  --olive:#A8B392;
+  --olive-soft:#B9C0AB;
+}
+@media(min-width:900px){
+  :root{--hd-h:66px;--pad-x:40px}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--white);color:var(--ink);
+  font-family:var(--ko);font-weight:400;font-size:15px;line-height:1.9;letter-spacing:-.005em;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,h4,h5,p,figure,ul,ol,dl,dd,dt,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+cite{font-style:normal}
+::selection{background:#EFEAE6;color:var(--ink)}
+:focus-visible{outline:1.5px solid var(--ink);outline-offset:4px;border-radius:6px}
+.wrap{width:min(1120px,100% - var(--pad-x)*2);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:130;border-radius:0 0 12px 0}
+.skip-link:focus{left:0}
+.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}
+section[id],#notice,#process{scroll-margin-top:calc(var(--hd-h) + 8px)}
+
+/* ── Pastel tones ─────────────────── */
+.tone-pink{background:var(--pink-soft);border-color:var(--pink-line)}
+.tone-blue{background:var(--blue-soft);border-color:var(--blue-line)}
+.tone-mint{background:var(--mint-soft);border-color:var(--mint-line)}
+.tone-butter{background:var(--butter-soft);border-color:var(--butter-line)}
+
+/* ── Header ───────────────────────── */
+.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:70;height:var(--hd-h);
+  background:rgba(255,255,255,.94);border-bottom:1px solid transparent;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  transition:box-shadow .3s ease,border-color .3s ease;
+}
+.site-header.is-scrolled{border-bottom-color:var(--line);box-shadow:0 12px 30px -28px rgba(110,100,95,.22)}
+.header-in{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 8px}
+@media(min-width:900px){.header-in{padding:0 24px}}
+.hd-side{display:flex;align-items:center;min-width:0}
+.hd-left{justify-content:flex-start}
+.hd-right{justify-content:flex-end}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;color:var(--ink);transition:opacity .2s ease,transform .2s ease}
+.icon-btn:hover{opacity:.55;transform:translateY(-1px)}
+.icon-btn svg{width:22px;height:22px;display:block}
+.burger{display:flex;flex-direction:column;justify-content:space-between;width:22px;height:15px}
+.burger i{display:block;width:100%;height:1.6px;border-radius:2px;background:currentColor}
+.wordmark{
+  display:inline-flex;align-items:center;justify-content:center;
+  line-height:0;padding:0;text-decoration:none;
+  transition:transform .25s ease;
+}
+.brand-logo{
+  display:block;height:24px;width:auto;max-width:170px;object-fit:contain;
+}
+@media(min-width:900px){.brand-logo{height:26px}}
+.wordmark:hover{transform:translateY(-1px) scale(1.02)}
+
+/* ── Slide drawer ─────────────────── */
+.scrim{position:fixed;inset:0;z-index:80;background:rgba(64,58,62,.44);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.scrim.open{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s 0s}
+.drawer{
+  position:fixed;top:0;bottom:0;left:0;z-index:90;width:min(84vw,410px);
+  background:var(--white);color:var(--ink);display:flex;flex-direction:column;
+  padding:var(--hd-h) 0 30px;overflow-y:auto;
+  transform:translateX(-100%);visibility:hidden;
+  transition:transform .52s cubic-bezier(.22,.7,.18,1),visibility 0s .52s;
+  box-shadow:34px 0 80px -46px rgba(120,80,95,.35);
+}
+.drawer.open{transform:translateX(0);visibility:visible;transition:transform .52s cubic-bezier(.22,.7,.18,1),visibility 0s 0s}
+.drawer-nav{display:flex;flex-direction:column}
+.drawer-link{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:62px;padding:0 24px;border-bottom:1px solid var(--line);
+  transition:background .2s ease;
+}
+.drawer-link:hover{background:#FAF8F7}
+.drawer-link:active{background:var(--pink-soft)}
+.drawer-link.is-home{background:var(--pink-soft)}
+.drawer-link.is-home .dl-main{color:var(--ink);font-family:var(--ko);letter-spacing:.3em}
+.dl-txt{display:flex;flex-direction:column;padding:10px 0}
+.dl-main{font-family:var(--ko);font-weight:400;font-size:14.5px;line-height:1.5;letter-spacing:.28em;color:var(--ink)}
+.dl-sub{margin-top:2px;font-family:var(--en);font-weight:600;font-size:9px;line-height:1.3;letter-spacing:.26em;text-transform:uppercase;color:#A39D98}
+.dl-chev{width:15px;height:15px;flex:none;color:#B5AEA9}
+.drawer-foot{margin-top:auto;padding:36px 24px 0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:11px;line-height:1.7;letter-spacing:.03em;color:var(--sub)}
+.drawer-foot .df-handle{font-family:var(--ko);font-weight:700;font-size:13.5px;letter-spacing:.02em;color:var(--accent)}
+.drawer-foot .df-hours{display:flex;flex-direction:column;gap:2px;font-size:11px;line-height:1.7;letter-spacing:.03em;color:var(--sub)}
+.drawer-foot .df-hours strong{font-weight:700;color:var(--ink)}
+.drawer-foot .df-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.drawer-foot .df-links a{display:inline-flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid transparent;color:var(--ink);font-size:11.5px;transition:border-color .2s ease}
+.drawer-foot .df-links a:hover{border-color:var(--ink)}
+.drawer-foot .df-links svg{width:15px;height:15px;flex:none}
+.drawer-close{position:fixed;top:calc((var(--hd-h) - 42px)/2);right:8px;z-index:95;width:42px;height:42px;display:none;align-items:center;justify-content:center;color:#fff}
+.drawer-close span{position:absolute;width:24px;height:1.6px;border-radius:2px;background:currentColor}
+.drawer-close span:first-child{transform:rotate(45deg)}
+.drawer-close span:last-child{transform:rotate(-45deg)}
+html.drawer-open .drawer-close{display:inline-flex}
+html.drawer-open,html.drawer-open body{overflow:hidden}
+
+/* ── Hero: pastel icon hub ────────── */
+.hero{
+  position:relative;min-height:100vh;min-height:100svh;overflow:hidden;isolation:isolate;
+  display:flex;flex-direction:column;padding-top:var(--hd-h);background:var(--white);
+}
+.hf1{width:62px;height:62px;right:9%;top:14%;color:#FDF2D8}
+.hf2{width:46px;height:46px;left:7%;top:56%;color:#EEF5FB}
+.hf3{width:54px;height:54px;right:14%;bottom:30%;color:#FDF0F5}
+.hf4{width:38px;height:38px;left:22%;top:16%;color:#EAF4FB}
+@media(min-width:900px){
+  .hf1{width:84px;height:84px;right:16%;top:16%}
+  .hf2{width:60px;height:60px;left:14%;top:52%}
+  .hf3{width:72px;height:72px;right:22%;bottom:28%}
+  .hf4{width:48px;height:48px;left:24%;top:14%}
+}
+.hub-wrap{flex:1;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 16px 0}
+.hub{position:relative;width:min(100%,400px);aspect-ratio:1/1.04}
+@media(min-width:900px){.hub{width:620px;aspect-ratio:1/.9}}
+.hub-item{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center;filter:drop-shadow(0 10px 12px rgba(205,165,185,.16));transition:transform .35s ease,filter .35s ease}
+.hub-item svg{width:100%;height:auto;display:block;overflow:visible}
+.hub-item:hover{filter:drop-shadow(0 14px 16px rgba(205,165,185,.26))}
+.hub-bouquet{left:50%;top:44%;width:46%;transform:translate(-50%,-50%)}
+.hub-bouquet:hover{transform:translate(-50%,-52%) scale(1.03)}
+.hub-film{left:0;top:22%;width:29%;transform:rotate(-6deg)}
+.hub-film:hover{transform:rotate(-2deg) translateY(-4px)}
+.hub-letter{right:0;top:2%;width:30%;transform:rotate(4deg)}
+.hub-letter:hover{transform:rotate(1deg) translateY(-4px)}
+.hub-star{left:0;bottom:0;width:23%;transform:rotate(-4deg)}
+.hub-star:hover{transform:rotate(-1deg) translateY(-4px)}
+.hub-heart{right:2%;bottom:5%;width:28%;transform:rotate(5deg)}
+.hub-heart:hover{transform:rotate(2deg) translateY(-4px)}
+.hub-label{margin-top:5px;font-family:var(--ko);font-weight:400;font-size:12px;line-height:1.4;letter-spacing:.22em;text-indent:.22em;color:var(--ink);white-space:nowrap}
+.hub-en{margin-top:1px;font-family:var(--en);font-weight:600;font-size:9px;line-height:1.3;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:#A19B96}
+@media(min-width:900px){
+  .hub-label{font-size:15px;margin-top:6px}
+  .hub-en{font-size:10.5px;margin-top:2px}
+}
+.hub-hint{margin-top:14px;font-family:var(--ko);font-size:12.5px;letter-spacing:.05em;color:var(--sub);text-align:center}
+@media(min-width:900px){.hub-hint{font-size:14px;margin-top:20px}}
+.hero-info{position:relative;z-index:1;padding:10px 24px calc(24px + env(safe-area-inset-bottom));max-width:560px}
+.hero-info .hero-handle{font-family:var(--ko);font-weight:700;font-size:22px;line-height:1.4;letter-spacing:.02em;color:var(--olive);margin-bottom:2px}
+.hero-info p{font-size:11.5px;line-height:1.95;letter-spacing:.03em;color:var(--olive-soft)}
+.hero-info p a{border-bottom:1px solid #D9DFCF}
+.hero-info p a:hover{color:#8B977A}
+@media(min-width:900px){
+  .hero-info{padding:14px 40px 36px}
+  .hero-info .hero-handle{font-size:30px}
+  .hero-info p{font-size:12.5px}
+}
+
+/* ── Shared section pieces ────────── */
+.section{padding:76px 0;position:relative;border-top:1px solid var(--line)}
+@media(min-width:900px){.section{padding:118px 0}}
+.sec-head{margin-bottom:38px;max-width:660px}
+.sec-head.center{text-align:center;margin-inline:auto}
+.sec-badge{display:inline-flex;align-items:center;justify-content:center;margin-bottom:0;padding:6px 14px 5px 12px;border:1px solid #F5DCE3;border-radius:999px;background:#FFF3F6;color:var(--ink);font-family:var(--en);font-weight:600;font-size:10.5px;line-height:1.4;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+@media(min-width:900px){.sec-badge{padding:7px 17px 6px 15px;font-size:12px}}
+.sec-title{font-family:var(--ko);font-weight:400;font-size:26px;line-height:1.55;letter-spacing:.005em;color:var(--ink)}
+@media(min-width:900px){.sec-title{font-size:36px;line-height:1.5}}
+.sec-lead{margin-top:14px;font-size:13.5px;line-height:1.9;color:var(--sub);word-break:keep-all}
+@media(min-width:900px){.sec-lead{font-size:14.5px}}
+.sub-title{display:flex;align-items:baseline;gap:10px;font-family:var(--ko);font-weight:400;font-size:19px;line-height:1.5;letter-spacing:.01em;color:var(--ink);margin:0 0 16px}
+.sub-title small{font-family:var(--en);font-weight:600;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sub)}
+
+/* ── About ────────────────────────── */
+.about-banner{border-radius:24px;overflow:hidden;margin-bottom:26px;border:1px solid var(--line)}
+.about-banner img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 45%}
+@media(min-width:900px){
+  .about-banner{margin-bottom:52px}
+  .about-banner img{aspect-ratio:16/6.4}
+}
+.about-body{display:grid;gap:34px}
+@media(min-width:900px){.about-body{grid-template-columns:5fr 7fr;column-gap:64px;align-items:start}}
+.about-portrait{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);max-width:260px}
+@media(min-width:900px){.about-portrait{max-width:340px}}
+.about-portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:58% 30%}
+.about-portrait::after{content:"";position:absolute;inset:10px;border:1.5px dashed rgba(255,255,255,.75);border-radius:16px;pointer-events:none}
+.about-name{margin-top:16px;font-size:13px;letter-spacing:.02em;color:var(--ink)}
+.about-name span{margin-left:8px;font-family:var(--en);font-weight:600;font-size:12px;letter-spacing:.26em;color:var(--sub)}
+.about-head .sec-head{margin-bottom:0}
+.about-copy p{font-size:14px;line-height:1.95;color:var(--ink-2)}
+.about-copy p + p{margin-top:14px}
+.about-quote{margin-top:24px;padding:18px 20px;border-radius:18px;background:var(--soft);border:1px solid var(--line);font-size:13px;line-height:1.95;color:var(--ink-2)}
+.about-quote b{display:block;margin-bottom:8px;font-family:var(--en);font-weight:600;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink)}
+.features{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.feature{padding:14px 10px 13px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:center}
+.feature strong{display:block;font-weight:700;font-size:13px;line-height:1.5;letter-spacing:.01em;color:var(--ink)}
+.feature span{display:block;margin-top:4px;font-size:10.5px;line-height:1.65;color:var(--sub)}
+
+/* ── Products ─────────────────────── */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{padding:7px 16px 6px;border:1px solid var(--line-2);border-radius:999px;background:#fff;font-family:var(--ko);font-size:12.5px;letter-spacing:.02em;line-height:1.5;color:var(--sub);transition:background .2s ease,color .2s ease,border-color .2s ease}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.products{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:720px){.products{grid-template-columns:repeat(2,1fr);gap:26px}}
+.p-card{background:#fff;border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease;box-shadow:0 14px 40px -36px rgba(120,110,105,.28)}
+.p-card:hover{border-color:#CFC8C3;transform:translateY(-2px);box-shadow:0 20px 44px -32px rgba(120,110,105,.32)}
+.p-thumb{position:relative;aspect-ratio:1/1;background:#FAF8F7;overflow:hidden}
+@media(min-width:720px){.p-thumb{aspect-ratio:4/3}}
+.p-thumb img{width:100%;height:100%;object-fit:contain;transition:transform 1.1s cubic-bezier(.2,.6,.2,1)}
+.p-card:hover .p-thumb img{transform:scale(1.025)}
+.p-badges{position:absolute;top:14px;left:14px;z-index:2;display:flex;flex-wrap:wrap;gap:6px}
+.badge{display:inline-block;padding:4px 10px 3px;border:1px solid var(--pink-line);border-radius:999px;background:var(--pink-soft);font-family:var(--en);font-weight:600;font-size:10px;letter-spacing:.18em;text-transform:uppercase;line-height:1.5;color:var(--ink);white-space:nowrap}
+.badge.new{background:var(--mint-soft);border-color:var(--mint-line)}
+.badge.hot{background:var(--butter-soft);border-color:var(--butter-line)}
+.badge.steady{background:var(--blue-soft);border-color:var(--blue-line)}
+.badge.soon{background:#F7F5F4;border-color:#E8E3E0;color:var(--sub)}
+.p-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+@media(min-width:720px){.p-body{padding:24px 26px 26px}}
+.p-cat{font-size:11px;letter-spacing:.16em;color:var(--sub)}
+.p-name{margin-top:6px;font-family:var(--ko);font-weight:400;font-size:18px;line-height:1.5;letter-spacing:.005em;color:var(--ink)}
+@media(min-width:720px){.p-name{font-size:20px}}
+.p-comp{margin-top:5px;font-size:12.5px;color:var(--sub)}
+.p-price{margin-top:14px;font-family:var(--en);font-weight:600;font-size:23px;line-height:1.2;letter-spacing:.02em;color:var(--ink)}
+.p-price small{margin-left:10px;font-family:var(--ko);font-weight:400;font-size:11.5px;letter-spacing:0;color:var(--sub)}
+.p-actions{margin-top:auto;padding-top:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.p-actions .more{display:inline-flex;align-items:center;gap:6px;padding:7px 14px 6px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);font-family:var(--ko);font-size:12px;letter-spacing:.02em;line-height:1.5;color:#fff;transition:background .2s ease,border-color .2s ease}
+.p-actions .more:hover{background:#3A3835;border-color:#3A3835}
+.p-actions .more i{font-style:normal;font-family:var(--en);font-size:13px;line-height:1;transform:translateY(-1px);transition:transform .25s ease}
+.p-actions .more:hover i{transform:translate(3px,-1px)}
+.p-actions .sample{display:inline-flex;align-items:center;gap:4px;padding-bottom:2px;border-bottom:1px solid var(--line-2);font-size:12px;color:var(--sub);transition:color .2s ease,border-color .2s ease}
+.p-actions .sample:hover{color:var(--ink);border-color:var(--ink)}
+.product-hidden{display:none!important}
+.products-note{margin-top:26px;font-size:11.5px;line-height:1.9;color:var(--sub)}
+
+/* ── Portfolio ────────────────────── */
+.galleries{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:800px){.galleries{grid-template-columns:1fr 1fr;gap:22px}}
+.gal{display:flex;flex-direction:column;padding:26px 24px 28px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 40px -36px rgba(120,110,105,.28);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.gal:hover{transform:translateY(-4px);border-color:#CFC8C3;box-shadow:0 22px 44px -32px rgba(120,110,105,.32)}
+.gal-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.gal-no{font-family:var(--en);font-weight:600;font-size:46px;line-height:1;letter-spacing:.01em}
+.gal-no small{margin-right:4px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;vertical-align:.6em;opacity:.75}
+@media(min-width:800px){.gal-no{font-size:56px}}
+.gal-arrow{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);font-family:var(--en);font-size:16px;line-height:1;color:var(--sub);transition:transform .3s ease,color .3s ease,background .3s ease,border-color .3s ease}
+.gal:hover .gal-arrow{transform:translate(3px,-3px);color:#fff;border-color:var(--ink);background:var(--ink)}
+.gal h3{margin-top:18px;font-family:var(--ko);font-weight:400;font-size:19px;line-height:1.5;letter-spacing:.01em;color:var(--ink)}
+.gal p{margin-top:8px;font-size:13px;line-height:1.85;color:var(--sub)}
+.gal .gal-ex{margin-top:auto;padding-top:14px;margin-top:16px;border-top:1px dashed var(--line-2);font-size:11.5px;line-height:1.8;color:var(--sub)}
+
+/* ── Booking ──────────────────────── */
+.booking-grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:900px){.booking-grid{grid-template-columns:1fr 1fr;gap:26px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 22px;box-shadow:0 14px 40px -36px rgba(120,110,105,.28)}
+@media(min-width:720px){.card{padding:40px}}
+.card h3{font-family:var(--ko);font-weight:400;font-size:22px;line-height:1.5;letter-spacing:.01em;color:var(--ink);margin-bottom:12px}
+@media(min-width:720px){.card h3{font-size:25px}}
+.card p{font-size:13.5px;line-height:1.9;color:var(--ink-2)}
+.card-pink{background:#fff;border-color:var(--line)}
+.card-pink p b{font-weight:700;color:var(--ink)}
+.booking-status{margin:22px 0;padding:16px 18px;border-radius:16px;background:var(--soft);border:1px solid var(--line);font-size:12.5px;line-height:1.9;color:var(--ink-2)}
+.booking-status b{display:block;margin-bottom:5px;font-family:var(--en);font-weight:600;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--sub)}
+.hours div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line-2)}
+.hours div:last-child{border-bottom:0}
+.hours dt{font-size:11.5px;letter-spacing:.04em;color:var(--sub)}
+.hours dd{font-size:13.5px;color:var(--ink)}
+.card-pink .btn{width:100%;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;font-family:var(--ko);font-weight:400;font-size:13.5px;letter-spacing:.03em;line-height:1.35;text-align:center;white-space:nowrap;transition:background .25s ease,color .25s ease,border-color .25s ease,transform .2s ease}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-dark{background:var(--ink);border:1px solid var(--ink);color:#fff}
+.btn-dark:hover{background:#3A3835;border-color:#3A3835}
+.btn-line{background:#fff;color:var(--ink);border:1px solid var(--line-2)}
+.btn-line:hover{border-color:var(--ink);color:var(--ink);background:var(--soft)}
+@media(max-width:420px){.btn{white-space:normal;padding:10px 20px}}
+.steps{counter-reset:step;margin-top:4px}
+.steps li{counter-increment:step;display:grid;grid-template-columns:32px 1fr;gap:8px;align-items:start;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13.5px;line-height:1.8;color:var(--ink-2);word-break:keep-all}
+.steps li::before{content:counter(step,decimal-leading-zero);display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin-top:1px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-family:var(--en);font-weight:600;font-size:11.5px;letter-spacing:.04em;line-height:1;color:var(--ink)}
+.steps li b{font-weight:400;color:inherit}
+.notice-list{margin-top:18px}
+.notice-list li{position:relative;padding:4px 0 4px 14px;font-size:clamp(7px,calc(3.25vw - 3.3px),12.5px);line-height:1.85;color:var(--sub);word-break:keep-all;white-space:nowrap}
+.notice-list li::before{content:"–";position:absolute;left:0;top:4px;color:#B5AEA9}
+.notice-list strong{font-weight:400;color:inherit}
+.events-card{margin-top:20px}
+@media(min-width:900px){.events-card{margin-top:26px}}
+.events-card .ev-title{margin-bottom:4px}
+.events-card .ev-lead{font-size:13px;color:var(--sub)}
+.events{margin-top:16px}
+
+/* ── Accordions ───────────────────── */
+.acc{border-top:1px solid var(--line)}
+.acc:last-child{border-bottom:1px solid var(--line)}
+.acc summary{position:relative;cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 10px;padding:16px 36px 16px 0;font-size:14px;line-height:1.65;letter-spacing:.01em;color:var(--ink)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-family:var(--en);font-weight:500;font-size:22px;line-height:1;color:#A19B96;transition:color .2s ease}
+.acc[open] summary::after{content:"–"}
+.acc summary:hover::after{color:var(--ink)}
+.acc-body{padding:2px 0 22px;font-size:13px;line-height:1.95;color:var(--ink-2)}
+.acc-body > * + *{margin-top:10px}
+.acc-body h5{font-family:var(--ko);font-weight:700;font-size:13px;line-height:1.6;letter-spacing:.01em;color:var(--ink);margin-top:16px}
+.acc-body h5:first-child{margin-top:0}
+.acc-body b{font-weight:700;color:var(--ink)}
+.acc-body ul{margin-top:6px}
+.acc-body ul li{position:relative;padding-left:13px;font-size:12.8px;line-height:1.9;color:var(--ink-2);word-break:keep-all}
+.acc-body ul li::before{content:"–";position:absolute;left:0;color:#B5AEA9}
+.acc-body p{font-size:12.8px;line-height:1.95;word-break:keep-all}
+.acc-body .acc-highlight{padding:12px 14px;border-radius:14px;background:var(--soft);border:1px solid var(--line);font-size:12px;line-height:1.9;color:var(--ink-2);word-break:keep-all}
+/* ── 작업 내용 및 범위 (1·2·3레벨 표) ── */
+.scope-list{display:flex;flex-direction:column;gap:8px}
+.scope-list > li{display:flex;align-items:flex-start;gap:7px;font-size:12.8px;line-height:1.85;color:var(--ink-2);word-break:keep-all}
+.scope-list > li > span:last-child{flex:1;min-width:0}
+.scope-num{flex:none;width:15px;font-size:13px;line-height:1.82;color:var(--sub)}
+.scope-list .scope-forms{margin-top:4px}
+.scope-list .scope-forms li{position:relative;padding-left:13px;font-size:12.4px;line-height:1.85;color:var(--ink-2);word-break:keep-all}
+.scope-list .scope-forms li::before{content:"–";position:absolute;left:0;color:#B5AEA9}
+.scope-table-wrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.scope-table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:10.6px;line-height:1.55;letter-spacing:-.01em;color:var(--ink-2)}
+.scope-table th,.scope-table td{padding:8px 4px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line);word-break:keep-all;overflow-wrap:anywhere}
+.scope-table thead th{padding:7px 4px;background:var(--soft);border-bottom:1px solid var(--line-2);font-weight:700;font-size:10px;line-height:1.4;letter-spacing:.02em;color:var(--sub);white-space:nowrap}
+.scope-table tbody th{font-weight:700;color:var(--ink)}
+.scope-table tbody tr.scope-price td{font-weight:700;font-size:1.12em;color:var(--ink);white-space:nowrap}
+.scope-table tbody tr:last-child th,.scope-table tbody tr:last-child td{border-bottom:0}
+.scope-table .scope-sub{display:block;margin-top:3px;font-size:.93em;line-height:1.5;color:var(--sub)}
+@media(min-width:600px){
+  .scope-table{font-size:12px;line-height:1.6}
+  .scope-table th,.scope-table td{padding:11px 10px}
+  .scope-table thead th{padding:10px;font-size:11.5px}
+  .scope-table .scope-sub{margin-top:4px}
+}
+@media(max-width:340px){
+  .scope-table{font-size:10px}
+  .scope-table th,.scope-table td{padding:7px 3px}
+  .scope-table thead th{padding:6px 3px;font-size:9.5px}
+}
+.scope-notes{padding:11px 13px;border-radius:14px;background:var(--soft);border:1px solid var(--line)}
+.scope-notes p{font-size:11.6px;line-height:1.8;color:var(--ink-2);word-break:keep-all}
+.scope-notes p + p{margin-top:4px}
+.scope-list .scope-desc{display:block;margin-top:2px;font-size:12px;line-height:1.78;color:var(--sub)}
+.acc-body .limit-label{display:inline-block;margin-top:12px;padding:3px 11px 2px;border:1px solid var(--line-2);border-radius:999px;background:var(--soft);font-size:11.5px;line-height:1.65;letter-spacing:.02em;font-weight:700;color:var(--ink)}
+.acc-body .limit-label.warn{background:var(--pink-soft);border-color:var(--pink-line)}
+.acc-body .acc-flag{display:inline-block;padding:3px 11px 2px;border:1px solid var(--pink-line);border-radius:999px;background:var(--pink-soft);font-size:11.5px;line-height:1.65;font-weight:700;color:var(--ink)}
+.pay-total{margin-top:2px;padding:14px 16px;border-radius:16px;background:var(--butter-soft);border:1px solid var(--butter-line);word-break:keep-all}
+.pay-total .pay-k{display:block;font-family:var(--en);font-weight:600;font-size:10px;line-height:1.4;letter-spacing:.22em;text-transform:uppercase;color:var(--sub)}
+.acc-body .pay-total p{margin-top:2px;font-size:13.5px;line-height:1.75;color:var(--ink)}
+.pay-total .pay-sub{display:block;margin-top:1px;font-size:11.5px;line-height:1.65;color:var(--sub)}
+.tag-chip{display:inline-block;padding:3px 9px 2px;border:1px solid var(--butter-line);border-radius:999px;background:var(--butter-soft);font-family:var(--ko);font-weight:400;font-size:10.5px;line-height:1.5;letter-spacing:.04em;color:var(--ink);white-space:nowrap}
+.tag-chip.tone-pink{background:var(--pink-soft);border-color:var(--pink-line)}
+.tag-chip.tone-blue{background:var(--blue-soft);border-color:var(--blue-line)}
+.tag-chip.tone-mint{background:var(--mint-soft);border-color:var(--mint-line)}
+.tag-chip.tone-butter{background:var(--butter-soft);border-color:var(--butter-line)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:2px 20px}
+@media(min-width:720px){.panel{padding:2px 26px}}
+.panel .acc:first-child{border-top:0}
+.panel .acc:last-child{border-bottom:0}
+.faq-note{margin:-6px 0 14px;font-size:12px;line-height:1.8;color:var(--sub)}
+.faq summary{padding:15px 36px 15px 0}
+.faq-q{flex:none;width:18px;font-family:var(--en);font-style:italic;font-weight:600;font-size:15px;line-height:1.6;color:var(--sub)}
+.faq-t{flex:1;min-width:0}
+.faq .faq-a{white-space:pre-line;padding:4px 0 22px 28px}
+
+/* ── Guide ────────────────────────── */
+.timeline{counter-reset:tl;display:grid;grid-template-columns:1fr;column-gap:48px}
+@media(min-width:760px){.timeline{grid-template-columns:1fr 1fr}}
+.timeline li{counter-increment:tl;display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.timeline li::before{content:counter(tl,decimal-leading-zero);flex:none;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-family:var(--en);font-weight:600;font-size:11.5px;letter-spacing:.04em;line-height:1;color:var(--ink)}
+.timeline b{font-weight:400;font-size:14.5px;letter-spacing:.01em;color:var(--ink)}
+.timeline small{margin-left:6px;font-size:11.5px;color:var(--sub)}
+.duration{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:760px){.duration{grid-template-columns:repeat(4,1fr)}}
+.duration div{padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
+.duration span{display:block;font-size:11px;letter-spacing:.04em;color:var(--sub)}
+.duration strong{display:block;margin-top:2px;font-weight:400;font-size:16px;letter-spacing:.01em;color:var(--ink)}
+.caution{margin-top:16px}
+.caution li{position:relative;padding:3px 0 3px 14px;font-size:12px;line-height:1.85;color:var(--sub);word-break:keep-all}
+.caution li::before{content:"–";position:absolute;left:0;color:#B5AEA9}
+.guide-grid{display:grid;grid-template-columns:1fr;gap:48px;margin-top:56px}
+@media(min-width:900px){.guide-grid{grid-template-columns:7fr 5fr;column-gap:44px;align-items:start}}
+.faq-wrap{margin-top:52px}
+@media(min-width:900px){.faq-wrap{max-width:900px}}
+
+/* ── Reviews ──────────────────────── */
+.reviews{columns:1;column-gap:22px}
+@media(min-width:900px){.reviews{columns:2}}
+.review{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 20px;padding:26px 22px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 40px -36px rgba(120,110,105,.28)}
+@media(min-width:900px){.review{margin-bottom:22px;padding:30px 30px 32px}}
+.review-quote{font-family:var(--en);font-weight:600;font-size:34px;line-height:.8;color:#D8D2CD;margin-bottom:14px}
+.review-text{font-size:13.8px;line-height:1.95;color:var(--ink-2);word-break:keep-all}
+.review-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line-2)}
+.review-name{font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.review-date{font-family:var(--en);font-weight:600;font-size:12.5px;letter-spacing:.08em;color:var(--sub)}
+.review-tags{display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:auto}
+.reviews-note{margin-top:6px;text-align:center;font-size:11.5px;line-height:1.8;color:var(--sub)}
+
+/* ── Footer ───────────────────────── */
+.site-footer{border-top:1px solid var(--line);background:#fff;padding:24px 0 calc(24px + env(safe-area-inset-bottom));font-size:11.5px;line-height:1.8;letter-spacing:.02em;color:var(--sub)}
+.footer-in{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+@media(min-width:900px){.footer-in{flex-direction:row;justify-content:space-between;align-items:center;gap:24px;text-align:left}}
+.footer-brand{display:flex;align-items:baseline;gap:8px}
+.footer-handle{font-family:var(--ko);font-weight:700;font-size:13.5px;letter-spacing:.02em;color:var(--accent)}
+.footer-hours{display:flex;flex-direction:column;gap:2px;font-size:11px;line-height:1.7;letter-spacing:.03em;color:var(--sub)}
+.footer-hours strong{font-weight:700;color:var(--ink)}
+.footer-links{display:flex;align-items:center;gap:16px}
+.footer-links a{display:inline-flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid transparent;color:var(--ink);font-size:11.5px;transition:border-color .2s ease}
+.footer-links a:hover{border-color:var(--ink)}
+.footer-links svg{width:15px;height:15px}
+.footer-copy{padding-top:12px;text-align:center;font-family:var(--ko);font-weight:400;font-size:clamp(9px,2.45vw,11px);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:var(--accent)}
+
+/* ── Product modal ────────────────── */
+dialog.modal{border:0;padding:0;margin:auto;width:min(700px,calc(100vw - 32px));max-height:min(88vh,920px);background:#fff;color:var(--ink);border-radius:24px;box-shadow:0 40px 100px -40px rgba(120,80,95,.45);overflow:hidden}
+dialog.modal::backdrop{background:rgba(64,58,62,.5)}
+.modal-scroll{position:relative;overflow-y:auto;max-height:min(88vh,920px);overscroll-behavior:contain}
+.modal-close{position:absolute;top:14px;right:14px;z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.95);border:1px solid var(--line-2);display:grid;place-items:center;font-family:var(--en);font-size:22px;line-height:1;color:var(--ink)}
+.modal-close:hover{background:#fff}
+.m-img{width:100%;height:auto;max-height:320px;object-fit:contain;background:#FBF6F9;border-bottom:1px solid var(--line)}
+.m-inner{padding:26px 22px 32px}
+@media(min-width:640px){.m-inner{padding:34px 42px 40px}}
+.m-cat{display:inline-block;padding:4px 11px 3px;border-radius:999px;background:var(--pink-soft);border:1px solid var(--pink-line);font-size:10.5px;letter-spacing:.12em;line-height:1.5;color:var(--ink)}
+.m-title{margin-top:10px;font-family:var(--ko);font-weight:400;font-size:22px;line-height:1.5;letter-spacing:.01em}
+.m-comp{margin-top:5px;font-size:12.5px;color:var(--sub)}
+.m-price-row{margin-top:16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.m-price-row strong{font-family:var(--en);font-weight:600;font-size:27px;line-height:1.2;letter-spacing:.02em}
+.m-price-row span{font-size:11.5px;color:var(--sub)}
+.m-desc{margin-top:14px;font-size:13px;line-height:1.95;color:var(--ink-2);white-space:pre-line}
+.m-block{margin-top:24px}
+.m-block h4{padding-bottom:10px;border-bottom:1px solid var(--line);font-family:var(--en);font-weight:600;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sub)}
+.m-table{width:100%;border-collapse:collapse}
+.m-table th{width:38%;padding:10px 12px 10px 0;text-align:left;vertical-align:top;border-bottom:1px dashed var(--line);font-weight:400;font-size:12.5px;line-height:1.8;color:var(--sub)}
+.m-table td{padding:10px 0;border-bottom:1px dashed var(--line);font-size:12.5px;line-height:1.8;color:var(--ink-2)}
+.m-table tr:last-child th,.m-table tr:last-child td{border-bottom:0}
+.m-notes{margin-top:20px;padding:14px 16px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.m-notes li{position:relative;padding-left:13px;font-size:12px;line-height:1.9;color:var(--ink-2)}
+.m-notes li::before{content:"–";position:absolute;left:0}
+.m-links{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.m-links .btn{flex:1 1 140px;min-height:46px;padding:0 14px;font-size:12.5px}
+@media(max-width:640px){
+  dialog.modal{width:100vw;max-width:none;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+  .modal-scroll{height:100dvh;max-height:100dvh}
+  .m-img{max-height:280px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+/* ── Subpage hero ─────────────────── */
+.page-hero{position:relative;overflow:hidden;isolation:isolate;background:var(--white);border-bottom:1px solid var(--line);padding:calc(var(--hd-h) + 38px) 0 18px}
+@media(min-width:900px){.page-hero{padding:calc(var(--hd-h) + 66px) 0 30px}}
+.page-hero .wrap{position:relative;z-index:1}
+.page-title{font-family:var(--ko);font-weight:700;font-size:30px;line-height:1.35;letter-spacing:.08em;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.page-title small{font-family:var(--en);font-weight:600;font-size:12px;line-height:1.4;letter-spacing:.32em;text-transform:uppercase;color:var(--sub)}
+@media(min-width:900px){.page-title{font-size:44px;letter-spacing:.1em}.page-title small{font-size:15px}}
+.page-lead{margin-top:8px;max-width:640px;font-size:13px;line-height:1.85;letter-spacing:.005em;color:var(--sub);word-break:keep-all}
+@media(min-width:900px){.page-lead{margin-top:12px;font-size:14px}}
+.page-hero + .section{border-top:0;padding-top:34px}
+@media(min-width:900px){.page-hero + .section{padding-top:58px}}
+.section .subsection + .subsection{border-top:1px solid var(--line);margin-top:56px;padding-top:56px}
+@media(min-width:900px){.section .subsection + .subsection{margin-top:76px;padding-top:76px}}
+.booking-grid.single{grid-template-columns:1fr;max-width:820px}
+.card.order-card{max-width:860px}
+.flow{max-width:860px}
+.cross-link{margin-top:18px;font-size:12px;line-height:1.8;color:var(--sub)}
+.cross-link a{border-bottom:1px solid var(--line-2);color:var(--ink);transition:border-color .2s ease}
+.cross-link a:hover{border-color:var(--ink)}
+.page-faq-link{margin:-32px 0 0;padding-bottom:42px;text-align:center;font-size:12px;line-height:1.8;color:var(--sub)}
+.page-faq-link a{border-bottom:1px solid var(--line-2);color:var(--ink);transition:border-color .2s ease}
+.page-faq-link a:hover{border-color:var(--ink)}
+@media(min-width:900px){.page-faq-link{margin-top:-50px;padding-bottom:58px}}
+.section .events-card{margin-top:0}
+.notice-panel,.faq-panel{max-width:900px}
+
+</style>
+</head>
+<body>
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="ico-talk" viewBox="0 0 24 24"><path d="M12 3.6c-4.9 0-8.9 3.1-8.9 6.9 0 2.3 1.4 4.4 3.7 5.7-.2.9-.7 2.3-.8 2.7-.1.4.2.5.5.3.3-.1 2.3-1.6 3.2-2.2.7.1 1.5.2 2.3.2 4.9 0 8.9-3.1 8.9-6.9S16.9 3.6 12 3.6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8.2" cy="10.6" r=".9" fill="currentColor"/><circle cx="12" cy="10.6" r=".9" fill="currentColor"/><circle cx="15.8" cy="10.6" r=".9" fill="currentColor"/></symbol>
+  <symbol id="ico-ig" viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.1" cy="6.9" r="1" fill="currentColor"/></symbol>
+</svg>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-in">
+    <div class="hd-side hd-left">
+      <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-label="메뉴 열기" aria-controls="drawer" aria-expanded="false">
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+    <a class="wordmark" href="index.html" aria-label="오브서화 홈으로"><img class="brand-logo" src="assets/logo-wordmark-black.png" alt="Aube Seohwa"></a>
+    <div class="hd-side hd-right">
+      <a class="icon-btn" href="https://www.instagram.com/aube.seohwa?fqnt=NHQ4M3g4MDcxcjZr&amp;utm_source=qr" target="_blank" rel="noopener" aria-label="인스타그램 @aube.seohwa"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-ig"/></svg></a>
+      <a class="icon-btn" href="http://pf.kakao.com/_LxoGxiG" target="_blank" rel="noopener" aria-label="카카오톡 채널 문의"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-talk"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ DRAWER ══════════ -->
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="메뉴" role="dialog" aria-modal="true">
+<nav class="drawer-nav" aria-label="주요 메뉴">
+    <a class="drawer-link" href="index.html"><span class="dl-main">[ HOME ]</span></a>
+    <a class="drawer-link" href="announcement.html"><span class="dl-txt"><span class="dl-main">공지</span><span class="dl-sub">Announcement</span></span><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5 L8 10.5 L13.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="drawer-link is-home" href="notice.html" aria-current="page"><span class="dl-txt"><span class="dl-main">유의사항</span><span class="dl-sub">Notice</span></span><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5 L8 10.5 L13.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="drawer-link" href="products.html"><span class="dl-txt"><span class="dl-main">상품 소개</span><span class="dl-sub">Products</span></span><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5 L8 10.5 L13.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="drawer-link" href="portfolio.html"><span class="dl-txt"><span class="dl-main">샘플 확인</span><span class="dl-sub">Portfolio</span></span><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5 L8 10.5 L13.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="drawer-link" href="reviews.html"><span class="dl-txt"><span class="dl-main">리뷰 확인</span><span class="dl-sub">Reviews</span></span><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5 L8 10.5 L13.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="drawer-link" href="faq.html"><span class="dl-txt"><span class="dl-main">FAQ</span><span class="dl-sub">Q&amp;A</span></span><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5 L8 10.5 L13.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </nav>
+  <div class="drawer-foot">
+    <div class="df-handle">@aube.seohwa</div>
+    <div class="df-hours">
+      <strong>상담 가능 시간</strong>
+      <span>평일 09:00 – 16:00</span>
+      <span>매주 수요일 · 주말 · 공휴일 휴무</span>
+    </div>
+    <div class="df-links">
+      <a href="http://pf.kakao.com/_LxoGxiG" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-talk"/></svg>카카오톡 채널</a>
+      <a href="https://www.instagram.com/aube.seohwa?fqnt=NHQ4M3g4MDcxcjZr&amp;utm_source=qr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-ig"/></svg>인스타그램</a>
+    </div>
+  </div>
+</aside>
+<button class="drawer-close" id="drawerClose" type="button" aria-label="메뉴 닫기"><span></span><span></span></button>
+
+<main id="main">
+<section class="page-hero" id="top">
+  <div class="wrap">
+    <h1 class="page-title">유의사항 <small>Notice</small></h1>
+    <p class="page-lead">상담부터 최종본 전달까지의 과정과<br>꼭 확인해주셔야 할 유의사항을 정리했습니다.</p>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-badge">• PROCESS</span>
+      <p class="sec-lead">예약부터 최종본 전달까지의 과정을 정리했습니다.<br>아래 순서와 주의사항을 확인해 주세요.</p>
+    </div>
+    <div class="flow">
+      <div class="card order-card">
+        <ol class="steps">
+          <li><span>[제작 전 유의사항] 확인</span></li>
+          <li><span>카카오톡 채널 하단 [예약하기] 클릭<br>→ 1차 상담</span></li>
+          <li><span>예약 날짜 조율 → 예약금 입금 → 주문서 작성</span></li>
+          <li><span>가이드라인 확인 및 파일 전달</span></li>
+          <li><span>2차 상담 → 제품 제작 시작</span></li>
+          <li><span>1차 편집본 전달 및 1차 수정</span></li>
+          <li><span>2차 편집본 전달</span></li>
+          <li><span>잔금 및 현금영수증 처리</span></li>
+          <li><span>최종본 파일 전달</span></li>
+        </ol>
+        <ul class="notice-list">
+          <li>예약 확정은 ‘상담 순서’가 아니라 ‘예약금 입금 확인 순서’로 진행됩니다.</li>
+        </ul>
+      </div>
+      <div class="duration" aria-label="평균 소요 기간">
+        <div><span>식전 영상</span><strong>평균 2–3주</strong></div>
+        <div><span>영상 포스터</span><strong>평균 1주</strong></div>
+        <div><span>축가 영상</span><strong>평균 1주</strong></div>
+        <div><span>웨딩 포스터</span><strong>평균 3–5일</strong></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="notice">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-badge">• NOTICE</span>
+      <p class="sec-lead">제작 전 꼭 확인해주셔야 할 8가지 항목입니다.<br>항목을 눌러 자세히 확인하실 수 있습니다.</p>
+    </div>
+    <div class="notice-panel">
+      <div class="acc-stack panel">
+          <details class="acc">
+            <summary>1. 작업 내용 및 범위</summary>
+            <div class="acc-body">
+              <ol class="scope-list">
+                <li><span class="scope-num" aria-hidden="true">①</span><span><b>본 안내 및 동의</b>는 오브서화 상품을 의뢰하는 건에 대한 기준입니다.</span></li>
+                <li><span class="scope-num" aria-hidden="true">②</span><span><b>상품 범위</b> : 오브서화 식전영상 / 축가영상 / 영상 포스터 / 웨딩 포스터 / 땡큐카드</span></li>
+                <li><span class="scope-num" aria-hidden="true">③</span><span><b>수정 가능 횟수</b> : 기본 1회 5구간 (이후 추가 비용 발생)</span></li>
+                <li><span class="scope-num" aria-hidden="true">④</span><span><b>음원 제공 기준 및 추가 비용 없음</b> : 식전영상에 사용되는 음원은 고객이 직접 준비한 음원 파일(MP3, WAV 등)로만 제작합니다.<span class="scope-desc">(스트리밍 링크·화면녹화·출처 미확인 파일은 접수 불가하며, 음원 길이에 따른 추가 비용은 없습니다. 단, 음원 편집·구간 조정·페이드 등 별도 가공 요청 시 사전 협의 및 추가 비용이 발생할 수 있습니다.)</span></span></li>
+                <li><span class="scope-num" aria-hidden="true">⑤</span><span><b>합성·보정 작업 레벨별 제공 범위</b> (식전영상 전용 · 예약 시 선택)</span></li>
+              </ol>
+              <div class="scope-table-wrap">
+                <table class="scope-table">
+                  <caption class="sr-only">합성·보정 작업 레벨별 제공 범위</caption>
+                  <colgroup><col><col><col><col></colgroup>
+                  <thead>
+                    <tr>
+                      <th scope="col">구분</th>
+                      <th scope="col">1레벨</th>
+                      <th scope="col">2레벨</th>
+                      <th scope="col">3레벨</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row">기본 합성 작업</th>
+                      <td>최대 15장</td>
+                      <td>최대 20장</td>
+                      <td>최대 30장</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">워터마크 제거 (단독)</th>
+                      <td>최대 10장</td>
+                      <td>최대 15장</td>
+                      <td>최대 20장</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">연애 사진 2컷</th>
+                      <td>단순 배치만 진행 <span class="scope-sub">(배경 확장·행인 제거 미포함)</span></td>
+                      <td>일부 보정 포함 <span class="scope-sub">(여백 채우기·소규모 제거)</span></td>
+                      <td>일부 보정 포함 <span class="scope-sub">(여백 채우기·소규모 제거)</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">3컷 콜라주 배경</th>
+                      <td>고객 제출 사진 활용 <span class="scope-sub">(별도 서치 미포함)</span></td>
+                      <td>고객 제출 사진 우선 <span class="scope-sub">(필요 시 일부 대체)</span></td>
+                      <td>고객 제출 사진 우선 <span class="scope-sub">(필요 시 일부 대체)</span></td>
+                    </tr>
+                    <tr>
+                      <th scope="row">추천 경우</th>
+                      <td>짧고 심플한 구성, 합성 부담 적은 분</td>
+                      <td>분량·보정 밸런스를 맞추고 싶은 분</td>
+                      <td>컷 수 많고 행인 제거·배경 완성도까지 챙기는 분</td>
+                    </tr>
+                    <tr class="scope-price">
+                      <th scope="row">가격</th>
+                      <td>15만 원</td>
+                      <td>18만 원</td>
+                      <td>20만 원</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">추가 비용 안내</th>
+                      <td colspan="3">범위 초과 시 난이도별 별도 안내 (전 레벨 공통)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="scope-notes">
+                <p>※ 워터마크 제거(단독) 기준 안내: 합성 작업이 들어가는 사진의 워터마크는 기본으로 제거해 드립니다. 위 표의 개수는 배경 합성 없이 단독으로 사용하는 사진에서 깔끔한 화면 구성을 위해 워터마크만 제거하는 작업을 기준으로 합니다.</p>
+                <p>※ 무료 제공 장수를 초과하거나, 선택하신 레벨에 포함되지 않는 작업(배경 확장, 행인 제거, 별도 배경 이미지 서치 등)을 요청하실 경우 작업 난이도에 따라 추가 비용이 발생합니다.</p>
+              </div>
+              <ol class="scope-list" start="6">
+                <li><span class="scope-num" aria-hidden="true">⑥</span><span><b>작업 소요 기간</b> : 자료 수령 후 2~3주 이내 초안 전달</span></li>
+                <li><span class="scope-num" aria-hidden="true">⑦</span><span><b>제공되는 상품 형태</b> (디지털 파일)
+                  <ul class="scope-forms">
+                    <li>식전영상 / 축가영상 / 영상 포스터 : MP4</li>
+                    <li>웨딩 포스터 / 땡큐카드 : JPG</li>
+                  </ul>
+                </span></li>
+              </ol>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>2. 자료 제공 및 책임</summary>
+            <div class="acc-body">
+              <ol class="scope-list">
+                <li><span class="scope-num" aria-hidden="true">①</span><span>고객은 제작에 필요한 사진, 영상, 문구 및 음원 파일 등을 정해진 기한 내에 전달해야 합니다.</span></li>
+                <li><span class="scope-num" aria-hidden="true">②</span><span>파일은 ‘이메일 / 드라이브 / 네이버 MYBOX’ 등을 통해 전달할 수 있습니다.</span></li>
+                <li><span class="scope-num" aria-hidden="true">③</span><span>자료는 JPG, PNG, MP4, MP3, WAV 등 일반적인 포맷으로 제출해 주세요.</span></li>
+                <li><span class="scope-num" aria-hidden="true">④</span><span>고객의 네트워크 환경, 파일 업로드·다운로드 및 기기 활용 어려움 등으로 발생하는 지원은 제작자 지원 범위에 포함되지 않습니다.</span></li>
+                <li><span class="scope-num" aria-hidden="true">⑤</span><span>자료 분류 및 정리 작업은 제작자의 업무 범위에 포함되지 않으며, 미정리 자료 제출로 인한 제작 지연 및 퀄리티 저하에 대해서는 책임지지 않습니다.</span></li>
+                <li><span class="scope-num" aria-hidden="true">⑥</span><span>자료 지연으로 인한 일정 차질은 제작자의 책임이 아닙니다.</span></li>
+                <li><span class="scope-num" aria-hidden="true">⑦</span><span>제공된 사진·영상·문구 및 음원 파일의 <b>저작권, 인접권, 초상권 및 이용허락</b>에 관한 책임은 고객에게 있으며, 분쟁이나 문제 발생 시 제작자는 책임지지 않습니다.</span></li>
+                <li><span class="scope-num" aria-hidden="true">⑧</span><span>일정 변경 또는 보정·자료 수령 연기로 인한 예약 조정은 사전에 협의가 필요하며, 상황에 따라 긴급제작 비용이 발생할 수 있습니다.</span></li>
+              </ol>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>3. 유의사항 및 공지</summary>
+            <div class="acc-body">
+              <ol class="scope-list">
+                <li><span class="scope-num" aria-hidden="true">①</span><span>보내주신 자료에 따라 커스텀 제작되므로 오브서화 SNS에 게시된 샘플 영상과 다를 수 있습니다.</span></li>
+                <li><span class="scope-num" aria-hidden="true">②</span><span>특정 스타일·디자인·효과를 원할 경우 제작 전 미리 명확히 전달해 주세요.</span></li>
+                <li><span class="scope-num" aria-hidden="true">③</span><span>요청 사항에 따라 추가 비용이 발생할 수 있습니다.</span></li>
+                <li><span class="scope-num" aria-hidden="true">④</span><span>보내주신 자료에 맞춰 식전영상 내 <b>연애·웨딩 비율</b>을 구성해 드립니다. 희망하는 비중이 있다면 제작 전 미리 전달해 주세요.</span></li>
+                <li><span class="scope-num" aria-hidden="true">⑤</span><span>식전영상에 기본 포함되는 <b>가사 자막 해석본(PDF)</b>은 별도로 준비해 주셔야 합니다. (음원 파일 미제출 또는 재생 불가 파일 제출 시 제작 일정이 지연될 수 있습니다.)</span></li>
+              </ol>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>4. 디자인 및 구성 변경 제한 사항</summary>
+            <div class="acc-body">
+              <p>제작이 시작된 이후에는 아래 항목의 변경이 불가하거나 추가 비용이 발생할 수 있습니다.</p>
+              <p class="limit-label">[변경 불가]</p>
+              <ul>
+                <li>오프닝 디자인 레이아웃 및 폰트</li>
+                <li>연애·웨딩 비율</li>
+                <li>사용한 음원 (제공 음원 변경 시 재작업 비용 발생 가능)</li>
+                <li>영상 해상도 (Full HD / 4K 등)</li>
+                <li>가사 해석</li>
+              </ul>
+              <p class="limit-label warn">[추가 비용 발생]</p>
+              <ul>
+                <li>오프닝 디자인 종류</li>
+                <li>가사 위치 변경</li>
+              </ul>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>5. 합성 작업 제한 사항</summary>
+            <div class="acc-body">
+              <p>아래에 해당하는 경우 합성이 불가하며, 해당 경우에는 주로 <b>3컷 콜라주</b>로 이미지를 활용해 드립니다. (단, 선택하신 작업 레벨에 따라 2컷 보정·합성 및 콜라주 배경 적용 범위가 달라집니다.)</p>
+              <p class="acc-flag">개인보정 진행 불가</p>
+              <ol class="scope-list">
+                <li><span class="scope-num" aria-hidden="true">①</span><span>연애 사진</span></li>
+                <li><span class="scope-num" aria-hidden="true">②</span><span>확대 컷 (예: 여백 부족 이미지, 손·발 잘린 이미지)</span></li>
+                <li><span class="scope-num" aria-hidden="true">③</span><span>글자 및 간판 포함 사진 (예: 전시 작품, 해외 스냅 등)</span></li>
+                <li><span class="scope-num" aria-hidden="true">④</span><span>한옥 및 배경이 복잡한 경우</span></li>
+                <li><span class="scope-num" aria-hidden="true">⑤</span><span>조도가 너무 어두운 이미지</span></li>
+                <li><span class="scope-num" aria-hidden="true">⑥</span><span>인파가 많은 환경에서 촬영한 이미지 (예: 축구장, 야구장, 여행 명소, 해외 스냅 등)</span></li>
+                <li><span class="scope-num" aria-hidden="true">⑦</span><span>화질 저하 이미지</span></li>
+                <li><span class="scope-num" aria-hidden="true">⑧</span><span>구도·자세가 애매한 사진</span></li>
+                <li><span class="scope-num" aria-hidden="true">⑨</span><span>동영상 파일</span></li>
+              </ol>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>6. 비용 및 결제</summary>
+            <div class="acc-body">
+              <div class="pay-total">
+                <span class="pay-k">Total</span>
+                <p><b>총 비용</b> : 예약금 10만 원 + 기본 잔금 5만 원 = <b>총 15만 원</b><span class="pay-sub">(선택 레벨에 따른 차액 별도)</span></p>
+              </div>
+              <ul>
+                <li><b>예약금</b> : 100,000원 (작업 시작 전 입금)</li>
+                <li><b>잔금</b> : 50,000원 (작업 완료 후, 영상 전달 전 입금)</li>
+              </ul>
+              <p>단, 아래의 경우에는 잔금 외 추가 비용이 발생할 수 있습니다.</p>
+              <ul>
+                <li>선택 레벨의 기본 합성 장수 초과 시 (난이도별 별도 안내)</li>
+                <li>단독 워터마크 제거 장수 초과 시</li>
+                <li>레벨 외 보정·배경 서치 요청 시 (연애 사진 배경 확장·행인 제거, 3컷 콜라주 배경 별도 서치 등)</li>
+                <li>음원 가공·별도 편집 요청 시</li>
+                <li>영상 해상도 변경</li>
+                <li>긴급 제작 진행 시</li>
+                <li>상품 추가 구매 시</li>
+                <li>그 외 사전 협의된 추가 요청 사항</li>
+              </ul>
+              <p class="acc-highlight"><b>▶ 추가 비용 발생 시 사전 안내 및 동의 후 진행됩니다.</b><br>※ 총 비용 입금 확인 후 주문서에 기재해 주신 번호로 현금영수증이 발급됩니다.</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>7. 계약 해지 및 환불</summary>
+            <div class="acc-body">
+              <p class="refund-basis">본 규정의 ‘제작 시작일’은 예약 안내 시 확정된 작업 착수 예정일(또는 고객이 자료를 최종 제출하여 제작에 착수한 날)을 기준으로 합니다.</p>
+              <ol class="scope-list">
+                <li><span class="scope-num" aria-hidden="true">①</span><span>제작 시작일 <b>10일 전까지</b> 취소 시 : 예약금 <b>100%</b> 환불</span></li>
+                <li><span class="scope-num" aria-hidden="true">②</span><span>제작 시작일 <b>5~9일 전</b> 취소 시 : 예약금 <b>50%</b> 환불</span></li>
+                <li><span class="scope-num" aria-hidden="true">③</span><span>제작 시작일 <b>1~4일 전</b> 취소 시 : 예약금 <b>25%</b> 환불</span></li>
+                <li><span class="scope-num" aria-hidden="true">④</span><span>제작 시작일 <b>당일 이후</b> 또는 작업 착수 후 : 환불 불가</span></li>
+                <li><span class="scope-num" aria-hidden="true">⑤</span><span><b>제작자 귀책사유</b>로 인한 지연 또는 불이행 시 전액 환불됩니다.</span></li>
+              </ol>
+              <p class="acc-highlight">※ 확정된 제작 일정은 다른 고객분들께 마감된 슬롯으로 운영되므로, 신중한 결정 후 일정 변경 또는 취소를 진행해 주세요. (예약 확정 후 타 상품으로 변경 시, 기존 예약은 환불 규정에 따라 취소 후 재예약으로 진행됩니다.)</p>
+            </div>
+          </details>
+          <details class="acc">
+            <summary>8. 최종본 파일 전달 후 자료 보관</summary>
+            <div class="acc-body">
+              <p>최종본 파일은 고객에게 전달된 후 <b>3일간만</b> 임시 보관되며, 그 이후에는 원본 자료 및 프로젝트 파일이 파기됩니다.</p>
+              <p>따라서 최종 파일 수령 후 반드시 직접 <b>다운로드 및 백업</b>해 주셔야 하며, 전달 후 3일 경과 시 아래 요청에는 응대가 어려울 수 있습니다.</p>
+              <ul>
+                <li>파일 재전달</li>
+                <li>추가 수정</li>
+                <li>파일 손실 복구</li>
+              </ul>
+              <p class="acc-highlight">※ 최종 파일 미저장 또는 삭제로 인한 책임은 제작자에게 없습니다.</p>
+            </div>
+          </details>
+        </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <p class="page-faq-link">자주 묻는 질문 40문항은 <a href="faq.html">FAQ 보러가기 →</a></p>
+</div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-in">
+      <div class="footer-brand">
+        <span class="footer-handle">@aube.seohwa</span>
+      </div>
+      <div class="footer-hours">
+        <strong>상담 가능 시간</strong>
+        <span>평일 09:00 – 16:00</span>
+        <span>매주 수요일 · 주말 · 공휴일 휴무</span>
+      </div>
+      <div class="footer-links">
+        <a href="http://pf.kakao.com/_LxoGxiG" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-talk"/></svg>카카오톡 채널</a>
+        <a href="https://www.instagram.com/aube.seohwa?fqnt=NHQ4M3g4MDcxcjZr&amp;utm_source=qr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-ig"/></svg>인스타그램</a>
+      </div>
+    </div>
+    <p class="footer-copy">Copyright © <span id="copyYear">2024–2026</span>. aubeseohwa. all rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var KAKAO = "http://pf.kakao.com/_LxoGxiG";
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+  /* ── Header & slide drawer ── */
+  var header = document.getElementById("siteHeader");
+  var menuBtn = document.getElementById("menuBtn");
+  var drawer = document.getElementById("drawer");
+  var scrim = document.getElementById("scrim");
+  var drawerClose = document.getElementById("drawerClose");
+  var isOpen = false;
+
+  function onScroll(){
+    header.classList.toggle("is-scrolled", window.scrollY > 8);
+  }
+
+  function setDrawer(open, refocus){
+    if(isOpen === open) return;
+    isOpen = open;
+    document.documentElement.classList.toggle("drawer-open", open);
+    drawer.classList.toggle("open", open);
+    drawer.setAttribute("aria-hidden", open ? "false" : "true");
+    scrim.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    if(open){ drawerClose.focus(); }
+    else if(refocus !== false){ menuBtn.focus(); }
+  }
+
+  menuBtn.addEventListener("click", function(){ setDrawer(true); });
+  drawerClose.addEventListener("click", function(){ setDrawer(false); });
+  scrim.addEventListener("click", function(){ setDrawer(false); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && isOpen){ setDrawer(false); }
+  });
+  drawer.addEventListener("keydown", function(e){
+    if(e.key !== "Tab") return;
+    var f = drawer.querySelectorAll("a[href]");
+    if(!f.length) return;
+    var first = f[0], last = f[f.length-1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); drawerClose.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
+
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+
+<script>
+  /* Footer copyright year: "2024–<current year>" updates automatically each year. */
+  (function(){
+    var y = new Date().getFullYear();
+    var el = document.getElementById("copyYear");
+    if(el){ el.textContent = y > 2024 ? "2024–" + y : "2024"; }
+  })();
+</script>
+</body>
+</html>

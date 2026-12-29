@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>리뷰 확인 · Reviews | 오브서화 Aube Seohwa</title>
+<meta name="description" content="오브서화(Aube Seohwa)와 함께한 신랑 신부님들의 실제 후기 한마디 모음.">
+<meta name="theme-color" content="#FFFFFF">
+<meta property="og:title" content="리뷰 확인 · Reviews | 오브서화 Aube Seohwa">
+<meta property="og:description" content="오브서화(Aube Seohwa)와 함께한 신랑 신부님들의 실제 후기 한마디 모음.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FFFFFF;
+  --blush-white:#FFFCFD;
+  --ink:#1E1D1B;
+  --ink-2:#3A3835;
+  --sub:#8A8681;
+  --line:#ECE7E3;
+  --line-2:#E2DCD7;
+  --soft:#FAF8F7;
+  --en:"Cormorant Garamond","Gowun Batang",Georgia,"Times New Roman",serif;
+  --ko:"Gowun Batang","Apple SD Gothic Neo","Malgun Gothic",serif;
+  --round:"Baloo 2","Cormorant Garamond",Georgia,serif;
+  --hd-h:58px;
+  --pad-x:22px;
+  --pink-soft:#FFF5F8; --pink-line:#F8E1EA;
+  --accent-soft:#F7E6EA; --accent:#B86B7E; --accent-line:#E8C5D0;
+  --blue-soft:#F2F9FD; --blue-line:#DCEBF5;
+  --mint-soft:#F1FAF6; --mint-line:#D9EEE2;
+  --butter-soft:#FFFAEA; --butter-line:#F5E8C2;
+  --olive:#A8B392;
+  --olive-soft:#B9C0AB;
+}
+@media(min-width:900px){
+  :root{--hd-h:66px;--pad-x:40px}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--white);color:var(--ink);
+  font-family:var(--ko);font-weight:400;font-size:15px;line-height:1.9;letter-spacing:-.005em;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,h4,h5,p,figure,ul,ol,dl,dd,dt,blockquote{margin:0}
+ul,ol{padding:0;list-style:none}
+cite{font-style:normal}
+::selection{background:#EFEAE6;color:var(--ink)}
+:focus-visible{outline:1.5px solid var(--ink);outline-offset:4px;border-radius:6px}
+.wrap{width:min(1120px,100% - var(--pad-x)*2);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:130;border-radius:0 0 12px 0}
+.skip-link:focus{left:0}
+.svg-sprite{position:absolute;width:0;height:0;overflow:hidden}
+section[id],#notice,#process{scroll-margin-top:calc(var(--hd-h) + 8px)}
+
+/* ── Pastel tones ─────────────────── */
+.tone-pink{background:var(--pink-soft);border-color:var(--pink-line)}
+.tone-blue{background:var(--blue-soft);border-color:var(--blue-line)}
+.tone-mint{background:var(--mint-soft);border-color:var(--mint-line)}
+.tone-butter{background:var(--butter-soft);border-color:var(--butter-line)}
+
+/* ── Header ───────────────────────── */
+.site-header{
+  position:fixed;top:0;left:0;right:0;z-index:70;height:var(--hd-h);
+  background:rgba(255,255,255,.94);border-bottom:1px solid transparent;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  transition:box-shadow .3s ease,border-color .3s ease;
+}
+.site-header.is-scrolled{border-bottom-color:var(--line);box-shadow:0 12px 30px -28px rgba(110,100,95,.22)}
+.header-in{height:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 8px}
+@media(min-width:900px){.header-in{padding:0 24px}}
+.hd-side{display:flex;align-items:center;min-width:0}
+.hd-left{justify-content:flex-start}
+.hd-right{justify-content:flex-end}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;color:var(--ink);transition:opacity .2s ease,transform .2s ease}
+.icon-btn:hover{opacity:.55;transform:translateY(-1px)}
+.icon-btn svg{width:22px;height:22px;display:block}
+.burger{display:flex;flex-direction:column;justify-content:space-between;width:22px;height:15px}
+.burger i{display:block;width:100%;height:1.6px;border-radius:2px;background:currentColor}
+.wordmark{
+  display:inline-flex;align-items:center;justify-content:center;
+  line-height:0;padding:0;text-decoration:none;
+  transition:transform .25s ease;
+}
+.brand-logo{
+  display:block;height:24px;width:auto;max-width:170px;object-fit:contain;
+}
+@media(min-width:900px){.brand-logo{height:26px}}
+.wordmark:hover{transform:translateY(-1px) scale(1.02)}
+
+/* ── Slide drawer ─────────────────── */
+.scrim{position:fixed;inset:0;z-index:80;background:rgba(64,58,62,.44);opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s}
+.scrim.open{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s 0s}
+.drawer{
+  position:fixed;top:0;bottom:0;left:0;z-index:90;width:min(84vw,410px);
+  background:var(--white);color:var(--ink);display:flex;flex-direction:column;
+  padding:var(--hd-h) 0 30px;overflow-y:auto;
+  transform:translateX(-100%);visibility:hidden;
+  transition:transform .52s cubic-bezier(.22,.7,.18,1),visibility 0s .52s;
+  box-shadow:34px 0 80px -46px rgba(120,80,95,.35);
+}
+.drawer.open{transform:translateX(0);visibility:visible;transition:transform .52s cubic-bezier(.22,.7,.18,1),visibility 0s 0s}
+.drawer-nav{display:flex;flex-direction:column}
+.drawer-link{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  min-height:62px;padding:0 24px;border-bottom:1px solid var(--line);
+  transition:background .2s ease;
+}
+.drawer-link:hover{background:#FAF8F7}
+.drawer-link:active{background:var(--pink-soft)}
+.drawer-link.is-home{background:var(--pink-soft)}
+.drawer-link.is-home .dl-main{color:var(--ink);font-family:var(--ko);letter-spacing:.3em}
+.dl-txt{display:flex;flex-direction:column;padding:10px 0}
+.dl-main{font-family:var(--ko);font-weight:400;font-size:14.5px;line-height:1.5;letter-spacing:.28em;color:var(--ink)}
+.dl-sub{margin-top:2px;font-family:var(--en);font-weight:600;font-size:9px;line-height:1.3;letter-spacing:.26em;text-transform:uppercase;color:#A39D98}
+.dl-chev{width:15px;height:15px;flex:none;color:#B5AEA9}
+.drawer-foot{margin-top:auto;padding:36px 24px 0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:11px;line-height:1.7;letter-spacing:.03em;color:var(--sub)}
+.drawer-foot .df-handle{font-family:var(--ko);font-weight:700;font-size:13.5px;letter-spacing:.02em;color:var(--accent)}
+.drawer-foot .df-hours{display:flex;flex-direction:column;gap:2px;font-size:11px;line-height:1.7;letter-spacing:.03em;color:var(--sub)}
+.drawer-foot .df-hours strong{font-weight:700;color:var(--ink)}
+.drawer-foot .df-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.drawer-foot .df-links a{display:inline-flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid transparent;color:var(--ink);font-size:11.5px;transition:border-color .2s ease}
+.drawer-foot .df-links a:hover{border-color:var(--ink)}
+.drawer-foot .df-links svg{width:15px;height:15px;flex:none}
+.drawer-close{position:fixed;top:calc((var(--hd-h) - 42px)/2);right:8px;z-index:95;width:42px;height:42px;display:none;align-items:center;justify-content:center;color:#fff}
+.drawer-close span{position:absolute;width:24px;height:1.6px;border-radius:2px;background:currentColor}
+.drawer-close span:first-child{transform:rotate(45deg)}
+.drawer-close span:last-child{transform:rotate(-45deg)}
+html.drawer-open .drawer-close{display:inline-flex}
+html.drawer-open,html.drawer-open body{overflow:hidden}
+
+/* ── Hero: pastel icon hub ────────── */
+.hero{
+  position:relative;min-height:100vh;min-height:100svh;overflow:hidden;isolation:isolate;
+  display:flex;flex-direction:column;padding-top:var(--hd-h);background:var(--white);
+}
+.hf1{width:62px;height:62px;right:9%;top:14%;color:#FDF2D8}
+.hf2{width:46px;height:46px;left:7%;top:56%;color:#EEF5FB}
+.hf3{width:54px;height:54px;right:14%;bottom:30%;color:#FDF0F5}
+.hf4{width:38px;height:38px;left:22%;top:16%;color:#EAF4FB}
+@media(min-width:900px){
+  .hf1{width:84px;height:84px;right:16%;top:16%}
+  .hf2{width:60px;height:60px;left:14%;top:52%}
+  .hf3{width:72px;height:72px;right:22%;bottom:28%}
+  .hf4{width:48px;height:48px;left:24%;top:14%}
+}
+.hub-wrap{flex:1;position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 16px 0}
+.hub{position:relative;width:min(100%,400px);aspect-ratio:1/1.04}
+@media(min-width:900px){.hub{width:620px;aspect-ratio:1/.9}}
+.hub-item{position:absolute;display:flex;flex-direction:column;align-items:center;text-align:center;filter:drop-shadow(0 10px 12px rgba(205,165,185,.16));transition:transform .35s ease,filter .35s ease}
+.hub-item svg{width:100%;height:auto;display:block;overflow:visible}
+.hub-item:hover{filter:drop-shadow(0 14px 16px rgba(205,165,185,.26))}
+.hub-bouquet{left:50%;top:44%;width:46%;transform:translate(-50%,-50%)}
+.hub-bouquet:hover{transform:translate(-50%,-52%) scale(1.03)}
+.hub-film{left:0;top:22%;width:29%;transform:rotate(-6deg)}
+.hub-film:hover{transform:rotate(-2deg) translateY(-4px)}
+.hub-letter{right:0;top:2%;width:30%;transform:rotate(4deg)}
+.hub-letter:hover{transform:rotate(1deg) translateY(-4px)}
+.hub-star{left:0;bottom:0;width:23%;transform:rotate(-4deg)}
+.hub-star:hover{transform:rotate(-1deg) translateY(-4px)}
+.hub-heart{right:2%;bottom:5%;width:28%;transform:rotate(5deg)}
+.hub-heart:hover{transform:rotate(2deg) translateY(-4px)}
+.hub-label{margin-top:5px;font-family:var(--ko);font-weight:400;font-size:12px;line-height:1.4;letter-spacing:.22em;text-indent:.22em;color:var(--ink);white-space:nowrap}
+.hub-en{margin-top:1px;font-family:var(--en);font-weight:600;font-size:9px;line-height:1.3;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;color:#A19B96}
+@media(min-width:900px){
+  .hub-label{font-size:15px;margin-top:6px}
+  .hub-en{font-size:10.5px;margin-top:2px}
+}
+.hub-hint{margin-top:14px;font-family:var(--ko);font-size:12.5px;letter-spacing:.05em;color:var(--sub);text-align:center}
+@media(min-width:900px){.hub-hint{font-size:14px;margin-top:20px}}
+.hero-info{position:relative;z-index:1;padding:10px 24px calc(24px + env(safe-area-inset-bottom));max-width:560px}
+.hero-info .hero-handle{font-family:var(--ko);font-weight:700;font-size:22px;line-height:1.4;letter-spacing:.02em;color:var(--olive);margin-bottom:2px}
+.hero-info p{font-size:11.5px;line-height:1.95;letter-spacing:.03em;color:var(--olive-soft)}
+.hero-info p a{border-bottom:1px solid #D9DFCF}
+.hero-info p a:hover{color:#8B977A}
+@media(min-width:900px){
+  .hero-info{padding:14px 40px 36px}
+  .hero-info .hero-handle{font-size:30px}
+  .hero-info p{font-size:12.5px}
+}
+
+/* ── Shared section pieces ────────── */
+.section{padding:76px 0;position:relative;border-top:1px solid var(--line)}
+@media(min-width:900px){.section{padding:118px 0}}
+.sec-head{margin-bottom:38px;max-width:660px}
+.sec-head.center{text-align:center;margin-inline:auto}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;margin-bottom:16px;padding:5px 13px 4px;border:1px solid var(--line-2);border-radius:999px;background:#fff;color:var(--ink);font-family:var(--en);font-weight:600;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;line-height:1.4}
+.eyebrow.tone-pink{background:var(--pink-soft);border-color:var(--pink-line)}
+.eyebrow.tone-blue{background:var(--blue-soft);border-color:var(--blue-line)}
+.eyebrow.tone-mint{background:var(--mint-soft);border-color:var(--mint-line)}
+.eyebrow.tone-butter{background:var(--butter-soft);border-color:var(--butter-line)}
+.eyebrow::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.55;flex:none}
+.eyebrow.no-dot::before{display:none}
+.sec-title{font-family:var(--ko);font-weight:400;font-size:26px;line-height:1.55;letter-spacing:.005em;color:var(--ink)}
+@media(min-width:900px){.sec-title{font-size:36px;line-height:1.5}}
+.sec-lead{margin-top:14px;font-size:13.5px;line-height:1.9;color:var(--sub)}
+@media(min-width:900px){.sec-lead{font-size:14.5px}}
+.sub-title{display:flex;align-items:baseline;gap:10px;font-family:var(--ko);font-weight:400;font-size:19px;line-height:1.5;letter-spacing:.01em;color:var(--ink);margin:0 0 16px}
+.sub-title small{font-family:var(--en);font-weight:600;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sub)}
+
+/* ── About ────────────────────────── */
+.about-banner{border-radius:24px;overflow:hidden;margin-bottom:26px;border:1px solid var(--line)}
+.about-banner img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 45%}
+@media(min-width:900px){
+  .about-banner{margin-bottom:52px}
+  .about-banner img{aspect-ratio:16/6.4}
+}
+.about-body{display:grid;gap:34px}
+@media(min-width:900px){.about-body{grid-template-columns:5fr 7fr;column-gap:64px;align-items:start}}
+.about-portrait{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);max-width:260px}
+@media(min-width:900px){.about-portrait{max-width:340px}}
+.about-portrait img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:58% 30%}
+.about-portrait::after{content:"";position:absolute;inset:10px;border:1.5px dashed rgba(255,255,255,.75);border-radius:16px;pointer-events:none}
+.about-name{margin-top:16px;font-size:13px;letter-spacing:.02em;color:var(--ink)}
+.about-name span{margin-left:8px;font-family:var(--en);font-weight:600;font-size:12px;letter-spacing:.26em;color:var(--sub)}
+.about-head .sec-head{margin-bottom:0}
+.about-copy p{font-size:14px;line-height:1.95;color:var(--ink-2)}
+.about-copy p + p{margin-top:14px}
+.about-quote{margin-top:24px;padding:18px 20px;border-radius:18px;background:var(--soft);border:1px solid var(--line);font-size:13px;line-height:1.95;color:var(--ink-2)}
+.about-quote b{display:block;margin-bottom:8px;font-family:var(--en);font-weight:600;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--ink)}
+.features{margin-top:24px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.feature{padding:14px 10px 13px;border:1px solid var(--line);border-radius:16px;background:#fff;text-align:center}
+.feature strong{display:block;font-weight:700;font-size:13px;line-height:1.5;letter-spacing:.01em;color:var(--ink)}
+.feature span{display:block;margin-top:4px;font-size:10.5px;line-height:1.65;color:var(--sub)}
+
+/* ── Products ─────────────────────── */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{padding:7px 16px 6px;border:1px solid var(--line-2);border-radius:999px;background:#fff;font-family:var(--ko);font-size:12.5px;letter-spacing:.02em;line-height:1.5;color:var(--sub);transition:background .2s ease,color .2s ease,border-color .2s ease}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.products{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:720px){.products{grid-template-columns:repeat(2,1fr);gap:26px}}
+.p-card{background:#fff;border:1px solid var(--line);border-radius:22px;display:flex;flex-direction:column;overflow:hidden;transition:border-color .3s ease,box-shadow .3s ease,transform .3s ease;box-shadow:0 14px 40px -36px rgba(120,110,105,.28)}
+.p-card:hover{border-color:#CFC8C3;transform:translateY(-2px);box-shadow:0 20px 44px -32px rgba(120,110,105,.32)}
+.p-thumb{position:relative;aspect-ratio:1/1;background:#FAF8F7;overflow:hidden}
+@media(min-width:720px){.p-thumb{aspect-ratio:4/3}}
+.p-thumb img{width:100%;height:100%;object-fit:contain;transition:transform 1.1s cubic-bezier(.2,.6,.2,1)}
+.p-card:hover .p-thumb img{transform:scale(1.025)}
+.p-badges{position:absolute;top:14px;left:14px;z-index:2;display:flex;flex-wrap:wrap;gap:6px}
+.badge{display:inline-block;padding:4px 10px 3px;border:1px solid var(--pink-line);border-radius:999px;background:var(--pink-soft);font-family:var(--en);font-weight:600;font-size:10px;letter-spacing:.18em;text-transform:uppercase;line-height:1.5;color:var(--ink);white-space:nowrap}
+.badge.new{background:var(--mint-soft);border-color:var(--mint-line)}
+.badge.hot{background:var(--butter-soft);border-color:var(--butter-line)}
+.badge.steady{background:var(--blue-soft);border-color:var(--blue-line)}
+.badge.soon{background:#F7F5F4;border-color:#E8E3E0;color:var(--sub)}
+.p-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
+@media(min-width:720px){.p-body{padding:24px 26px 26px}}
+.p-cat{font-size:11px;letter-spacing:.16em;color:var(--sub)}
+.p-name{margin-top:6px;font-family:var(--ko);font-weight:400;font-size:18px;line-height:1.5;letter-spacing:.005em;color:var(--ink)}
+@media(min-width:720px){.p-name{font-size:20px}}
+.p-comp{margin-top:5px;font-size:12.5px;color:var(--sub)}
+.p-price{margin-top:14px;font-family:var(--en);font-weight:600;font-size:23px;line-height:1.2;letter-spacing:.02em;color:var(--ink)}
+.p-price small{margin-left:10px;font-family:var(--ko);font-weight:400;font-size:11.5px;letter-spacing:0;color:var(--sub)}
+.p-actions{margin-top:auto;padding-top:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.p-actions .more{display:inline-flex;align-items:center;gap:6px;padding:7px 14px 6px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);font-family:var(--ko);font-size:12px;letter-spacing:.02em;line-height:1.5;color:#fff;transition:background .2s ease,border-color .2s ease}
+.p-actions .more:hover{background:#3A3835;border-color:#3A3835}
+.p-actions .more i{font-style:normal;font-family:var(--en);font-size:13px;line-height:1;transform:translateY(-1px);transition:transform .25s ease}
+.p-actions .more:hover i{transform:translate(3px,-1px)}
+.p-actions .sample{display:inline-flex;align-items:center;gap:4px;padding-bottom:2px;border-bottom:1px solid var(--line-2);font-size:12px;color:var(--sub);transition:color .2s ease,border-color .2s ease}
+.p-actions .sample:hover{color:var(--ink);border-color:var(--ink)}
+.product-hidden{display:none!important}
+.products-note{margin-top:26px;font-size:11.5px;line-height:1.9;color:var(--sub)}
+
+/* ── Portfolio ────────────────────── */
+.galleries{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:800px){.galleries{grid-template-columns:1fr 1fr;gap:22px}}
+.gal{display:flex;flex-direction:column;padding:26px 24px 28px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 40px -36px rgba(120,110,105,.28);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}
+.gal:hover{transform:translateY(-4px);border-color:#CFC8C3;box-shadow:0 22px 44px -32px rgba(120,110,105,.32)}
+.gal-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.gal-no{font-family:var(--en);font-weight:600;font-size:46px;line-height:1;letter-spacing:.01em}
+.gal-no small{margin-right:4px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;vertical-align:.6em;opacity:.75}
+@media(min-width:800px){.gal-no{font-size:56px}}
+.gal-arrow{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);font-family:var(--en);font-size:16px;line-height:1;color:var(--sub);transition:transform .3s ease,color .3s ease,background .3s ease,border-color .3s ease}
+.gal:hover .gal-arrow{transform:translate(3px,-3px);color:#fff;border-color:var(--ink);background:var(--ink)}
+.gal h3{margin-top:18px;font-family:var(--ko);font-weight:400;font-size:19px;line-height:1.5;letter-spacing:.01em;color:var(--ink)}
+.gal p{margin-top:8px;font-size:13px;line-height:1.85;color:var(--sub)}
+.gal .gal-ex{margin-top:auto;padding-top:14px;margin-top:16px;border-top:1px dashed var(--line-2);font-size:11.5px;line-height:1.8;color:var(--sub)}
+
+/* ── Booking ──────────────────────── */
+.booking-grid{display:grid;grid-template-columns:1fr;gap:20px}
+@media(min-width:900px){.booking-grid{grid-template-columns:1fr 1fr;gap:26px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px 22px;box-shadow:0 14px 40px -36px rgba(120,110,105,.28)}
+@media(min-width:720px){.card{padding:40px}}
+.card h3{font-family:var(--ko);font-weight:400;font-size:22px;line-height:1.5;letter-spacing:.01em;color:var(--ink);margin-bottom:12px}
+@media(min-width:720px){.card h3{font-size:25px}}
+.card p{font-size:13.5px;line-height:1.9;color:var(--ink-2)}
+.card .eyebrow{margin-bottom:14px}
+.card-pink{background:#fff;border-color:var(--line)}
+.card-pink .eyebrow{background:var(--pink-soft);border-color:var(--pink-line);color:var(--ink)}
+.card-pink p b{font-weight:700;color:var(--ink)}
+.booking-status{margin:22px 0;padding:16px 18px;border-radius:16px;background:var(--soft);border:1px solid var(--line);font-size:12.5px;line-height:1.9;color:var(--ink-2)}
+.booking-status b{display:block;margin-bottom:5px;font-family:var(--en);font-weight:600;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--sub)}
+.hours div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line-2)}
+.hours div:last-child{border-bottom:0}
+.hours dt{font-size:11.5px;letter-spacing:.04em;color:var(--sub)}
+.hours dd{font-size:13.5px;color:var(--ink)}
+.card-pink .btn{width:100%;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;font-family:var(--ko);font-weight:400;font-size:13.5px;letter-spacing:.03em;line-height:1.35;text-align:center;white-space:nowrap;transition:background .25s ease,color .25s ease,border-color .25s ease,transform .2s ease}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-dark{background:var(--ink);border:1px solid var(--ink);color:#fff}
+.btn-dark:hover{background:#3A3835;border-color:#3A3835}
+.btn-line{background:#fff;color:var(--ink);border:1px solid var(--line-2)}
+.btn-line:hover{border-color:var(--ink);color:var(--ink);background:var(--soft)}
+@media(max-width:420px){.btn{white-space:normal;padding:10px 20px}}
+.steps{counter-reset:step;margin-top:4px}
+.steps li{counter-increment:step;display:grid;grid-template-columns:32px 1fr;gap:8px;align-items:start;padding:10px 0;border-bottom:1px dashed var(--line);font-size:13.5px;line-height:1.8;color:var(--ink-2)}
+.steps li::before{content:counter(step,decimal-leading-zero);display:flex;align-items:center;justify-content:center;width:28px;height:28px;margin-top:1px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-family:var(--en);font-weight:600;font-size:11.5px;letter-spacing:.04em;line-height:1;color:var(--ink)}
+.steps li b{font-weight:700;color:var(--ink)}
+.notice-list{margin-top:18px}
+.notice-list li{position:relative;padding:4px 0 4px 14px;font-size:12.5px;line-height:1.85;color:var(--sub)}
+.notice-list li::before{content:"–";position:absolute;left:0;top:4px;color:#B5AEA9}
+.notice-list strong{font-weight:700;color:var(--ink-2)}
+.events-card{margin-top:20px}
+@media(min-width:900px){.events-card{margin-top:26px}}
+.events-card .ev-title{margin-bottom:4px}
+.events-card .ev-lead{font-size:13px;color:var(--sub)}
+.events{margin-top:16px}
+
+/* ── Accordions ───────────────────── */
+.acc{border-top:1px solid var(--line)}
+.acc:last-child{border-bottom:1px solid var(--line)}
+.acc summary{position:relative;cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 10px;padding:16px 36px 16px 0;font-size:14px;line-height:1.65;letter-spacing:.01em;color:var(--ink)}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-family:var(--en);font-weight:500;font-size:22px;line-height:1;color:#A19B96;transition:color .2s ease}
+.acc[open] summary::after{content:"–"}
+.acc summary:hover::after{color:var(--ink)}
+.acc-body{padding:2px 0 22px;font-size:13px;line-height:1.95;color:var(--ink-2)}
+.acc-body > * + *{margin-top:10px}
+.acc-body h5{font-family:var(--ko);font-weight:700;font-size:13px;line-height:1.6;letter-spacing:.01em;color:var(--ink);margin-top:16px}
+.acc-body h5:first-child{margin-top:0}
+.acc-body b{font-weight:700;color:var(--ink)}
+.acc-body ul{margin-top:6px}
+.acc-body ul li{position:relative;padding-left:13px;font-size:12.8px;line-height:1.9;color:var(--ink-2)}
+.acc-body ul li::before{content:"–";position:absolute;left:0;color:#B5AEA9}
+.acc-body p{font-size:12.8px;line-height:1.95}
+.acc-body .acc-highlight{padding:12px 14px;border-radius:14px;background:var(--soft);border:1px solid var(--line);font-size:12px;line-height:1.9;color:var(--ink-2)}
+.tag-chip{display:inline-block;padding:3px 9px 2px;border:1px solid var(--butter-line);border-radius:999px;background:var(--butter-soft);font-family:var(--ko);font-weight:400;font-size:10.5px;line-height:1.5;letter-spacing:.04em;color:var(--ink);white-space:nowrap}
+.tag-chip.tone-pink{background:var(--pink-soft);border-color:var(--pink-line)}
+.tag-chip.tone-blue{background:var(--blue-soft);border-color:var(--blue-line)}
+.tag-chip.tone-mint{background:var(--mint-soft);border-color:var(--mint-line)}
+.tag-chip.tone-butter{background:var(--butter-soft);border-color:var(--butter-line)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:2px 20px}
+@media(min-width:720px){.panel{padding:2px 26px}}
+.panel .acc:first-child{border-top:0}
+.panel .acc:last-child{border-bottom:0}
+.faq-note{margin:-6px 0 14px;font-size:12px;line-height:1.8;color:var(--sub)}
+.faq summary{padding:15px 36px 15px 0}
+.faq-q{flex:none;width:18px;font-family:var(--en);font-style:italic;font-weight:600;font-size:15px;line-height:1.6;color:var(--sub)}
+.faq-t{flex:1;min-width:0}
+.faq .faq-a{white-space:pre-line;padding:4px 0 22px 28px}
+
+/* ── Guide ────────────────────────── */
+.timeline{counter-reset:tl;display:grid;grid-template-columns:1fr;column-gap:48px}
+@media(min-width:760px){.timeline{grid-template-columns:1fr 1fr}}
+.timeline li{counter-increment:tl;display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.timeline li::before{content:counter(tl,decimal-leading-zero);flex:none;display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--soft);border:1px solid var(--line);font-family:var(--en);font-weight:600;font-size:11.5px;letter-spacing:.04em;line-height:1;color:var(--ink)}
+.timeline b{font-weight:400;font-size:14.5px;letter-spacing:.01em;color:var(--ink)}
+.timeline small{margin-left:6px;font-size:11.5px;color:var(--sub)}
+.duration{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:760px){.duration{grid-template-columns:repeat(4,1fr)}}
+.duration div{padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--soft)}
+.duration span{display:block;font-size:11px;letter-spacing:.04em;color:var(--sub)}
+.duration strong{display:block;margin-top:2px;font-weight:400;font-size:16px;letter-spacing:.01em;color:var(--ink)}
+.caution{margin-top:16px}
+.caution li{position:relative;padding:3px 0 3px 14px;font-size:12px;line-height:1.85;color:var(--sub)}
+.caution li::before{content:"–";position:absolute;left:0;color:#B5AEA9}
+.guide-grid{display:grid;grid-template-columns:1fr;gap:48px;margin-top:56px}
+@media(min-width:900px){.guide-grid{grid-template-columns:7fr 5fr;column-gap:44px;align-items:start}}
+.faq-wrap{margin-top:52px}
+@media(min-width:900px){.faq-wrap{max-width:900px}}
+
+/* ── Reviews ──────────────────────── */
+.rv-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 16px;margin:-14px 0 20px}
+@media(min-width:900px){.rv-bar{margin:-18px 0 26px}}
+.rv-tabs{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.rv-chip{display:inline-flex;align-items:center;gap:5px;padding:6px 13px 5px;border:1px solid var(--line-2);border-radius:999px;background:#fff;font-family:var(--ko);font-size:12px;letter-spacing:.02em;line-height:1.5;color:var(--sub);white-space:nowrap;transition:background .2s ease,color .2s ease,border-color .2s ease}
+.rv-chip:hover{border-color:var(--ink);color:var(--ink)}
+.rv-chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+@media(min-width:900px){.rv-chip{padding:7px 15px 6px;font-size:12.5px}}
+.rv-note-top{word-break:keep-all}
+.rv-m-br{display:none}
+@media(max-width:640px){.rv-m-br{display:inline}}
+.rv-sort{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line-2);border-radius:999px;background:#fff;flex:none;margin-left:auto}
+.rv-sort button{padding:5px 14px 4px;border-radius:999px;font-family:var(--ko);font-size:12px;line-height:1.5;letter-spacing:.02em;color:var(--sub);white-space:nowrap;transition:background .2s ease,color .2s ease}
+.rv-sort button:hover{color:var(--ink)}
+.rv-sort button[aria-pressed="true"]{background:var(--ink);color:#fff}
+@media(min-width:900px){.rv-sort button{font-size:12.5px}}
+.reviews{display:flex;flex-direction:column;gap:20px}
+@media(min-width:900px){.reviews.is-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:start}}
+.reviews-col{display:flex;flex-direction:column;gap:22px;min-width:0}
+.review{margin:0;padding:26px 22px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 14px 40px -36px rgba(120,110,105,.28)}
+@media(min-width:900px){.review{padding:30px 30px 32px}}
+.review-quote{font-family:var(--en);font-weight:600;font-size:34px;line-height:.8;color:#D8D2CD;margin-bottom:14px}
+.review-text{font-size:13.8px;line-height:1.95;color:var(--ink-2);word-break:keep-all;white-space:pre-line}
+.review-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line-2)}
+.review-name{font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.review-date{font-family:var(--en);font-weight:600;font-size:12.5px;letter-spacing:.08em;color:var(--sub)}
+.review-tags{display:inline-flex;flex-wrap:wrap;gap:5px;margin-left:auto}
+
+/* ── Footer ───────────────────────── */
+.site-footer{border-top:1px solid var(--line);background:#fff;padding:24px 0 calc(24px + env(safe-area-inset-bottom));font-size:11.5px;line-height:1.8;letter-spacing:.02em;color:var(--sub)}
+.footer-in{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+@media(min-width:900px){.footer-in{flex-direction:row;justify-content:space-between;align-items:center;gap:24px;text-align:left}}
+.footer-brand{display:flex;align-items:baseline;gap:8px}
+.footer-handle{font-family:var(--ko);font-weight:700;font-size:13.5px;letter-spacing:.02em;color:var(--accent)}
+.footer-hours{display:flex;flex-direction:column;gap:2px;font-size:11px;line-height:1.7;letter-spacing:.03em;color:var(--sub)}
+.footer-hours strong{font-weight:700;color:var(--ink)}
+.footer-links{display:flex;align-items:center;gap:16px}
+.footer-links a{display:inline-flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid transparent;color:var(--ink);font-size:11.5px;transition:border-color .2s ease}
+.footer-links a:hover{border-color:var(--ink)}
+.footer-links svg{width:15px;height:15px}
+.footer-copy{padding-top:12px;text-align:center;font-family:var(--ko);font-weight:400;font-size:clamp(9px,2.45vw,11px);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:var(--accent)}
+
+/* ── Product modal ────────────────── */
+dialog.modal{border:0;padding:0;margin:auto;width:min(700px,calc(100vw - 32px));max-height:min(88vh,920px);background:#fff;color:var(--ink);border-radius:24px;box-shadow:0 40px 100px -40px rgba(120,80,95,.45);overflow:hidden}
+dialog.modal::backdrop{background:rgba(64,58,62,.5)}
+.modal-scroll{position:relative;overflow-y:auto;max-height:min(88vh,920px);overscroll-behavior:contain}
+.modal-close{position:absolute;top:14px;right:14px;z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.95);border:1px solid var(--line-2);display:grid;place-items:center;font-family:var(--en);font-size:22px;line-height:1;color:var(--ink)}
+.modal-close:hover{background:#fff}
+.m-img{width:100%;height:auto;max-height:320px;object-fit:contain;background:#FBF6F9;border-bottom:1px solid var(--line)}
+.m-inner{padding:26px 22px 32px}
+@media(min-width:640px){.m-inner{padding:34px 42px 40px}}
+.m-cat{display:inline-block;padding:4px 11px 3px;border-radius:999px;background:var(--pink-soft);border:1px solid var(--pink-line);font-size:10.5px;letter-spacing:.12em;line-height:1.5;color:var(--ink)}
+.m-title{margin-top:10px;font-family:var(--ko);font-weight:400;font-size:22px;line-height:1.5;letter-spacing:.01em}
+.m-comp{margin-top:5px;font-size:12.5px;color:var(--sub)}
+.m-price-row{margin-top:16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.m-price-row strong{font-family:var(--en);font-weight:600;font-size:27px;line-height:1.2;letter-spacing:.02em}
+.m-price-row span{font-size:11.5px;color:var(--sub)}
+.m-desc{margin-top:14px;font-size:13px;line-height:1.95;color:var(--ink-2);white-space:pre-line}
+.m-block{margin-top:24px}
+.m-block h4{padding-bottom:10px;border-bottom:1px solid var(--line);font-family:var(--en);font-weight:600;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sub)}
+.m-table{width:100%;border-collapse:collapse}
+.m-table th{width:38%;padding:10px 12px 10px 0;text-align:left;vertical-align:top;border-bottom:1px dashed var(--line);font-weight:400;font-size:12.5px;line-height:1.8;color:var(--sub)}
+.m-table td{padding:10px 0;border-bottom:1px dashed var(--line);font-size:12.5px;line-height:1.8;color:var(--ink-2)}
+.m-table tr:last-child th,.m-table tr:last-child td{border-bottom:0}
+.m-notes{margin-top:20px;padding:14px 16px;border-radius:16px;background:var(--soft);border:1px solid var(--line)}
+.m-notes li{position:relative;padding-left:13px;font-size:12px;line-height:1.9;color:var(--ink-2)}
+.m-notes li::before{content:"–";position:absolute;left:0}
+.m-links{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.m-links .btn{flex:1 1 140px;min-height:46px;padding:0 14px;font-size:12.5px}
+@media(max-width:640px){
+  dialog.modal{width:100vw;max-width:none;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+  .modal-scroll{height:100dvh;max-height:100dvh}
+  .m-img{max-height:280px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+/* ── Subpage hero ─────────────────── */
+.page-hero{position:relative;overflow:hidden;isolation:isolate;background:var(--white);border-bottom:1px solid var(--line);padding:calc(var(--hd-h) + 50px) 0 44px}
+@media(min-width:900px){.page-hero{padding:calc(var(--hd-h) + 84px) 0 64px}}
+.page-hero .wrap{position:relative;z-index:1}
+.page-hero .eyebrow{margin-bottom:14px}
+.page-title{font-family:var(--ko);font-weight:400;font-size:30px;line-height:1.4;letter-spacing:.08em;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.page-title small{font-family:var(--en);font-weight:600;font-size:12px;line-height:1.4;letter-spacing:.32em;text-transform:uppercase;color:var(--sub)}
+@media(min-width:900px){.page-title{font-size:44px;letter-spacing:.1em}.page-title small{font-size:15px}}
+.page-lead{margin-top:14px;max-width:600px;font-size:13.5px;line-height:1.9;color:var(--sub)}
+@media(min-width:900px){.page-lead{font-size:14.5px}}
+.page-hero + .section{border-top:0}
+.section .subsection + .subsection{border-top:1px solid var(--line);margin-top:56px;padding-top:56px}
+@media(min-width:900px){.section .subsection + .subsection{margin-top:76px;padding-top:76px}}
+.booking-grid.single{grid-template-columns:1fr;max-width:820px}
+.card.order-card{max-width:860px}
+.cross-link{margin-top:18px;font-size:12px;line-height:1.8;color:var(--sub)}
+.cross-link a{border-bottom:1px solid var(--line-2);color:var(--ink);transition:border-color .2s ease}
+.cross-link a:hover{border-color:var(--ink)}
+.section .events-card{margin-top:0}
+.notice-panel,.faq-panel{max-width:900px}
+
+</style>
+</head>
+<body>
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="ico-talk" viewBox="0 0 24 24"><path d="M12 3.6c-4.9 0-8.9 3.1-8.9 6.9 0 2.3 1.4 4.4 3.7 5.7-.2.9-.7 2.3-.8 2.7-.1.4.2.5.5.3.3-.1 2.3-1.6 3.2-2.2.7.1 1.5.2 2.3.2 4.9 0 8.9-3.1 8.9-6.9S16.9 3.6 12 3.6Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="8.2" cy="10.6" r=".9" fill="currentColor"/><circle cx="12" cy="10.6" r=".9" fill="currentColor"/><circle cx="15.8" cy="10.6" r=".9" fill="currentColor"/></symbol>
+  <symbol id="ico-ig" viewBox="0 0 24 24"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.1" cy="6.9" r="1" fill="currentColor"/></symbol>
+</svg>
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="site-header" id="siteHeader">
+  <div class="header-in">
+    <div class="hd-side hd-left">
+      <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-label="메뉴 열기" aria-controls="drawer" aria-expanded="false">
+        <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+    <a class="wordmark" href="index.html" aria-label="오브서화 홈으로"><img class="brand-logo" src="assets/logo-wordmark-black.png" alt="Aube Seohwa"></a>
+    <div class="hd-side hd-right">
+      <a class="icon-btn" href="https://www.instagram.com/aube.seohwa?fqnt=NHQ4M3g4MDcxcjZr&amp;utm_source=qr" target="_blank" rel="noopener" aria-label="인스타그램 @aube.seohwa"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-ig"/></svg></a>
+      <a class="icon-btn" href="http://pf.kakao.com/_LxoGxiG" target="_blank" rel="noopener" aria-label="카카오톡 채널 문의"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-talk"/></svg></a>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ DRAWER ══════════ -->
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="메뉴" role="dialog" aria-modal="true">
+<nav class="drawer-nav" aria-label="주요 메뉴">
+    <a class="drawer-link" href="index.html"><span class="dl-main">[ HOME ]</span></a>
+    <a class="drawer-link" href="announcement.html"><span class="dl-txt"><span class="dl-main">공지</span><span class="dl-sub">Announcement</span></span><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5 L8 10.5 L13.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="drawer-link" href="notice.html"><span class="dl-txt"><span class="dl-main">유의사항</span><span class="dl-sub">Notice</span></span><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5 L8 10.5 L13.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="drawer-link" href="products.html"><span class="dl-txt"><span class="dl-main">상품 소개</span><span class="dl-sub">Products</span></span><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5 L8 10.5 L13.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="drawer-link" href="portfolio.html"><span class="dl-txt"><span class="dl-main">샘플 확인</span><span class="dl-sub">Portfolio</span></span><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5 L8 10.5 L13.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="drawer-link is-home" href="reviews.html" aria-current="page"><span class="dl-txt"><span class="dl-main">리뷰 확인</span><span class="dl-sub">Reviews</span></span><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5 L8 10.5 L13.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="drawer-link" href="faq.html"><span class="dl-txt"><span class="dl-main">FAQ</span><span class="dl-sub">Q&amp;A</span></span><svg class="dl-chev" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5 L8 10.5 L13.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </nav>
+  <div class="drawer-foot">
+    <div class="df-handle">@aube.seohwa</div>
+    <div class="df-hours">
+      <strong>상담 가능 시간</strong>
+      <span>평일 09:00 – 16:00</span>
+      <span>매주 수요일 · 주말 · 공휴일 휴무</span>
+    </div>
+    <div class="df-links">
+      <a href="http://pf.kakao.com/_LxoGxiG" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-talk"/></svg>카카오톡 채널</a>
+      <a href="https://www.instagram.com/aube.seohwa?fqnt=NHQ4M3g4MDcxcjZr&amp;utm_source=qr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-ig"/></svg>인스타그램</a>
+    </div>
+  </div>
+</aside>
+<button class="drawer-close" id="drawerClose" type="button" aria-label="메뉴 닫기"><span></span><span></span></button>
+
+<main id="main">
+<section class="page-hero" id="top">
+  <div class="wrap">
+    <h1 class="page-title">리뷰 확인 <small>Reviews</small></h1>
+    <p class="page-lead">오브서화와 함께하신<br>신랑 신부님들의 실제 후기 한마디를 모았습니다.</p>
+  </div>
+</section>
+<section class="section" id="reviews">
+  <div class="wrap">
+    <div class="sec-head center">
+      <span class="eyebrow tone-pink no-dot">Reviews</span>
+      <h2 class="sec-title">신랑 신부님의 후기 한마디</h2>
+      <p class="sec-lead rv-note-top">후기는 25년 10월부터 정리되어 있으며,<br><br>그 전 후기는 인스타그램 하이라이트를<br class="rv-m-br"> 통해 확인하실 수 있습니다.</p>
+    </div>
+    <div class="rv-bar">
+      <div class="rv-tabs" role="group" aria-label="후기 상품별 필터" id="rvTabs">
+        <button class="rv-chip" type="button" data-tag="전체" aria-pressed="true">전체</button>
+        <button class="rv-chip" type="button" data-tag="식전 영상" aria-pressed="false">식전 영상</button>
+        <button class="rv-chip" type="button" data-tag="영상 포스터" aria-pressed="false">영상 포스터</button>
+        <button class="rv-chip" type="button" data-tag="웨딩 포스터" aria-pressed="false">웨딩 포스터</button>
+        <button class="rv-chip" type="button" data-tag="땡큐 카드" aria-pressed="false">땡큐 카드</button>
+        <button class="rv-chip" type="button" data-tag="영상 청첩장" aria-pressed="false">영상 청첩장</button>
+        <button class="rv-chip" type="button" data-tag="맞춤 외주영상" aria-pressed="false">맞춤 외주영상</button>
+      </div>
+      <div class="rv-sort" role="group" aria-label="후기 정렬" id="rvSort">
+        <button type="button" data-sort="latest" aria-pressed="true">최신순</button>
+        <button type="button" data-sort="oldest" aria-pressed="false">오래된 순</button>
+      </div>
+    </div>
+    <div class="reviews" id="reviewList"><!-- rendered by JS --></div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-in">
+      <div class="footer-brand">
+        <span class="footer-handle">@aube.seohwa</span>
+      </div>
+      <div class="footer-hours">
+        <strong>상담 가능 시간</strong>
+        <span>평일 09:00 – 16:00</span>
+        <span>매주 수요일 · 주말 · 공휴일 휴무</span>
+      </div>
+      <div class="footer-links">
+        <a href="http://pf.kakao.com/_LxoGxiG" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-talk"/></svg>카카오톡 채널</a>
+        <a href="https://www.instagram.com/aube.seohwa?fqnt=NHQ4M3g4MDcxcjZr&amp;utm_source=qr" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#ico-ig"/></svg>인스타그램</a>
+      </div>
+    </div>
+    <p class="footer-copy">Copyright © <span id="copyYear">2024–2026</span>. aubeseohwa. all rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var KAKAO = "http://pf.kakao.com/_LxoGxiG";
+  function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+  var REVIEWS = [
+    {name:"허** 님", date:"2026.12.22", tags:["식전 영상"], text:"네 다 좋아요\n감사합니다"},
+    {name:"길** 님", date:"2026.12.15", tags:["식전 영상","땡큐 카드"], text:"안녕하세요 ~ 영상 보내주신 수정본으로 진행하겠습니다!\n보고 보고 또 봐도 진짜 너무너무 마음에 들어요 .. 🤍\n\n요청드린 수정 사항도 빠르게 작업해주시고\n영상에 정성이 가득 들어간 것 같아 보는 내내 행복했습니다\n\n감사합니다 ㅎㅎ\n\n진짜 감사합니다 .. 🥹 식전영상은 꼭 오브서화에서 하기로 마음 먹구 다른 곳\n찾아보지도 않았는데 제 결혼식에 함께할 수 있어서(?) 영광입니다 .. ♥\n\n사진 드리면서도 샘플이랑 다르지 않을까 걱정했는데 너무 좋았어요\n\n예랑이도 마음에 들어했구요!\n다시 한 번 감사드립니다 앞으로도 좋은 일만 가득하세요 🍀"},
+    {name:"구** 님", date:"2026.12.15", tags:["식전 영상"], text:"안녕하세요!\n너무 예쁘게 만들어주셔서 감사합니다\n\n영상확인했습니다!\n급하게 문의드렸는데 빠르고 예쁘게 제작해주셔서 감사합니다 ☺️\n식중에 예쁘게 사용할게요ㅠ"},
+    {name:"강** 님", date:"2026.12.11", tags:["식전 영상"], text:"소중한 영상 예쁘게 잘 만들어주셔서 감사합니다\n좋은 하루 되세요🩷"},
+    {name:"이** 님", date:"2026.12.11", tags:["식전 영상"], text:"사장님 ㅠㅠ 저희가 경황이 없어서 확인이 많이 늦었습니다..!!\n\n가격이 믿기지 않는 퀄리티에요 ㅠㅠ넘넘 감사합니다 !"},
+    {name:"최** 님", date:"2026.12.09", tags:["식전 영상"], text:"와.. 정ㅁ말 너무 예뻐요 정말루\n저희 그냥 내내 감탄만 했어요\n정말 너무 감사합니다!!!!!!\n\n이렇게 예쁘게 만들어주시다니\n너무 감사해용 ㅜㅜ 감동받았어요\n\n영상 너무 예쁘게 만들어주셨어요.\n진짜 손재주 최고예요 ㅠㅠ\n친구들한테도 많이 추천할게요! 🤍"},
+    {name:"김** 님", date:"2026.12.08", tags:["식전 영상"], text:"와 작가님 영상 너무x10000 예뻐요!!! 정말 섬세하게 작업해주시는 군요 감사합니다 ㅠㅠㅠ\n\n저 아래 내용 보고 정말 깜짝 놀랐어요!!\n안 그래도 영상 시작할 때 소리가 들리길래 유심히 봤는데 넘 섬세하시네요,,,,,\n\n정말정말 마음에 들어요 감사합니다 ㅠㅠㅠ\n\n우와 보컬 영상까지 너무 감사합니다 작가님!!!! 덕분에 저희 영상이 너무 좋은 기억이 될 것 같아요 ㅠㅠ\n\n조만간 네이버 블로그에 후기 올리게 되면 말씀드릴게요!!!❤︎❤︎"},
+    {name:"권** 님", date:"2026.12.07", tags:["식전 영상"], text:"안녕하세요 해당 영상으로 확정하고\n잔금 결제하고 싶은데 어떻게 진행하면 되나요?"},
+    {name:"윤** 님", date:"2026.12.07", tags:["식전 영상"], text:"좋네요\n이대로 수정없이 가도 될 것 같아요"},
+    {name:"최** 님", date:"2026.12.04", tags:["식전 영상"], text:"오 넵 좋아용ㅎㅎㅎㅎ\n감사합니다🥰🥰\n\n수고많으셨습니다 예쁘게 만들어주셔서 감사합니다💟"},
+    {name:"유** 님", date:"2026.12.01", tags:["식전 영상"], text:"네 감사합니다!\n예뻐요 ㅎㅎ\n연애사진이 없어서 걱정했는데...ㅜ\n\n연애사진다시찾아봐도 이게다라서\n진짜 고민많았는데 감사합니다ㅜ\n\n감사합니다 사장님 최고!!!!ㅎㅎ 덕분에 완벽한 결혼식을 할 수 있게 되어서 행복합니다.\n\n항상 좋은일만 가득하시길바래요"},
+    {name:"정** 님", date:"2026.11.27", tags:["식전 영상"], text:"앗 안녕하세요오 :)\n저 방금 영상 확인했는데 너무너무너무 감동이에요🥹🥹\n\n역시 제 선택이 아주 옳았다는 생각이 듭니다!!!너무너무너무 맘에 들어요오오🥹🥹😍\n\n영상 정말 최고에요!!!!!!!!남자친구랑 같이 보면서 살짝 울뻔 했습니다아아 작가님 정말 최고십니다👍🏻\n\n근데 영상 정말 너무너무 예뻐요오오오 영상은 정말 최고에요작가님!!!!!👍🏻\n영상 정말 너무너무 예뻐요!!주변에도 마구마구 추천할게요!!😍💚\n정말 다시한번 감사합니다!\n\n앗 넵! 언제 부산에 오시게 되면 꼭 꼭 한번 들러주세요! 꼭이요!!!\n\n그리고 결혼 준비하면서 이래저래 준비해야할 게 많고 신경써야 할 것도 많고\n했는데,빈말이 아니고 결혼 준비하면서 서화님한테 영상 부탁드린거 제일 잘한일이라고\n영상보면서 남자친구랑 얘기했어요 정말이에요!!\n\n이렇게 이쁘게 만들어주셨으니 잘살겠습니다!날이 많이 추운데 건강 조심하시고항상 행복한 일만 가득하셔요!!💚\n\n그리고 부산 오시면 꼭 꼭 놀러오세요오!!!😊다시 한번 감사합니다아☺️"},
+    {name:"서** 님", date:"2026.11.27", tags:["식전 영상"], text:"확인했습니당!! 넘넘 맘에 들어요!!\n색감보정까지 해주셔서 정말 감사합니당!!🩷🩷🩷\n\n수정할부분 없는 것 같아용 맘에 들어요!\n감사합니다!"},
+    {name:"이** 님", date:"2026.11.26", tags:["맞춤 외주영상"], text:"안녕하세요 대표님!\n빠른 확인 및 처리 감사합니다!\n\n제작동안 최대한 의견수렴해주시고 원하는 방향으로 표현해주시려 노력해주셔서 정말 감사합니다.\n\n덕분에 예쁘고 멋진 영상을 제작할 수 있었고 저희 임직원분들께서도 만족스러운 결과물을 얻으실 수 있었습니다.\n\n고생하셨습니다!"},
+    {name:"고** 님", date:"2026.11.24", tags:["식전 영상"], text:"오... 너무 영상 잘 만들어주신것 같아요ㅠㅠ\n네에 감사합니당!!\n\n지금 잘 다운받았습니다!\n저희 모습 예쁘게 담아주셔서 넘 감사드려요~\n주변에 소개도 많이 해볼게요!!\n\n연말 마무리 잘 하시구요💙🙏"},
+    {name:"이* 님", date:"2026.11.23", tags:["식전 영상"], text:"헉 좋습니다!! 이대로 해주세욬😇\n\n헉 진짜 조은데용 ㅠㅠ\n제가 키가 커서 이 노래 넣은 건데 찰떡이에요\n\n넵 감사합니다!"},
+    {name:"한** 님", date:"2026.11.20", tags:["식전 영상"], text:"예뻐요!!! 맘에 들어요!!\n\n네! 파일 확인하고 저장해둘게요 😊\n영상 처음부터 끝까지 세세하게 봐주시고, 하나하나 납득할 수 있게 설명해주셔서 정말 감사했어요!\n\n피드백도 빠르고 꼼꼼하게 해주신 덕분에 저희 마음에 쏙 드는 영상이 완성됐어요🥹🤍\n\n특히 노션에 어느 부분을 어떻게 수정했는지 정리해주신 거 보고 정말 감동했어요…!\n이렇게까지 세심하게 신경 써주시는구나 싶었어요🥹\n\n마지막에 남겨주신 따뜻한 말씀도 너무 감동이에요…!\n저희의 소중한 순간을 예쁘게 담아주셔서 진심으로 감사합니다🫶🏻\n\n앞으로 더더욱 번창하시길 바랄게요! 🤍"},
+    {name:"석** 님", date:"2026.11.20", tags:["식전 영상"], text:"안녕하세요!\n영상잘봤습니다!\n너무너무 정성드려 만들어주신거같아서 감동입니당ㅠㅠㅠ\n\n수정할사항없고 그냥 이걸로 최종본 하려고합니다!\n신경써서 만들어주셔서 너무감사하고\n영상 퀄리티 너무 만족스럽습니다!\n\n너무너무 정성스레 작업해주셔서 제가 더 감사합니당!\n덕분에 결혼식날 너무 잘 사용할거같습니다!\n좋은일들만 잇기를 바라겠습니당! :)"},
+    {name:"탁** 님", date:"2026.11.19", tags:["식전 영상"], text:"확인했습니다\n이렇게 확정할게요\n\n수정사항도 바로바로 해주시고\n정말 감사합니다 ~^^\n\n네 확인했어요\n정말정말 감사합니다 ~~^^"},
+    {name:"우** 님", date:"2026.11.17", tags:["식전 영상"], text:"헥 대박 너무 예뻐요 ..\n맘에 안드는 구간 하나도 없습니다 ^^!!!\n이대로 제작완료할래욧 ..♥️♥️\n\n넵 감사합니다 !! 잘 쓸게요 사쟝님 .. 🥹🧡\n좋은 하루 되세용"},
+    {name:"임** 님", date:"2026.11.16", tags:["식전 영상"], text:"양옆에 사이드 외에는 수정사항 없습니다!!\n\n예쁜 식전영상 만들어주셔서 넘 감사합니다!!!!🥹🥹🥹"},
+    {name:"권** 님", date:"2026.11.13", tags:["식전 영상"], text:"담당자님 ㅠㅠㅠㅠㅠ\n저 신랑하고 둘다 너무 잘해주셔서 감동받았습니다❤️❤️💜💛\n\n제가 원하는 영상처럼 딱 잘 어울리게 만들어주셨네요~!\n너무 잘 만들어주셔서 정말 감사합니다 !\n\n수정할 부분 없는것 같습니다 ㅎㅎ!\n빠르게 반영해주셔서 감사합니다 !\n\n감사합니다 :)"},
+    {name:"한** 님", date:"2026.11.13", tags:["식전 영상"], text:"작가님 확인했습니다!\n영상 너무 예쁘네요 🥹❤️❤️\n\n감사합니다^^"},
+    {name:"위** 님", date:"2026.11.13", tags:["식전 영상","웨딩 포스터"], text:"ㅎㅎㅎ넹 감사합니다♥\n작가님 덕분에 예쁜 영상을 얻을 수 있어서 너무 기쁩니다\n\n결혼식 때도 물론이고 저희에게 좋은 추억으로 오래오래 잘 간직하겠습니다\n\n고생 많으셨습니다!"},
+    {name:"오** 님", date:"2026.11.12", tags:["식전 영상"], text:"영상 너무 잘 제작해주셔서 감사합니다!!\n신경써서 만들어주신게 너무 느껴져서\n감동 받았습니다ㅠㅠ❤︎\n\n안녕하세요~!\n역시 의견주신대로 수정하니 훨씬 낫네요ㅎㅎ 감사합니다!\n이걸로 최종 마무리 하면 될것 같아요!\n\n신경써주서 제작해주셔서 감사합니다 :)"},
+    {name:"남** 님", date:"2026.11.10", tags:["식전 영상"], text:"안녕하세요!\n\n보내주신 영상 확인했는데\n딱봐도 고생하신 흔적이 많이 보이네요ㅠㅠㅠ\n너무 감사합니다!!\n\n중간중간 들어간 문구도 너무 좋고,\n수정사항은 없어서 요대로 부탁드릴게요!!\n\n사실 저도 회사 유튜브 영상편집하고있는데 귀찮기도하고 오브서화에 맡기고 싶어서 계속\n고민하다가 맡겼는데 덕분에 예쁜 작업물 편하게 업어가요ㅠㅠㅠ\n\n정말 감사합니다ㅠㅠㅠ"},
+    {name:"유** 님", date:"2026.11.09", tags:["식전 영상"], text:"안녕하세요!\n주말에도 수정 작업해주시구 ㅠㅠ 너무 감사해요!\n\n작업 진행 내용 공유해주신걸 보니 정말 애정을 갖고 작업해주신게 느껴져요❤️‍🔥\n\n너무 마음에 들어요!! 감사합니당:)"},
+    {name:"강** 님", date:"2026.11.09", tags:["식전 영상"], text:"안녕하세요~! 답이 늦어 죄송합니다! 보내주신 영상 잘 확인하였고,\n함께 보내 주신 전달사항도 잘 보았습니다!\n\n전달사항을 쭉 읽다 보니 영상에 얼마나 많은 신경과 정성을 들이셨는지 느껴져 감사할 따름이었습니다ㅠ_ㅠ\n이렇게 정성 가득한 영상을 저희의 결혼식에 사용할 수 있게 되어 너무 영광이고,\n결과물은 저와 남편 모두 수정할 사항 없이 전부 마음에 들었습니다 :)\n\n중간에 얼굴 잘림으로 인한 변수가 있어 많이 걱정하면서도 예시 사진을 받았을 때\n그래도 예쁘다라고 생각했는데 막상 결과물을 받으니 정말 정말 예쁘네요ㅠㅠㅠ🩷\n\n중간에 작업 하시는 도중에 자료들도 새로 다시 받고 해서 작업 과정에 딜레이도 많이\n되시고 그 때문에 다른 분들 작업 상황에도 많은 영향을 미치진 않았을까 싶어 걱정이고 또 죄송합니다ㅜ\n좋지 않았던 자료 컨디션에 비해 너무 너무 예쁜 영상을 받게 되어 감사할 따름입니다..!!🥹🥹\n\n사실 처음에 다른 식전 영상 업체를 예약했다가 중간에 오브서화를 발견하고 타업체에\n맡겨 놀은 영상을 환불 못받는 걸 감안하고 오브서화에 제작 의뢰 드린 건데 너무 너무..\n탁월한 선택이었습니다ㅠ_ㅠ 그렇게 하지 않았다면 후회할 뻔 했어요 정말!\n저도 모르게 긴글을 주저리 주저리 썼는데 그만큼 너무 마음에 들고 또 감사합니다🩷\n\n결론적으로 수정사항은 없고 이대로 최종본 전달해 주시면 감사하겠습니다!\n다시 한번 저희의 영상으로 너무 고생 많으셨고 또 감사합니다!🩷\n\n어머 ㅠㅠㅠ 서비스까지 챙겨 주시고 너무 너무 감사합니다!!! 웨딩 포스트 정말 예뻐요ㅠㅠㅠ🩷\n\n예쁜 영상을 받았는데 이렇게 서비스까지 챙겨 주시다니.. 정말 너무 감사합니다!!\n저야 말로 이렇게 예쁜 식전영상을 받게 되어 너무 감사하고 영광입니다 :)\n제 결혼식에 준비한 것들 중 이 식전영상이 최고예요..🩷\n\n결혼식 앞두고 떨리는 감정만 가득했는데 최종 영상을 다시 보니 결과물이 너무 마음에 들어 기대되는 마음이 앞서네요ㅎㅎ\n다 디자이너님 덕입니당!! 다시 한번 감사합니다! 오늘도 좋은 하루 되시고 항상 건강하세요~!!🥺🩷"},
+    {name:"강** 님", date:"2026.11.06", tags:["식전 영상","영상 포스터"], text:"안녕하세요!\n영상 너무 마음에 듭니다 이걸로 확정 할게요!\n네네 수정 할거 없이 완벽합니다~~\n보자마자 완전 만족입니다~\n\n감사합니다!\n식전영상은 꼭 오브서화에서 하고 싶었는데 정말 마음에 듭니다.\n작가님 덕분에 결혼식이 더 풍성해 질 것 같아요!\n늘 건강하세요! 감사합니다"},
+    {name:"최** 님", date:"2026.11.05", tags:["식전 영상"], text:"작가님, 확인했습니다!!\n\n너무 맘에 들어서 다른 수정 요청 사항 없습니다~\n내일 통화도 안해도 될 것 같아요!! 제가 원하던 느낌이에요😆😆\n몰입해서 봤어요~~ 감사해요 ㅠㅠ\n\n계속 이래저래 말씀드려서 작가님도 힘드셨을텐데 제 요청 사항을 잘 맞춰주셔서 감사해요ㅠㅠ ㅎㅎ\n\n기대한 느낌대로 딱 잘 나와서 정말 다행이고 기쁘고 좋네요!!\n편안한 밤 되셔요!"},
+    {name:"강** 님", date:"2026.11.05", tags:["식전 영상"], text:"확인햇습니다\n더 이상 수정사항은 없습니다!!\n\n감사합니다"},
+    {name:"황** 님", date:"2026.11.05", tags:["식전 영상"], text:"안녕하세요.\n\n저희 해당 영상 확인하였고 최종본 보내주신 파일로 하겠습니다.\n\n네 감사합니다."},
+    {name:"이** 님", date:"2026.11.02", tags:["식전 영상"], text:"작가님!\n보내주신 영상 봤는데 이대로 확정 지으면 될것 같아요 ,,, ㅎㅎ\n번거롭게 수정 요청도 여러번 드렸던거 같은데\n예쁘게 만들어주셔서 감사합니다!"},
+    {name:"김** 님", date:"2026.10.29", tags:["식전 영상"], text:"넹, 확인했습니다\n작업 감사합니다 !\n\n수정도 여러번 요청 드렸는데, 반영해 주셔서 감사합니다!\n더 번창하시길 바랄게요"},
+    {name:"이** 님", date:"2026.10.29", tags:["식전 영상"], text:"사장님 영상 너무 마음에 들어요!!!\n사진들로 이렇게 예쁘게 만들어주셔서 정말 감사합니다!!\n\n이대로 진행해주시면 될 것 같습니당~\n\n사장님!영상도 너무 예쁘고 마음에 들어요~ㅎㅎㅎㅎ\n너무 감사합니다~\n\n오늘도 좋은하루 되시고\n앞으로도 행복만 가득하세용!!♥"},
+    {name:"변** 님", date:"2026.10.29", tags:["식전 영상"], text:"허걱...…\n너무 예뻐요 작가님.... 상상&기대 이상으로 너무 잘나온것 같아요ㅠㅠㅠㅠㅠ💛💛💛💛\n완전 맘에듭니당😍😍😍\n\n노래 박자따라 이미지가 딱딱 바뀌는것도 너무 세심하게 신경써주신것 같아서 정말 감동이에용..🥹🥹최고 ㅠㅠ🩷🩷\n\n바로 신랑이랑 제 가족한테 보냈어요 ㅎㅎㅎ 자랑하려구 ㅎㅎㅎㅎ 수정할 부분은 없습니당!!\n🫶🏻🫶🏻이대로 진행할게용😚\n\n본식때 너무너무 잘 쓰겠습니다! 끝나고도 오래 간직하면서 볼것 같아요!!!\n\n감사합니다!!!🩵🩷🩵🩷"},
+    {name:"권** 님", date:"2026.10.27", tags:["식전 영상","영상 포스터"], text:"안녕하세요!\n전달사항과, 영상확인했습니다!\n\n너무 잘만들어주셔서 수정할 내용없이\n이렇게 확정하고 싶습니다!\n\n오프닝 영상이랑도 잘어울리게 만들어주셔서\n너무 감사합니다 ㅠㅠ\n\n영상포스터도 너무 마음에 들어서\n수정할 내용없이 이렇게 진행하고싶습니다~\n\n감동적인 영상 만들어주셔서 감사합니다~!!\n식장 분위기랑도 너무 어울릴것같아서 너무 만족합니다!!\n\n감사해요!!"},
+    {name:"유** 님", date:"2026.10.23", tags:["식전 영상"], text:"우와.. 어디 고칠데가 없습니다..!\n사실 좀 걱정했는데 넘 잘 만들어주셨어요..! 🤪\n\n여러번 봤는데도 괜찮은것 같아요!\n감사합니다👍🏻"},
+    {name:"박** 님", date:"2026.10.23", tags:["식전 영상"], text:"안녕하세요!! 영상과 노션 내용 잘 확인하였습니다!!\n\n진짜 신경 많이 써주신 게 보였고 다 아는 저희 사진들인데도 영상으로 이렇게 보니까 뭉클하더라구요🥹🥹\n\n별도 수정은 필요하지 않을 것 같아서 이대로 진행해주셔도 될 것 같습니다!!\n\n사진 정리를 제대로 못 해서 드렸는데도 불구하고 예쁘게 만들어주셔서 정말 감사드려요 ㅎㅎ"},
+    {name:"장** 님", date:"2026.10.22", tags:["식전 영상"], text:"너무 예뻐요.. 수정할 부분 없는 거 같아요🥹\n이대로 진행하겠습니다 너무 감사합니다💗\n\n네 영상이랑 현금영수증 모두 확인했습니다!\n\n급하게 부탁드렸는데도 이렇게 예쁘게 제작해주셔서 너무 감사합니다💗\n너무너무 맘에 들어요!\n\n식장에서 잘 사용하도록 하겠습니당\n앞으로도 승승장구 하세욤🥰"},
+    {name:"최** 님", date:"2026.10.20", tags:["식전 영상"], text:"와 너무 잘만들어주셨습니다ㅠㅠㅠ 감사합니다\n구성이너무 좋은거같아요\n오글거리지않게 너무 잘만들어주셨습니다ㅠㅠ\n\n설명에서도 만들어주신 정성이 느껴집니다ㅜㅠ\n너무너무 감사드려요ㅠㅠ\n\n확인했습니다!!ㅎㅎ\n너무 이쁘게 잘만들어주셔서 감사합니다!!!\n잘사용하겠습니다 감사합니다!!"},
+    {name:"윤** 님", date:"2026.10.20", tags:["식전 영상"], text:"요렇게 가사 변경 부탁드립니다!\n나머지 영상은 수정할 사항 없습니다 ㅎㅎ\n\n고생하셨습니다!\n\n잘 받았습니다 감사합니다 ㅎㅎ\n너무 이쁜 영상이라 두고두고 보게 될 거 같아요 ㅎㅎ\n\n좋은 하루 보내시고\n다시 한번 감사드립니다 !"},
+    {name:"정** 님", date:"2026.10.15", tags:["식전 영상","땡큐 카드"], text:"헉ㅜㅜㅜ영상 너무 마음에들어요ㅜㅜㅜ\n정성이 많이 들어간게 느껴져요...🥹🥹\n\n다 마음에 들어서 수정안해도 될거같아요!!!!\n\n예쁘게 만들어주신 영상 본식날 예쁘게 쓰겠습니다 ㅎㅎ\n정말 감사합니다🤍\n\n정말 감사합니다!! 제가 여기저기 많이 추천해드릴게요!!!\n감사합니다🤍🙇‍♀️오늘도 좋은 하루되세요!"},
+    {name:"김** 님", date:"2026.10.14", tags:["식전 영상"], text:"안녕하세요~ 영상확인해봤는데 너무이뻐요ㅠㅠ\n빠른 제작 감사합니다!! 😁😁\n\n헉 빠른 수정감사합니다!! 영상 너무이뻐요ㅠㅠ\n제사진이 사장님 실력을 못따라가는것같아서 아쉽긴한데..\n너무 예쁜 영상 감사합니다!!\n이제 수정사항 없을 것 같습니다:)\n\n꺅 감사합니다!! 역시 오브서화에서 하길 잘햇어용 ㅎㅎ\n너무 깔끔합니다ㅠㅠ\n\n감사합니다~ 행복한 하루되세요 ㅎㅎ"},
+    {name:"위** 님", date:"2026.10.13", tags:["식전 영상"], text:"안녕하세요!\n너무 맘에듭니다 ㅎㅎ\n\n사진이 많이 없는편인데\n적절하게 계절별로 써주셔서 많아보이네용👍"},
+    {name:"이** 님", date:"2026.10.08", tags:["식전 영상"], text:"잘 확인했습니다,\n예쁘게 제작해주셔서 너무 감사드리고\n오늘 좋은 하루 되시기를 바라겠습니다 !!"},
+    {name:"허** 님", date:"2026.10.08", tags:["식전 영상"], text:"따로 수정없이 진행부탁드립니다!\n감사합니다"},
+    {name:"김** 님", date:"2026.10.08", tags:["식전 영상","영상 포스터"], text:"와,, 저 몇 번을 봤어요🥹\n\n영상 보는 동안 벅차오르고 입가에 미소가 절로 지어지고..\n그리고 영상을 어떠한 과정을 통해 만들었는지 상세하게 설명해 주신 글을 보고 정말\n작가님의 정성이 듬뿍 들어갔구나..! 느꼈어요.\n\n셀프로 만들까 고민도 했었지만 완성된 결과물을 보니 오브서화에 맡기길 너~무 너무 잘했단 생각이 드네요🥹\n(감동)정성을 다해 만들어 주셔서 다시 한번 감사의 인사 드립니다.. ♥ ♥\n\n저도 오브서화랑 함께할 수 있어서 영광이었습니다.\n\n작가님 덕분에 오늘 하루종일 행복할 것 같아요 ◡̎ ❤︎\n\n다시 한번 애정어린 시선으로 한땀 한땀 만들어 주셔서 감사드리며 늘 행복하시길 바라요ಇ"},
+    {name:"김** 님", date:"2026.10.06", tags:["식전 영상"], text:"안녕하세요!\n영상 예쁘게 제작해주셔서 감사합니다!\n\n수정 따로 희망하는 부분 없습니다!"},
+    {name:"유** 님", date:"2026.10.02", tags:["식전 영상"], text:"나머지는 다 좋아용!!!!:)\n감사합니당☺️"},
+    {name:"이** 님", date:"2026.10.02", tags:["식전 영상"], text:"허걱 너무 이쁜것같아요 감사합니다🤗\n네!!! 너무 감사합니다\n\n사진 정리하는것부터 제가 잘 못했었는데\n잘 설명해주시고 영상도 잘 만들어주샤서 너무 감사해여!"},
+    {name:"박** 님", date:"2026.10.02", tags:["식전 영상","땡큐 카드"], text:"안녕하세요!! 어떻게 너무 마음에들어요..🫢♥️\n\n전 너무 마음에 들어요 진짜!!!!\n이렇게 진행해주세요\n\n이렇게 빨리 작업해주셨는데 이퀄리티라니👍🏻👍🏻\n\n감사합니다!!!"},
+    {name:"황** 님", date:"2026.10.01", tags:["식전 영상"], text:"확인했습니다!!!!!!\n영상이 너무 완벽해서 수정할 부분이 없는 것 같아요ㅜㅜㅠ🥹🩷🩷🩷\n\n요청드린 부분이랑, 특히 네컷사진을 한 장씩 쪼개서 활용해주신 센스에 너무 놀랬습니댜..\n\n생각했던 것보다 훨~~~~씬 예쁘게 만들어주셔서 정말 마음에 들어용 ㅠㅠㅠㅠ!!\n\n별도 수정 없이 이대로 확정하면 될 것 같습니다!!!!\n예쁘게 제작해주셔서 감사합니다🫶🏻🫶🏻\n\nㅠㅠ 오브서화에 맡기길 너무 잘한거같아요 !!!!\n좋은말씀 감사합니다🤍🤍🤍"},
+    {name:"한** 님", date:"2026.09.30", tags:["식전 영상"], text:"안녕하세요 사장님!!!\n\n사장님께서 만들어주신 영상보고 너무너무 감동이라,,,\n그동안 오빠랑 지냈던 시간들이 주마등처럼 지나가면서 눈물이 계속 흘렀네요🥹ㅠ..ㅠ\n\n좋은 추억 예쁘게 만들어주셔서 정말 감사합니다❤️❤️❤️\n\n넵 감사합니다!! 워낙 영상 퀄리티가 넘 좋아서 계속 돌려보고있어요🥹 정말 정말 감사합니다ㅠㅠㅠㅠㅠ❤️\n\n끼야아아앗 너무좋아요🥹 진짜 사장님 미감 짱..\n오브서화에 영상 맡기길 정말 정말 잘한 것 같습니다😭ㅠㅠㅠㅠㅠㅠㅠ\n\n급하게 맡겨드려서 저때문에 많이 힘드셨을텐데.. 죄송하지만.. 정말 사랑합니다 사장님..\nㅠㅠ 적게 일하시도 많이 버세요..♥️♥️♥️"},
+    {name:"김** 님", date:"2026.09.30", tags:["식전 영상","영상 포스터"], text:"사장님~~ 식전영상 너무 고민 많았는데\n너무 감사합니다!!!\n제가 대충했으면 이퀄 안나왔을거에요~~~~.\n\n적게 일하고 많이 버세요!!\n감사합니다^^"},
+    {name:"박** 님", date:"2026.09.29", tags:["웨딩 포스터"], text:"네 확인했습니다\n감사합니다🥹☺️\n\n이쁘게 사용할게요-!"},
+    {name:"이** 님", date:"2026.09.29", tags:["식전 영상"], text:"밤티같은 사진들로도 예쁜 영상 만들어주셔서 덕분에 7년간의 추억들도 생각나서 결혼식\n하기도 전에 눙물 버튼이에요 ㅠㅠㅠㅠ\n\n사장님의 손재주 덕분에 행복한 결혼식 될거같습니다 !\n감사합니다 ^_^"},
+    {name:"이** 님", date:"2026.09.28", tags:["영상 포스터"], text:"급하게 요청드렸는데\n이쁘게 만들어주셔서 너무 감사드립니다!"},
+    {name:"정** 님", date:"2026.09.28", tags:["식전 영상"], text:"확인했고 별도 수정은 필요없을것같습니다\n너무 잘만들어주셔서요!\n\n연휴 잘보내시고 최종본 전달 부탁드리겠습니다!"},
+    {name:"민** 님", date:"2026.09.21", tags:["식전 영상"], text:"안녕하세요!!! 작가님🤍\n근무 중이라 이제 영상 확인하고 연락드려요!!\n\n식전영상 너무 맘에 들어요🥺♥️영상 자체로도 맘에 들지만,\n디테일한 제작과정을 보니 더욱 오브서화 선택하길 잘했다는 생각이 듭니당😊🌷\n\n요청하지 않은 부분까지 그리고, 제작에 어려운 부분들도 최선을 다해 잘 챙겨주셔서\n더욱 더 완성도 있는 영상이 나온 것 같습니다!!🫶🏻🫶🏻\n\n주변에 식전영상 찾는 예비쀼들한테 꼬옥 추천하고 싶어요!!!!👍🏻👍🏻\n정말 감사합니다!!🌷♥️\n\n너무 맘에 들어서 수정 할 부분없이, 작가님께서 제작해주신대로 확정하겠습니당🌷♥️"},
+    {name:"윤** 님", date:"2026.09.21", tags:["식전 영상"], text:"안녕하세요 디자이너님 !\n빠르게 제작해주셔서 감사합니다 :)\n\n오아 ㅠㅠ 네넵!! 감사합니다 💛\n저 조금 더 기다릴 수 있으니 천천히 해주셔도 됩니다 !!\n\n확인했습니다 !! 요 수정본으로 최종본 주시면 감사하겠습니다 ㅎㅎ\n빠르게 신경써주셔서 너무너무 감사해요 ㅠㅠ\n\n디자이너님 !! 확인했습니다 :)\n제작하는동안 정말 세심하게 신경써주셔서 너무 감사했어요 ㅎㅎ\n\n결혼식 마무리까지 잘 해보겠습니다 ! :)\n감사합니다 ㅎㅎ 행복한 연휴 보내세요 !"},
+    {name:"조** 님", date:"2026.09.17", tags:["식전 영상"], text:"안녕하세요~~\n진짜 사진이 적었는데ㅠㅠㅠ\n이렇게 퀄리티 높은 영상으로 만들어주셔서 감사합니다ㅠㅠ!!\n\n너무 금손이세요ㅠㅠㅠ\n감사합니다 !!! ㅎㅎㅎ"},
+    {name:"배** 님", date:"2026.09.17", tags:["식전 영상","영상 포스터"], text:"와.. 영상 하이라이트 부분에 감동의 눈물 찡 했어요 정말💕\n\n피드백을 드려야 하는데 수정할 사항이 전혀 없습니다🫶\n게다가 혹시 J가 아니실까 할 정도로 너무너무 꼼꼼하고 세심하게 작업해주셨네요.. 보는 내내 감동😭\n\n주변에 결혼하는 친구 있다면 꼭꼭 추천해주고 싶어요!\n신경을 너무 많이 써주신게 와닿아서 정말 행복합니다❤️\n\n제가 오브서화를 알게된 건 너무나도 행운인 것 같아요!😊"},
+    {name:"이** 님", date:"2026.09.17", tags:["식전 영상"], text:"안녕하세요!\n이쁘게 만들어주셔 감사합니다 ~\n수정사항 없습니다 ☺️\n\n감사합니다 !!"},
+    {name:"도** 님", date:"2026.09.16", tags:["영상 포스터"], text:"앗 좋아요!ㅎㅎ\n감사합니다! 이대로 진행해즈세요😊\n\n빠르게 만들어주셔서 너무 감사합니다~!\n좋은하루 보내세요!😊"},
+    {name:"이** 님", date:"2026.09.16", tags:["식전 영상"], text:"ㅠㅠㅠㅠㅠㅜㅜㅜ 어느 방향에 계시나요...? 그 쪽으로 절 할게요...... ❤️\n진짜 왕감동이에요... 그리고 금손... ㅠㅠㅠ 으아아앙 ㅠㅠㅠ❤️\n\n진짜 감사헤요,, 남자친구도 뭉클하다고 하네요,,ㅠㅠ 제가 하객이여도 너무 감동적인 영상이라 말할 거 같아요\n\n그동안 수고 넘 많으셨어요..!\n넵 >ㅡ< 수고하셧습니다!\n\n오메,, 그동안 너무 고생 많으셨어요!\n식전영상업체 몇 주 동안 열심히 찾다가 제일 마음에 드는 곳을 발견해서 좋았고\n\n좋은 결과물도 약속한 날짜에 받을 수 있어 더 좋았어요!\n\n체계적으로 잘 잡혀있어서 믿고 맡길 수 있었어요!하시는 일 다 잘 되시고 따뜻한 축하 말씀도 감사합니다 ❤️"},
+    {name:"김** 님", date:"2026.09.15", tags:["식전 영상"], text:"확인 완료했습니다~\n너무 마음에 듭니다^ㅡ^\n\n최종 파일 잘 확인했습니다~\n너무 꼼꼼하게 예쁘게 잘 제작해주셔서 감사합니다♥"},
+    {name:"차** 님", date:"2026.09.14", tags:["식전 영상"], text:"헉!!!작가님 완성본이 너무 예뻐요ㅠㅠㅠㅠ\n진짜 작가님의 미적 감각이랑 기술이 너무 좋아서수정할 부분이 없어요!!!\n\n너무 예쁘게 만들어주시고 신경도 많이 써주셔서 감사합니당!!!♥️♥️♥️♥️\n\n사진이랑 영상이 많아 앞이 안보였는데\n완벽한 식전영상으로 제작해주셔서 감사합니당!!\n너무너무 마음에 들어요!!♥️♥️\n\n작가님 덕분에 저희 본식의 첫 시작을 예쁘게 시작할 수 있을 것 같아요 ㅎㅎ\n작가님도 오늘 하루 기분 좋은 하루 보내세요~!!ㅎㅎ"},
+    {name:"송** 님", date:"2026.09.14", tags:["식전 영상"], text:"너무너무 고생 많으셨어요ㅠㅜㅜ\n신경 써주셔서 감사해요💕\n\n영상 너무 마음에 들어서 수정 할 거 없어요ㅎㅎㅎ\n이대로 진행 해주세요!\n\n감사합니다❤️❤️"},
+    {name:"전** 님", date:"2026.09.11", tags:["식전 영상"], text:"안녕하세요:)\n\n방금 영상 확인 했는데 상상한 것보다 더 예쁘게 만들어주셔서 감사합니다!\n너무 마음에 들어요!\n저는 더 수정할거 없을 것 같아용🫶\n\n너무 예쁘게 만들어주셔서 정말 감사합니다!\n덕분에 결혼식 시작을 예쁘게 할 수 있을 것 같아요🥰\n항상 행복하시길 바랄게요🫶"},
+    {name:"정** 님", date:"2026.09.10", tags:["식전 영상"], text:"사장님 안녕하세요!\n영상 너어어무 이뻐요 ㅠㅠ\n남겨주신 글도 봤는데 엄청 꼼꼼하게 작업해주섰네요\n감사합니다\n\n사장님 너무 감동적이에요 ㅠㅠ감사합니다ㅠㅠ\n사장님 너무 감사드려요 ㅠㅠ\n저 영상보고 출근길에 욱컥했습니당!\n감사합니다!"},
+    {name:"정** 님", date:"2026.09.10", tags:["식전 영상"], text:"안녕하세요!\n먼저 영상 너무 예쁘게 만들어주셔서 정말 감사합니다.\n전체적으로 너무 마음에 들고 예쁘게 잘 나와서, 영상을 보는 내내 저절로 미소가 지어졌습니다.\n\n영상이 워낙 예쁘게 잘 만들어져서 큰 수정은 아니고,\n조금 더 저희가 원하는 느낌으로 맞춰보고 싶어 조심스럽게 요청드립니다.\n가능한 방향으로 예쁘게 수정해주시면 정말 감사하겠습니다!잘 부탁드립니다.\n\n저희가 생각했던 것보다 훨씬 예쁘게 잘 만들어 주신 것도 너무 감사한데 이렇게\n따뜻한 말씀까지 해주셔서 더 감사하고 기분이 좋네요.\n\n덕분에 결혼식에서 좋은 추억으로 오래 간직할 수 있을 것 같습니다!\n정성껏 만들어주셔서 다시 한번 진심으로 감사드리고,\n앞으로도 좋은 일 가득하시고 더욱 잘되시길 진심으로 바라겠습니다!!"},
+    {name:"윤** 님", date:"2026.09.08", tags:["식전 영상"], text:"안녕하세요!\n저희는 이대로 진행하겠습니다\n\n감사합니다~!🩵"},
+    {name:"박** 님", date:"2026.09.08", tags:["식전 영상"], text:"안녕하세요~!\n제가 워크샵으로 인해 답장이 너무 늦었습니다ㅠ\n이 외 다른 수정 사항은 없습니당\n너무 이쁘게 만들어주셔서 감사합니다ㅠ\n\n보내주신 수정본 확인 했습니다!\n확정 부탁드리겠습니당~\n\n이쁘게 만들어주셔서 저희가 더 감사합니다 ㅎㅎ\n새로운 출발에 이쁜 영상 함께 할 수 있어서 감사합니다♥"},
+    {name:"이** 님", date:"2026.09.08", tags:["식전 영상"], text:"대표님 그냥 수정안하고 그대로 할게요^^\n영상 너무 이뻐요 감사합니다"},
+    {name:"박** 님", date:"2026.09.07", tags:["식전 영상","영상 포스터"], text:"안녕하세요 ㅎㅎ\n전달 주신 작업물로 최종 반영해주시면 될 것 같습니다!\n감사합니다 ㅎㅎ\n\n감사합니다 수고 많으셨습니다!"},
+    {name:"염** 님", date:"2026.09.04", tags:["웨딩 포스터"], text:"꺄륵\n맘에 들어용 🤍🤍🤍\n\n웨촬사진으로 핸드폰 용량이 넘쳐나는 관계로 메일로도 파일 전달해주시면 감사하겠습니다 🌼"},
+    {name:"전** 님", date:"2026.09.03", tags:["식전 영상"], text:"우오 ㅏ너무너무 마음에들고 기대이상이에요!! 🤍🤍\n\n확인했어요!! 너무 마음에 들어요 감사합니당"},
+    {name:"배** 님", date:"2026.09.03", tags:["영상 포스터"], text:"꺄아아악\n너무 예뻐요 ,,ㅠ ㅠ 어떻게 고르죠 ..?!!!!!!!\n\n감사합니다 !\n결혼예정인 친구들에게 많이 추천할게요 ㅎㅎ\n저도 오브서화를 만난게 행운입니다 ♥"},
+    {name:"김** 님", date:"2026.09.02", tags:["식전 영상","영상 포스터"], text:"안녕하세요!\n예쁘게 영상 만들어주셔서 감사합니다 ! ㅎㅎ\n\n넵 확인했습니다!\n최종본 전달 부탁드립니다:)\n\n넵!! 확인했습니다!\n예쁘게 작업해주서 감사합니다:)"},
+    {name:"김** 님", date:"2026.09.02", tags:["식전 영상"], text:"네!! 수정할 부분이 없는 것 같아요 🥹💗\n\n진짜 너무너무 마음에 들어요,,, 결혼 준비하면서 나온 결과물들 중에 단연 1등이에요!!\n\n생각했던 것보다도 훨씬 예쁘게 나와서 계속 보게 되네요 ㅠㅠ✨\n\n진짜 최고예요,,, 너무 예쁘게 만들어주셔서 감사합니다 🥹🫶🏻💗"},
+    {name:"남** 님", date:"2026.09.01", tags:["영상 포스터"], text:"안녕하세요!!\n오아 빨리 해주셔서 감사합니다!\n확잉해볼게용!\n\n사장니임! 너무 마음에 들어요!!! 오 너무감사합니댜ㅠㅜ\n\n확인하였씁니다 사장님 감사합니다 :)!!"},
+    {name:"임** 님", date:"2026.08.31", tags:["식전 영상"], text:"역시 편집업체는 다르네요 ㅋㅋㅋㅋㅋ\n너무 이뻐요!!!!🩷"},
+    {name:"윤** 님", date:"2026.08.31", tags:["식전 영상","웨딩 포스터"], text:"안녕하세요 영상 전체적으로 분위기가 너무 좋았어요!\n\n뜻깊은 영상 예쁘고 빠르게 잘 제작해주셔서 감사해요ㅠ\n\n한번 더 원본으로 받아보니 더 감동이 오네용\n수고하셨습니다!"},
+    {name:"손** 님", date:"2026.08.31", tags:["식전 영상"], text:"와 너무이뻐요..🥹🥹🥹오마갓\n솔직히 그냥 다마음에들고 뒤로갈수록 더이뻐요 동영상편집도 ㅠㅠ\n\n작가님 ! 워터미크 지워주세요! 수정 더 할거 없고 완벽합니다 🤍\n감사합니다 🥹❤️❤️❤️주말에도 파일 보내주시려고 연락주시고 복 많이받으시구, 행복만 가득한 주말보내세요 🩷"},
+    {name:"김** 님", date:"2026.08.31", tags:["식전 영상"], text:"안녕하세요!\n영상과 작업 내용 모두 잘 확인했습니다!\n\n사실 사진이랑 영상만 전달드리고 따로 구체적인 요청사항이나 원하는 이미지를 크게 말씀드리지 않아서,\n결과물이 어떻게 나올지 살짝 걱정도 했었는데 전혀 그럴 필요가 없었네요ㅠㅠ\n\n사진 선택부터 영상 구성까지 너무 센스 있게 해주셔서 정말 마음에 들어요!!\n보내드린 사진들 중에서도 예쁜 사진들만 잘 골라주시고,\n전체적인 흐름이나 분위기도 너무 예쁘게 만들어주셔서 수정 부탁드릴 곳이 없어요ㅠㅠㅋㅋ\n\n보내주신 작업 내용도 하나하나 읽어봤는데,\n어떤 부분을 어떻게 고민해서 작업해주셨는지 세세하게 적어주셔서 정말 꼼꼼하게 신경 써서 만들어주셨구나 싶고..\n제가 생각했던 것보다 훨씬 예쁘게 완성해주셔서 영상 보는 내내 너무 기분 좋았습니다!!!\n\n예쁘게 만들어주셔서 정말 감사합니당!!!!!!\n\n이대로 확정부탁드려요!!"},
+    {name:"김** 님", date:"2026.08.28", tags:["영상 포스터"], text:"안녕하세요~\n너무 맘에 들어요ㅠㅠ!\n\n네네 너무 감사합니다!"},
+    {name:"이** 님", date:"2026.08.24", tags:["식전 영상"], text:"정신이 없어서 회신이 너무 늦었네요..ㅠ기대한거보다 훨씬 근사해서 놀랐습니다ㅠㅠ❤️\n고민 많이 하신게 고스란히 느껴졌어요.\n\n확인했습니다~ 이대로 확정해주시면 될 것 같아요!"},
+    {name:"최** 님", date:"2026.08.24", tags:["식전 영상"], text:"영상 확인했습니다!!\n여자친구도 너무 만족스럽다고 하네요 ㅎㅎ\n\n사진도 비슷한 사진 별로 없고 만들기 어려우셨을텐데 작업본 퀄리티가 너무 좋습니다!!\n보내주신 영상으로 확정하겠습니다😄\n\n영상을 예쁘게 만들어주신 덕분에 완벽한 결혼식이 될 것 같습니다😀\n앞으로도 번창하시길 바라겠습니다!\n\n감사합니다😄"},
+    {name:"유** 님", date:"2026.08.24", tags:["식전 영상","영상 포스터"], text:"대표님.... 아직 다 보지는 않았지만 이렇게까지 세세하게 신경써주시는곳는 처음 봅니당 🥹\n🙌🏻확인 후 내일 오전중으로 연락드리겠습니다!감사합니다아 😊\n\n대표님 😊수정사항 잘 확인했습니다!!\n너무 예뻐서 10번은 넘게 돌려본거같네용 ㅠㅠ식전영상 • 영상 포스터 이렇게 진행하겠습니다!\n\n감사합니다 고생하셨습니다 😊🙌🏻"},
+    {name:"김** 님", date:"2026.08.21", tags:["식전 영상"], text:"안녕하세요,\n예쁜 영상 제작해주셔서 감사합니다 ㅎㅎ\n\n예쁜 영상 만들어주셔서 정말 감사합니다 ^^!\n수고하세용 ㅎㅎ"},
+    {name:"이** 님", date:"2026.08.21", tags:["식전 영상"], text:"신부와 같이 확인했고\n너무 마음에듭니다 ^^\n\n신경써서 작업 해 주셔서\n다시한번 감사인사드립니다"},
+    {name:"안** 님", date:"2026.08.20", tags:["식전 영상"], text:"확인해봤는데 완벽합니다!\n확정하겠습니다 ㅎㅎ\n\n감사합니다 잘 쓰겠습니다💛"},
+    {name:"이** 님", date:"2026.08.14", tags:["식전 영상"], text:"안녕하세요~~\n작업 이쁘게 너무 감사합니다 !!\n\n감사합니다 고생 많으셨습니다!"},
+    {name:"김** 님", date:"2026.08.13", tags:["식전 영상"], text:"넘 맘에들어요 ㅎㅎㅎㅎ\n이제 최종으로 확정짓겠습니당 !!!\n\n너무 이쁘게 신경써주셔서 감사해요🙇‍♀️❤️"},
+    {name:"우** 님", date:"2026.08.11", tags:["웨딩 포스터"], text:"저희 그럼 첫번째 이미 조절해주신걸로 최종결정할게요 사장님!!\n\n네 ㅎㅎㅎ 너무 이뻐요! 감사합니다💙"},
+    {name:"이** 님", date:"2026.08.11", tags:["식전 영상"], text:"대표님 너무 예쁘게 잘 만들어주셔서 감사합니다ㅠㅠ💖 진짜 정성을 다해서 만들어주신게 느껴져요..🥹🥹\n\n안녕하세요! 사진은 너무 예쁘게 잘 편집해주셔서 그대로 하면 될 것 같아요 최고ㅠㅠ💗\n\n감사합니다!! 너무 마음에 들어욯ㅎㅎㅎㅎ요렇게 확정지으면 될 것 같아요🥰🥰"},
+    {name:"문** 님", date:"2026.08.11", tags:["식전 영상"], text:"작가님 영상 확인했습니다!\n\n영상과 전달사항 보니 작가님께서 얼마나 정성들여서 작업해주셨는지 보입니다ㅠㅠ\n\n오픈런한 보람이 넘쳐요!\n추억을 예쁘게 담아주셔서 감사합니다~"},
+    {name:"노** 님", date:"2026.08.10", tags:["식전 영상"], text:"안녕하세요\n\n수정본 너무 맘에 들어요 !\n이대로 완성하면 될 거 같아요"},
+    {name:"권** 님", date:"2026.08.10", tags:["식전 영상"], text:"안녕하세요:) 살짝 확인했는데도 영상 너무 예쁘네요....ㅠㅠㅠ 수정 사항 있으면 말씀드리겠습니다!!\n\n전달해주신 노션 확인했습니다!! 정말 하나하나 섬세하게 수정해주신게 보여요ㅠㅠㅠㅠ\n걱정하셨던 합성 부분도 너무 마음에 들어요...…\n\n예쁜 영상 만들어주셔서 너무 감사드려요!!!\n\n넵!! 요청사항이 많았는데, 고생많으셨습니다 ㅎㅎ 더위 조심하시고 좋은 하루 보내세요 :)"},
+    {name:"이** 님", date:"2026.08.10", tags:["식전 영상"], text:"네 ! 너무 맘에 들어요 !!\n수정 할 것 없습니다 !\n\n감사합니다 !"},
+    {name:"천** 님", date:"2026.08.06", tags:["식전 영상"], text:"안녕하세요 😊\n\n영상 너무너무 마음에 들어서\n수정 안 해도 될 것 같습니다 ~~"},
+    {name:"임** 님", date:"2026.08.04", tags:["영상 포스터","웨딩 포스터"], text:"제가 작가님과 카카오톡 친구가 아니라 선물하기를 못해서, 이렇게 캡처해서 보내드릴 수밖에 없네요. 😊\n\n저도 제 사진 고르고 편집하는 것만으로도 정말 어렵고 시간이 많이 걸렸는데,\n작가님은 많은 분들 작업까지 하시느라 얼마나 바쁘고 힘드실지 조금은 짐작이 되더라고요.\n\n여름인데 더운 날씨에 목이라도 시원하게 축이셨으면 하는 마음으로 작은 음료 하나 보내드립니다.\n정말 소소한 선물이니 부담 갖지 마시고, 지인분과 함께 맛있게 드세요. 😊\n\n항상 예쁘게 작업해 주셔서 감사합니다!"},
+    {name:"강** 님", date:"2026.08.03", tags:["식전 영상"], text:"답장이 늦어서 죄송합니다 !!! 🥲\n일정이 있어서 이제야 연락드리네요 ㅠㅠㅠ\n\n영상 너무 마음에 들어요 !!!!\n수정 할 부분 없습니다!!! ㅎㅎ\n\n감사합니다 !!!"},
+    {name:"김** 님", date:"2026.07.31", tags:["식전 영상"], text:"확인했습니다!!\n\n영상 너무 예쁘게 제작해주셔서 너무 감사드립니다ㅠㅠ\n오브서화 맡기길 너무 잘했네요☺️☺️"},
+    {name:"윤** 님", date:"2026.07.29", tags:["식전 영상"], text:"수정할께 없을꺼갗아요!!!\n너무너무 마음에 들어요!!!🤍🤍🤍\n\n잘해주셔서 감사합니다!!\n믿고 맡기는 오브서화🥹🥹🤍"},
+    {name:"한** 님", date:"2026.07.28", tags:["식전 영상"], text:"으아 너무너무너무 예쁘고,, 맘에 들고 ,, 어찌 저렇게 따수운 마음까지 감사드려요🥹🤍\n\n진짜 딱 원하는 느낌 그대로에요 시간도 부족한데 신경써서 잘 만들어주셔서 감사합니다 🤍!!!!!!\n\n진짜 널리 널리 소문낼게요 .."},
+    {name:"김** 님", date:"2026.07.27", tags:["식전 영상"], text:"안녕하세요!\n\n늦은시간이지만, 내일 업무시간에 확인하시리라 생각하며 메시지 남깁니다.\n\n영상 너무 너무 맘에 듭니다 ㅠㅠ 파일이 많지 않아 작업 어려움이 있으셨을텐데 너무 감사드려요!\n\n식전영상으로 틀기엔 너무 아까워서, 2부 시작 직전에 틀려고요 ㅎㅎ\n\n고생 많으셨습니다. 예쁜 영상 감사합니다!!"},
+    {name:"이** 님", date:"2026.07.23", tags:["식전 영상","영상 포스터","땡큐 카드"], text:"안녕하세요 !!\n파일 모두 확인했구요 수정 사항 없습니다 ~~!\n\n세부 내용 보니 고생 많이 하셨겠네요 ㅜㅜ\n이쁘게 만들어주셔서 감사합니당 ><"},
+    {name:"강** 님", date:"2026.07.21", tags:["식전 영상"], text:"넘 조아요!!\n수정사항 없습니다\n\n네 감사합니다 !!\n\n의뢰드린 곡이 웨딩에 쓰이는 곡이 아니다보니 걱정이 많았는데,\n정해진 샘플대로만 진행하는게 아닌 제가 하고싶은 곡으로 고퀄의 영상을 제작해주셔서\n정말 감사드립니다 !! ㅠㅠ\n\n비용도 정말 합리적이라고 생각합니다 …\n건강하시고 억만장자 되시길 응원합니다 .. 🥹❤️"},
+    {name:"백** 님", date:"2026.07.20", tags:["영상 청첩장"], text:"너무 마음에 들어요!!\n합성도 너무 자연스럽고👍✨\n\n수정사항 없이 확정하겠습니당💛"},
+    {name:"장** 님", date:"2026.07.14", tags:["식전 영상","웨딩 포스터"], text:"감사합니다 ~~~\n\n2차활용 하셔도 괜찮은데 가능하시다면.. 제 예식날짜 이후에 사용해주시면 넘 감사드리겠습니다 ㅎㅎㅎ\n\n좋은하루 되세용~!"},
+    {name:"김** 님", date:"2026.07.09", tags:["영상 포스터"], text:"네 확인했습니다!!\n너무 마음에 들어요🤍\n\n감사합니다:)"},
+    {name:"조** 님", date:"2026.07.02", tags:["식전 영상"], text:"확인완료했습니다~~!\n감사합니다!!\n마음에들어요!!>__<\n마크제거된 최종본 부탁드립니다!!\n\n확인완료했습니다~!! 감사합니다!💗\n번창하세용!!!⭐️⭐️👼"},
+    {name:"강** 님", date:"2026.07.01", tags:["식전 영상","영상 포스터"], text:"헉 너무 예뻐요ㅠㅠㅠㅠ\n감사합니다 😭😭😭😭"},
+    {name:"정** 님", date:"2026.06.29", tags:["식전 영상"], text:"사장님 넘 맘에 들어요 ㅠㅠㅠ\n지금 한번 봤는데 살짝 눈물날뻔했어용,,!!!\n\n사장님 너무 맘에 들어요 🥹\n번거로운 부탁까지 다 반영해주셔서\n너무 감사합니다!!!!🩷\n\n네 감사합니다아\n으로도 더 번창하세요 🫶🏻🫶🏻"},
+    {name:"박** 님", date:"2026.06.19", tags:["영상 포스터"], text:"내년에 지인 4명이 결혼하는데\n\n여기 사장님 세심하시고 눈썰미도 좋으시고 너무 예쁘게 잘하신다고 제가 추천해서 내년에 다들 예약한데용ㅎㅎ\n\n예쁘게 만들어주셔서 감사합니당!!\n\n행운 가득한 일들이 많으시길 바랍니다💓"},
+    {name:"안** 님", date:"2026.06.19", tags:["식전 영상"], text:"너무너무 맘에 들어요 진짜 완전이요!!!\n이렇게가 예쁘게 만들어 주시다니..🤍ㅎㅎ\n\n네네 감사합니다~\n너무 예쁘게 해주셔서 감사해요!!🤍🤍\n\n네 확인했습니다!\n너무 정성스럽게 만들어주셔서 영상 정말 만족스러워요~~~\n결혼식 때 예쁘게 잘 쓰겠습니다\n\n감사합니당!!🤍☺️"},
+    {name:"김** 님", date:"2026.06.18", tags:["식전 영상"], text:"너무 맘에 듭니다^^\n수정 없이 하겠습니다\n\n감사합니다^^!!"},
+    {name:"조** 님", date:"2026.06.18", tags:["식전 영상","웨딩 포스터"], text:"오 네네!! 맘에들어용!!\n감사합니다🫶🏻"},
+    {name:"공** 님", date:"2026.06.17", tags:["식전 영상"], text:"하 진짜 숨멎..❤️너무예뻐요..❤️ㅠㅠㅠ\n\n급하게 요청드렸는데\n예쁘게만들어주셔서 넘 감사해요 ㅠㅠ\n\n영상 넘 예뻐서 수정할게 없어요 ..🥹 ❤️\n진짜 평생 간직할 만한 영상이에요!\n\n너무너무 감사드립니다앙 💌\n저도 평생 간직하면서 꺼내볼때마다 웃는 영상이될거같아요!!\n번창하시길 기원합니다!!! 😍"},
+    {name:"최** 님", date:"2026.06.17", tags:["식전 영상"], text:"퀄리티가 너무 좋아요ㅠㅠ\n감사합니다 ㅠㅠ\n\n네 확인했습니다!!\n이대로 하면될거같습니당"},
+    {name:"정** 님", date:"2026.06.15", tags:["식전 영상"], text:"안녕하세요 답변이 늦어 죄송합니다.\n작업물 너무 마음에 들어여!!\n감사합니다🥹💖"},
+    {name:"황** 님", date:"2026.06.12", tags:["식전 영상"], text:"안녕하세요~~!!\n영상 확인했는데 너무 너무 마음에 들어요ㅜㅜㅜㅜㅜ\n\n여태까지 한번에 마음에 든 적 처음이여서\n지금 몇번째 계속 본지 몰라요\n\n설명도 정말 디테일하게 하나하나 다 써주시고\n신경써서 제작해주셔서 너무 감사합니다\n\n컴퓨터로도 봤는데 수정할 부분이 없습니다…!!\n그냥 너무 완벽해요ㅎㅎㅎ 감사합니다😆😆"},
+    {name:"김** 님", date:"2026.06.12", tags:["웨딩 포스터"], text:"이것저것 요청사항 잘 들어주셔서 감사합니다 ☺️\n네 확인했습니다! 감사합니다 ㅎㅎ"},
+    {name:"권** 님", date:"2026.06.11", tags:["식전 영상","영상 포스터"], text:"너무 예쁘게 만들어주셔서\n그대로 하면 될거같아요 ㅎㅎ\n\n감사합니다😆☺️"},
+    {name:"김** 님", date:"2026.06.09", tags:["식전 영상"], text:"안녕하세요 !\n영상 확인했습니다 :)\n수정 없이 이대로 진행하겠습니다 !\n\n네, 확인했습니다 !\n감사합니다 :)🪽🤍"},
+    {name:"손** 님", date:"2026.06.08", tags:["식전 영상"], text:"아네네이뻐요\n그렇게해주심될갓같아용!\n\n감사합니다\n수고하셨습니다🫶🏻"},
+    {name:"박** 님", date:"2026.06.08", tags:["식전 영상","영상 포스터","웨딩 포스터"], text:"와 너무 감사합니다ㅠ\n요청사항이 많았는데도ㅠㅠ\n다 잘해주셔서 너무 감사해요~\n\n스크린이 큰 홀이라 영상이 예뻣으면 했는데\n너무 잘해주셔서 감사해요~!"},
+    {name:"신** 님", date:"2026.06.08", tags:["영상 포스터"], text:"네ㅎㅎ이쁘게 만들어주셔 감사합니다!\n예식때 잘 쓸게용 :)"},
+    {name:"안** 님", date:"2026.06.05", tags:["식전 영상"], text:"오~저희는 이렇게 좋아요~\n\n넵~좋아요!\n딱히 수정할꺼 없을꺼 같아요\n이렇게 진행할게요~\n\n넵~이쁘게 만들어주셔서 감사해요~!"},
+    {name:"이** 님", date:"2026.06.02", tags:["식전 영상","땡큐 카드"], text:"이대로 진행하면 될거같아요 ㅎㅎ\n예쁘게 만들어주셔서 감사합니다 🙇‍♀️🙇‍♀️💛🌹\n\n결혼식 영상 이쁘게 쓸게요 🫶🫶"},
+    {name:"조** 님", date:"2026.06.02", tags:["식전 영상","웨딩 포스터"], text:"확인했습니다!\n이대로 진행하면 될 것 같아요!"},
+    {name:"윤** 님", date:"2026.05.29", tags:["영상 청첩장"], text:"ㅎㅎ확인했어용 수정할 거 없습니다!!\n\n원하는 대로 요청 사항 잘 들어주셔서 감사해여\n\n주문한 상품들 모두 대만족입니다🤧"},
+    {name:"이** 님", date:"2026.05.28", tags:["식전 영상"], text:"작가님~!보내주신 영상과 편집 내용 꼼꼼히 잘 살펴보았습니다!\n\n결론부터 말씀드리면 수정할 부분이 전혀 없을 정도로 너무 만족스럽습니다!! 😊\n\n영상만 봐도 하나하나 섬세하게 신경 써주신 게 느껴졌는데,\n편집 내용까지 함께 보니 작품 하나에 얼마나 많은 정성과 고민을 담아주셨는지 더욱 크게 와닿았어요~\n\n컷 전환도 정말 자연스럽고, 노래 박자와 분위기, 내용까지 딱딱 어우러져서 보는 내내 감탄하면서 봤답니다!\n\n왜 후기가 좋은지 다시 한번 제대로 느끼네요~!!😊\n\n다시 한번이렇게 멋진 작품 만들어주셔서 진심으로 감사합니다!\n고생 많으셨습니다!\n\n진짜 합성본도 진짜 대박이에요!!! 최고입니다 작가님!!"},
+    {name:"김** 님", date:"2026.05.27", tags:["식전 영상"], text:"아이고 담당자님 저희 이제 짬이 나서 영상 확인해봤어요!!!\n서사도 너무 100% 잘 담겨있고 영상 구성도 너무 예뻐서 시안 2번으로 진행하고 싶습니다.\n예쁘게 만들어주셔서 정말정말 더할 나위 없이 감사합니다🥺🩷\n\n노션 읽으면서 정말 감동이었어요 담당자님...\n많은 고민해주시고 정성 듬뿍 넣어 세상에서 하나뿐인 비디오 전달주셔서 정말 감사합니다🫶❤️❤️\n\n예쁘게 작업해주셔서 저희야말로 너무너무 감사한걸요🥹 영상 최종본으로 마무리 작업 부탁드리겠습니다!!\n기억에 오래 남을 예쁜 영상 제작해주셔서 다시 한 번 감사합니다🥰❤️"},
+    {name:"이** 님", date:"2026.05.26", tags:["식전 영상"], text:"확인했습니다!!!\n저대로 너무 좋아용 ㅎㅎ\n감사합니다~~~"},
+    {name:"김** 님", date:"2026.05.22", tags:["식전 영상","영상 포스터"], text:"안녕하세요 😊빠르게 전달해주셔서 감사합니다!\n\n방금 파일 확인했고, 예쁘게 작업해주신 덕분에 더 뜻깊은 영상이 된 것 같아요 🤍\n\n결혼 준비하면서 좋은 인연으로 함께할 수 있어서 저희도 정말 감사했습니다.\n\n정성 가득 담아 작업해주셔서 다시 한 번 감사드리고, 오브서화도 늘 좋은 일만 가득하시길 바랄게요 🕊️✨"},
+    {name:"계** 님", date:"2026.05.21", tags:["식전 영상"], text:"안녕하세요 작가님!!! 시간을 너무 촉박하게 부탁드렸는데 이렇게 멋지게 영상\n제작해주셔서 감사합니다ㅜㅜ진심으로 영상 너무 맘에들어요!!!!!!!!!!!\n\n진짜 다시 제작부탁드리길 잘했고 오브서화로 선택한건 너무 잘한것같아요ㅠㅠ 진심으로 감사드립니다ㅜㅜ\n\n작가님ㅠㅠ영상작업설명 읽는데 너무 감동이네요ㅜㅜㅜ 예쁜사진으로 골라주시고 합성작업도 해주셔서 감사합니다ㅜㅜㅜ\n너무 만족스러워요ㅜㅜㅜ 원래 사진보다 더더더ㅓ 멋지게 해주셔서 진심으로 감사드립니다ㅜㅜ\n\n작가님!! 확인했습니다!!!!!!!!! 원래 사진보다 훨훨 더 멋지게 만들어주셔서 감사합니다ㅜㅜ\n시간도 촉박하셨을텐데 멋지게 해주셔서 감사합니당!!ㅎㅎㅎ"},
+    {name:"손** 님", date:"2026.05.21", tags:["식전 영상"], text:"진짜로 사장님…벌써 다섯번은 본거같아요\n올해최고의 소비입니다 정말로 너무 맘에 들어요😭\n\n저희 특유의 통통튀는 느낌도 너무 잘 살려주시고 프로포즈때보다 더 감동이네요🥹🥹\n\n수정할건 전혀 없을거 같습니다ㅎㅎㅎㅎㅎ\n\n네 확인했습니다 진심으로 감사드리고 앞으로 좋은일만 가득하길 바라겠습니다🤍"},
+    {name:"신** 님", date:"2026.05.21", tags:["식전 영상"], text:"안녕하세요! 답변이 늦어 죄송합니다!\n수정사항 확인했고 추가로 수정할 부분 없습니다!\n\n감사합니다!"},
+    {name:"장** 님", date:"2026.05.21", tags:["식전 영상"], text:"와…진짜…너무 마음에들어요,, ㅠㅠ 🥺감사합니다..🤍\n\n수정사항 없이 이대로 부탁드릴게요!! 이 짧은시간에 이런 퀄리티가 나올수있다니,,,\n제가 보내드린 사진들이라 이미 본것들인데,\n만들어주신 영상 퀄리티가 너무 좋아서 보는 제마음이 몽글몽글해졌습니다,,, 🥹\n\n무한반복하고있어요,,, 너무마음에듭니다ㅠㅠ심지어 편집과정도 설명을 너무 자세히 해주시다니,,,\n영상이 너무예뻐서,, 계속 보는 중이에요 너무너무 감사합니다!!!!!!!!!!\n\n가보로 간직하겠습니다!!!🥺❤️❤️❤️\n\n감사합니다!!!!!❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️ 좋은 하루보내세요!!\n❤️❤️❤️❤️❤️❤️❤️❤️"},
+    {name:"추** 님", date:"2026.05.19", tags:["식전 영상"], text:"확인했습니다.\n영상 너무 맘에 들어요!\n\n감사합니다🫶"},
+    {name:"정** 님", date:"2026.05.19", tags:["식전 영상"], text:"안녕하세요 사장님!\n편집본 확인하고 연락드립니다.\n영상 너무 맘에 들어요 따로 수정할 필요 없을 것 같아요!\n\n감사합니다!"},
+    {name:"오** 님", date:"2026.05.15", tags:["식전 영상"], text:"영상 확인하였습니다.\n정말 너무 맘에 들어요!!\n따로 수정사항 요청할 없습니다.\n감사합니다~~~"},
+    {name:"조** 님", date:"2026.05.14", tags:["식전 영상"], text:"안녕하세요 오브서화님 ㅎㅎ! 영상 확인했습니다.\n\n예랑이와 함께 확인했는데 둘다 영상 너무 예쁘게 잘 빠졌다고 좋아했어요 ♥️\n\n배경이 복잡한 웨딩사진도 있고,\n중간중간 흑백사진도 섞여있어 편집이 어려우셨을 텐데도 꼼꼼하고 최대한 예쁘게\n작업주셔서 너무 감사합니당 ㅠㅠ ㅎㅎ\n\n별도 수정은 안해도 이미 너무 예쁜것 같아 지금 전달주신 1차본을 최종본으로 받으려고\n합니다..! 확인 부탁드릴게욤 ㅎㅎ"},
+    {name:"김** 님", date:"2026.05.14", tags:["식전 영상"], text:"안녕하세요\n너무 이쁘게 잘 만들어 주셔서 감사합니다!"},
+    {name:"김** 님", date:"2026.05.13", tags:["식전 영상"], text:"연애 서사가 드러났으면 좋겠다는 요청을 잘 반영해주신 것 같아요.\n전체적인 영상의 흐름이나 내용이 아주 마음에 듭니다. 😄\n\n세심하게 고민해서 만들어주신 것에 대해 감사드립니다. 고생 많으셨어요. 🙇 ♀️\n\n(특히 중간 삽입된 문구들로 이어지는 이야기의 흐름과 후반부 스페인 영상이 예뻤어요..!)\n—\n세상에 담당자님 너무 마음에 듭니다 ~~!! 👍👍👍\n\n추가 수정은 없고 너무 감사드려요. 단순 식전영상이 아니라, 7년동안 기억이 잘 정리되어 있는 것 같아요.\n대대손손 가보로 물려주겠습니다 🙇‍♀️\n\n요청사항 많았는데 꼼꼼히 봐주시고, 칼박 맞춰 슬쩍 또 수정해주셔서 무한 감사드립니다. 이걸로 최종본하겠습니다,\n\n고생많으셨습니다 ☺️🩷"},
+    {name:"조** 님", date:"2026.05.08", tags:["식전 영상","영상 포스터"], text:"확인하고 연락드립니다!! 사진 합성이랑 임의로 넣어주신 문구들..년도 넣어주신거..\n등등 진짜 너어어어어어어엉어어어엉어무 맘에 들어요\n\n진짜 주변에 추천할거에요\n\n저 특히 마지막에 엔딩에 나오는 문구랑 사진들.. 너무 맘에 들어서 계속 돌려봤어요..❤️\n\n감사합니다🧡🧡🧡\n\n진짜 너어무 정성가득하고 꼼꼼하고 퀄리티 높은 영상 감사해요..\n\n덕분에 기분 좋게 예식 시작할 수 있을 것 같아요🥹🥹🥹\n\n주변에 추천 많이 할게용 번창하시고 행복하세요!🧡"},
+    {name:"윤** 님", date:"2026.05.07", tags:["식전 영상","영상 포스터","땡큐 카드"], text:"너어무 맘에 들어요…🥹\n\n가사에 맞게 어울리는 사진 넣어주셔서 두 번, 세 번 봐도 수정할게 없어요!!!!🤧\n\n감사합니다ㅎㅎ 수고하세요!!"},
+    {name:"김** 님", date:"2026.05.04", tags:["식전 영상"], text:"서화님 좋은 결과물 만들어주셔서 감사해요!!\n보면서 역시 오브서화에 맡기길 잘했다는 생각이 들었습니다. ㅎㅎ"},
+    {name:"김** 님", date:"2026.05.01", tags:["식전 영상"], text:"네 확인했습니다~|\n너무이뻐요ㅠㅠㅠ💗\n\n따로 수정사항은 없이 그대로 하겠습니다!!!\n\n너무 감사합니다💗💗💗"},
+    {name:"유** 님", date:"2026.04.30", tags:["식전 영상"], text:"급하게 요청드렸음에도 빠르게 만들어주셔서 정말 감사드립니다 ㅠㅠㅠ\n\n넵 감사합니다~~ㅎㅎ"},
+    {name:"김** 님", date:"2026.04.30", tags:["식전 영상"], text:"완전 맘에 들어요오...♥️\n수정할 곳이 전혀 없구...완전 그대로 최종본까지 받아보고싶슴당!!!\n\n감사함미당🫶"},
+    {name:"양** 님", date:"2026.04.28", tags:["식전 영상"], text:"작가님 !!\n답장이 늦었습니다 !! 확인 했습니다 !!\n이 영상으로 완성하겠습니다 !\n\n감사합니다!!"},
+    {name:"유** 님", date:"2026.04.28", tags:["식전 영상"], text:"영상 진짜 이뻐서 세번연속 돌려봤어요..\n수정사항은 오늘 남편이랑 같이 보고 다시 말씀드릴게요.\n\n근데 이미 완벽해서 아마 수정할게 없을거같아요ㅠㅠ 저 사진들로 이런 영상이 나오다니.....\n너무 감동적이라 눈물 살짝 날뻔했습니다 😭 고생많으셨어요ㅠㅠ"},
+    {name:"최** 님", date:"2026.04.28", tags:["식전 영상"], text:"네네, 부족한 사진 끌어모아 드렸는데\n너무 이쁘게 잘 만들어주셔서 감사합니다~\n\n결혼 준비목록 중에 스냅보다도 맘에들었던영상이네요~!\n👍👍"},
+    {name:"김** 님", date:"2026.04.27", tags:["식전 영상"], text:"우와 작가님 저 이런 표현 잘 못하는데 정말 너무너무 마음에 들어요...!!!\n회사인데 몰래 계단 가서 한 3번은 다시 본 거 같아요ㅠㅠㅎㅎㅎ\n\n안그래도 제가 전부터 너무 기대해서 혹시라도 실망할까봐 조금 걱정될 정도였는데,,\n기대 이상의 결과물이네요 정말 너무 마음에 듭니다!!!!!\n\n예쁘게 해주셔서 감사해요ㅠㅠ\n문구도 써주신 그대로 하겠습니다~ 수정할게 하나도 없습니다..!!\n\n넵 작가님 예쁜 영상 만들어주셔서 감사합니다!😊\n\n말씀하신 것처럼 '작은 손재주'가 아니라,\n저희에게는 결혼식의 시작을 장식해주는 소중한 영상이라 더 의미있게 느껴집니다!\n\n평생 잊지 못할 추억이 될 것 같고, 오래오래 간직하겠습니다^^\n\n정성 담아 작업해주셔서 다시 한 번 감사드립니다🙂"},
+    {name:"최** 님", date:"2026.04.27", tags:["식전 영상"], text:"안녕하세요.\n수정해서 보내주신 영상으로 최종 결정했습니다ㅎㅎ\n감사합니다~"},
+    {name:"우** 님", date:"2026.04.24", tags:["영상 포스터"], text:"다시한번 감사합니다🥹🥹\n\n주변에 소개도 많이 하도록 할게요!!!!\n영상 진짜 너무 마음에들어서 거의 1일 1재생하는거같아요ㅎㅎ🤍\n\n번창하세요옹"},
+    {name:"박** 님", date:"2026.04.23", tags:["식전 영상"], text:"영상 확인했습니다ㅎㅎㅎ\n사진이랑 다 이쁘게 넣어주셔서 더 수정할 부분은 없을것같아요 !!\n\n이대로 진행 부탁드립니다 ~! 😊\n이쁘게 작업해주셔서 감사합니다ㅎㅎ"},
+    {name:"배** 님", date:"2026.04.23", tags:["식전 영상"], text:"오…. 저 울어요 ㅠ 너무좋은데요 ㅠ ㅠ\nㅠㅠ 뭐 수정할 부분이 없는 것 같은데요,,, 너무 좋습니다 진짜\n\n진짜 고생하셨어요 너무이뻐요 감사합니다 ㅠㅠ"},
+    {name:"전** 님", date:"2026.04.20", tags:["식전 영상"], text:"안녕하세요 작가님:)\n어제 보내주신 영상 확인했습니다!!\n아니 너어어어무 예뻐요ㅠㅠㅠ\n\n편집 멘트들도 하나하나 정성 가득이셔서 몸둘바를 모르겠습니다❤️\n급한 일정에도 이렇게 최고의 영상을 만들어주셔서 감사합니다! 💕💕\n\n노래에 맞춰서 편집해주신게 느껴지고 얼굴 잘린 부분들도 마법처럼 가로 화면으로 크게\n만들어주셔서 그리고 영상 효과 서비스도 작가님의 애정이 가득가득한 느낌이 들어용!!👍👍\n\n작가님 근데 정말정말 노래 가사에 맞춰서 영상...하나하나 너무 맘에 들었어요..\n\n그 어린시절에서 연애사진으로 넘어갈때 그 가사랑 연애사진에서 결혼으로 넘어갈때 가사들이랑 딱딱 맞더라구요...\n너무 소름돋았어요....♥\n\n제가 이 노래를 결혼하면 식전영상에 무조건 넣어야지 했던 노래였는데 제 상상보다도\n더 좋게 영상이 나와서....너무 행복했어용...\n\n이 감사함을 어떻게 표현을 해야할지 모르겠네요ㅎㅎ!!!!"},
+    {name:"주** 님", date:"2026.04.20", tags:["식전 영상","영상 포스터"], text:"영상 너무 예뻐요 감사합니다ㅜ!!\n\n마지막에 사계절 부분까지\n제가 딱 원하는 영상이에여🥹"},
+    {name:"김** 님", date:"2026.04.17", tags:["식전 영상"], text:"ㅠㅠ 사장님 너무 맘에들어요이대로 픽스할게요!!!!\n역시 오브서화하길 잘했어용\n\n영화한편본거같네요\n예전 연애사진들 보니까 추억도 살아나구 감사합니다🩷\n\n🩷🩷 네에 좋은 하루 보내세요🩷🩷"},
+    {name:"이** 님", date:"2026.04.17", tags:["식전 영상"], text:"감사합니다 ㅎㅎ 너무너무 마음에 들어요 🥹🤍\n좋은하루 되세요 작가님 >_<"},
+    {name:"김** 님", date:"2026.04.14", tags:["식전 영상"], text:"안녕하세요 사장님 넘나빠르게해주셨내요ㅠㅠ\n영상 다시 확인했고 이렇게 최종진행하겠습니다!\n\n신경써주셔서 감사합니다~! 행복한 하루 보내세요~"},
+    {name:"박** 님", date:"2026.04.14", tags:["식전 영상"], text:"안녕하세요!\n파일 확인하였습니다!\n\n감사합니다:)"},
+    {name:"우** 님", date:"2026.04.14", tags:["웨딩 포스터"], text:"와 너무 마음에 드는데요 ㅠㅠ?!!!\n감사합니다 ㅠㅠ🤍🤍\n따로 수정할 필요 없을것같아요...!!!!!!\n\n네 확인했습니다 감사합니다 :)\n너무 일찍 잘 마무리 해주셔서 감사해요 🤍\n덕분에 식장이 빛이 날 것 같아요 !!!!\n\n항상 좋은 일들만 가득하시고 오늘도 수고하세요\n너무너무 감사드립니다 🎀💗💗💗"},
+    {name:"이** 님", date:"2026.04.13", tags:["식전 영상"], text:"우선 영상은 여러번 보았는데 너무너무 마음에 들어요 🥰\n\n담백한 스타일의 영상을 원했어서 엄청 열심히 찾아보다가 마음에 들었던 유일한 업체였는데 ..\n역시 오브서화에 맡기길 너무 잘한 것 같습니다!\n\n감사합니다 🩷\n\n영상 잘 확인해보고 식날 요긴히 잘 쓰도록 하겠습니다!! 마음에 쏙 드는 영상 제작해주셔서 감사해요🩷"},
+    {name:"정** 님", date:"2026.04.13", tags:["식전 영상"], text:"감사합니다~~ㅎㅎ 너무 예쁘게 잘 수정해주셔서 이대로 확정하겠습니다 ㅎㅎ\n덕분에 행복한 결혼식이 될 것 같아요!\n\n처음 진행해주시는 음원이고 사진이 많아서 작업하시기 까다로우셨을텐데 가사와 흐름\n맞게 예쁘게 작업해주셔서 감사합니다 ㅎㅎ\n\n네넵 감사합니다^^ 저도 저희 식전 영상을 맡길 수 있어 정말 영광이었습니다 ㅎㅎ\n주변에 소개 많이 해드릴게요! ㅎㅎ"},
+    {name:"우** 님", date:"2026.04.13", tags:["식전 영상"], text:"너무너무너무 좋은데 한가지만 더 부탁드릴게요\n제가 더 디테일하게 신경써서 보내드렸어야되는데 너무 죄송해요ㅠㅠㅠ\n\n그 제 이름 추가해주신부분에 남편이름과 동일하게 yeong에서 Y 대문자로 변경해주실 수 있으실까요?\n\n그 부분만 수정되면 나머지 다 좋아요!\n최종본으로 주셔도 될 것 같아요!"},
+    {name:"인** 님", date:"2026.04.10", tags:["식전 영상"], text:"안녕하세요 ㅎㅎ\n요것만 수정해주시면 될것 같아요 ㅎㅎ\n\n너무 이쁘게 잘 만들어주셔서 수정사항이 딱히 없습니다!"},
+    {name:"김** 님", date:"2026.04.10", tags:["식전 영상"], text:"넵 이대로 진행 부탁드립니다!\n\n예쁘게 만들어주셔서 감사합니다 🥰💌"},
+    {name:"조** 님", date:"2026.04.09", tags:["식전 영상"], text:"안녕하세요~영상 확인했습니다☺️\n넘 마음에 들어요!!!\n\n예랑이도 좋다고 하네요!!\n이 영상으로 확정해주세요~\n\n감사합니다🫧🤍\n식전영상으러 잘 쓰겠습니다:)"},
+    {name:"심** 님", date:"2026.04.09", tags:["식전 영상"], text:"안녕하세요!! 보내주신 영상이랑 설명써주신거 다 확인했습니다!!\n너무너무 마음에 들어요!!!!🥹🤍🤍\n\n분위기 맞춰서 너무 잘 해주셔서 수정하고싶은 부분은 아예 없습니다:)\n해주신그대로 진행할께요!! 너무 맘에들어요ㅠㅠㅠㅠ\n\n네~~ 준비 전부터 이래저래 번거롭게 해드렸는데\n너무 예쁘게 제작해주셔서 감사합니다🥹🤍\n\n만들어주신 영상 잘 사용하고 평생 간직하겠습니다!!\n다시한번 감사합니다❣️"},
+    {name:"백** 님", date:"2026.04.07", tags:["식전 영상"], text:"안녕하세요!너무예쁘게잘만들어주셔서 감사해요!\n대부분 수정할게없지만 혹시 몇가지만 수정사항 말씀드려도될까용?\n\n오 좋아요! 예뻐요ㅠ\n넵넵 예쁘게만들어주셔서 감사해용💓\n\n급하게 연락드렸는데도 불구하고 예쁘게만들어주셔서 감사합니다💓\n덕분에 행복한 결혼식의시작이될것같아요! 다시한번 감사드립니다!!"},
+    {name:"박** 님", date:"2026.04.06", tags:["웨딩 포스터"], text:"안녕하세요오! 너무 맘에 듭니다!!!\n네 감사합니다 ~!"},
+    {name:"이** 님", date:"2026.04.03", tags:["식전 영상"], text:"너무 마음에 들어요오 이대로 할게요\n진짜 그냥 형식에 맞게 넣은게 아니고정성들여서 해주신게 보여요..💖\n\n감사합니다ㅠㅠㅠㅠㅠ!!!!!!!"},
+    {name:"강** 님", date:"2026.04.03", tags:["식전 영상"], text:"와아… 졍말 일하는도중에 연락받고 바쁜데도 그냥 틀어두고 보느라 이제야 답장했어요.!!!\n\n한가해지고나서는 집중해서 보고는 마음에 들어서 몇번이고 돌려봤습니다♥️\n\n따로 수정할 필요가 없어보이는데요..?그냥 완벽 그 자체..!!\n\n저희의 밤티 사진들로 느좋식전영상을 요청한 제 자신이 너무 어려운 숙제를 드린게 아닌가 걱정되었는데…\n걱정할 필요가 없이 정말 너무 마음에들어요ㅠㅠㅠ♥️\n\n고생 많으셨어요 사장님…🥹\n\n네 ! 사장님 ㅎㅎ 오늘 퇴근 후 집에서 꼼꼼히 다시 확인 후 혹시나 오류사항이나\n있으면 다시 말씀드릴게요♥️\n\n저희에게 이렇게 예쁜 영상 만들어주셔서 너무너무 감사드려요..🥰\n덕분에 정말 행복한 결혼식이 될 것 같아요!☺️\n\n사장님도 늘 행복만하세요!!!🍀🌷🫶🏻🫶🏻"},
+    {name:"이** 님", date:"2026.04.03", tags:["영상 포스터"], text:"확인했습니다! 감사합니다🤍\n매번 상세하고 친절한 안내 감사했습니다🥹"},
+    {name:"우** 님", date:"2026.04.02", tags:["영상 포스터","영상 청첩장"], text:"안녕하세요! 확인은 다 했습니당 ☺️\n영상포스터는 제가 원하는대로 완벽하게 다 나와서 수정할부분 따로 없을것같아요 ㅎㅎㅎ\n\n네 확인했습니다 감사합니다 ㅠㅠ 너무 마음에드네요🤍🤍 결혼식 잘치르고 후기 보내드릴게용✨\n오늘 하루도 수고하세요 :) !!!"},
+    {name:"이** 님", date:"2026.03.31", tags:["식전 영상"], text:"작가님 안녕하세요~~영상이 너무 예쁜 거 아닌가요?!?!🥹\n수정할 곳 도 없이 정말 완벽합니다!!♥\n\n영상 보는 동안 예랑씨와 그동안 함께했던 추억들이 주마등처럼 스쳐 지나가면서 울컥했어요ㅠㅠ\n\n문의드릴 때마다 친절하게 응대해 주시고, 설명도 더 자세하게 해 주셔서 감사했어용ㅎㅎ\n\n결혼식장에서 영상들이 나올 생각 하니 벌써 설레요~~~\n예쁘게 만들어 주셔서 감사합니다😍\n\n앞으로 더 번창하시고, 멀리서 응원할게요!✨💖 감사합니다🥰"},
+    {name:"오** 님", date:"2026.03.31", tags:["식전 영상"], text:"영상 확인했는데 제가 원하는대로 잘 수정반영된것같아요!!ㅎㅎ제가 계속 까다롭게 요청드렸는데ㅠㅠ\n잘 대응해주셔서 너무너무 감사해요 작가님!! 이대로 최종확정하겠습니다!!\n\n네에! 다시봐도 너무너무 만족이에요!!ㅎㅎ 바로 다음쥬 본식이라 걱정되었는데 이제 걱정없이 남은 준비하면 될것같아요ㅎㅎ\n감사합니다! 오늘도 좋은하루되셔요✨🥰"},
+    {name:"송** 님", date:"2026.03.30", tags:["식전 영상"], text:"와!!!!!!!!!!! 너무 마음에 들어요!!!!!!\n수정할거 하나도 없어용!!!!!!\n넘 예뻐요🥹😍😍 감사합니다!!!!\n\n급하게 주문했는데 너무 예쁘게 만들어주셔서 너무 감사합니다!!!!\n덕분에 결혼식장 분위기가 더 밝아질거같아요! 기대되네요ㅎㅎ감사합니다❤❤"},
+    {name:"안** 님", date:"2026.03.27", tags:["식전 영상"], text:"안녕하세요 사장님-!ㅎㅎ 우선 영상 믿고 맡긴 만큼 너무너무 후회없고 오브서화를\n선택한 제 자신이 뿌듯해지는 순간이네욘 ㅠㅠ 진짜 너무너무 예뻐요🥹✨✨\n\n감사합니다 사장님 ㅠㅠㅠ따스한 사장님의 배려와 친절함에 다시 한 번 더 감동받고 가네요 ㅎㅎ💖\n\n여러 분들 작업으로 인해 고되기도 하시고 힘드실 법도 한데 웃으며 따뜻하게 맞이해\n주셔서 감사드릴 뿐이에요 :)\n\n남은 26년도도 사장님께 특별하고 잊지 못 할 행복한 날들로만 채워지길 바랍니다^.^\n\n오늘도 행복한 하루 보내시길 바라요⭐️✨🫧"},
+    {name:"황** 님", date:"2026.03.27", tags:["영상 포스터"], text:"안녕하세요!! 너무 이쁘게 만들어졌어요ㅠㅠ\n이대로 확정 부탁드려요!❤️❤️\n\n자연스럽게 잘 만들어주셔소 감사합니자❤️"},
+    {name:"홍** 님", date:"2026.03.27", tags:["영상 포스터"], text:"확인하였습니다~\n감사합니다!\n마음에 드네요\n이것으로 최종 결정하겠습니다!"},
+    {name:"박** 님", date:"2026.03.26", tags:["식전 영상"], text:"안녕하세요26일이 금방 찾아왔네요! 🤗\n\n저희의 몇없는 파일들로 이렇게 예쁜 영상을 제작해주셔서 정말 감사합니다 😭😭🙇🏻‍♀️\n\n얼마나 많이 고민 하면서 제작 하셨을지 저희에게도 고스란히 느껴지네요 ~\n\n수정할 부분은 찾아볼 수가 없어서 이대로 진행하면 될 것 같아요! 🫶🏻"},
+    {name:"박** 님", date:"2026.03.26", tags:["식전 영상"], text:"안녕하세요 ~! 영상 너무 맘에 들어요ㅠㅠ\n\n다만 제가 사진 조합을 잘 못드려서 몇구간은 사진 변경 하고자 하는데 메일로 보내드리면 될까요??\n\n수정본 너무너무 맘에 들어요 작가님 ,,🥹😖감사합니댜 !!"},
+    {name:"천** 님", date:"2026.03.24", tags:["식전 영상"], text:"옹 ㅎㅎ 확인 다했어요 ㅎㅎㅎㅎㅎ\n너무너무 이뿐데요\n\n전 수정사항 딱히 없을꺼같아요\n고대로 진행해도 되겟슴닷 ㅎㅎ\n\n넵 고생많으셨습니당 ㅎㅎ 감사해요!!"},
+    {name:"조** 님", date:"2026.03.24", tags:["식전 영상","영상 포스터"], text:"안녕하세요! 정말 너~~~무 만족합니다 ㅜㅜ\n퇴근하고 남친이랑 둘이 보는데 흠잡을데가 없다고 감탄하며 봤어요!!\n\nㅠㅠ 안그래도 시간이 촉박했는데 긴급 비용내고 하길 넘 잘 했단 생각이 들어용...♡\n\n간단한 글씨 수정 말고 크게 변경하고 싶은 부분 없이 예쁘고 몽글몽글하게 잘 만들어주셔서 감사합니당!\n\n오늘도 좋은 하루 되세요🍎"},
+    {name:"이** 님", date:"2026.03.19", tags:["식전 영상"], text:"네 사장님ㅜㅜ 남자친구는 이름 바뀐것도 모를정도로 그냥 대박이라며 너무 예쁘다고그러더라구욬ㅋㅋㅋㅋㅋㅋ\n저도 너무 맘에 들어요ㅠㅠㅜ!감사합니다아!!!!\n\n사장님 번창하세요ㅜㅜ 제 지인들함테 소문 맘ㅎ이 낼데여ㅠㅠ"},
+    {name:"권** 님", date:"2026.03.18", tags:["식전 영상"], text:"안녕하세요! 영상 너무 잘 만들어주셔서 감사해요 ㅠㅠㅠㅠ\n남자친구한테도 보여줬더니 너무 맘에든다고 !! 좋아했어요 ~~!"},
+    {name:"오** 님", date:"2026.03.18", tags:["식전 영상","웨딩 포스터","영상 포스터"], text:"작가님 ~~ 늦은시간 죄송해요 ㅠㅠ\n영상 너무 잘 받아봤어요.\n예쁘게 만들어주셔서 정말 감사합니다 🩷"},
+    {name:"김** 님", date:"2026.03.17", tags:["영상 포스터"], text:"이쁘게 만들어주셔서 저희가 더 감사드립니다~!\n\n다시 한번 감사드립니다!🙇🏻‍♀️"},
+    {name:"김** 님", date:"2026.03.16", tags:["영상 포스터"], text:"작가님 ! 수정사항 없어서 연락드립니다 ^^\n\n사진 배경이 워낙 밝아서 글자가 잘 보일까 걱정이 컸는데 신랑 신부 이름도 명확히\n보이고 화면 비율도 잘 맞을 것 같아서 다행입니다 😊\n\n고생하셨습니다, 작가님! 감사합니다."},
+    {name:"강** 님", date:"2026.03.16", tags:["식전 영상"], text:"네 확인했습니다!\n너무 맘에 들어요ㅎㅎ\n예쁘게 만들어주셔서 감사합니다~\n\n이대로 진행할게요!!"},
+    {name:"박** 님", date:"2026.03.13", tags:["식전 영상"], text:"안녕하세요! 편집본 잘받았습니당신경써주신덕분에 영상 보자마자 감동이었어요🩷\n\n처음에는 그냥 홀린듯 봤구 두번째는 가사와 사진배치 위주로 봤는데 너무 잘 매치해주셨더라구용!!\n👍👍 왜 오브서화가 인기가 많은지 알겠더라구용ㅎㅎ\n\n뭐하나 빠지는것없이 100% 만족입니당\n사진도 많이 넣어주셨구 서비스도 감사합니다아😉\n\n수정없이 이대로 진행하겠습니다!"},
+    {name:"조** 님", date:"2026.03.13", tags:["식전 영상"], text:"안녕하세요 ~~\n어제 요청드린 내용은 수정 안하는걸로 하고 보내주신 영상으로 최종 완성하겠숩니다 !!\n\n감사합니다"},
+    {name:"예** 님", date:"2026.03.12", tags:["식전 영상"], text:"네 최종 파일 확인했습니다!\n너무 마음에 들어요! 예랑도 너무 예쁘다고 해요 ㅎㅎ\n정말 감사합니다🤍\n\n대표님 번창하세요~!"},
+    {name:"송** 님", date:"2026.03.12", tags:["식전 영상"], text:"너무 맘에드네용ㅎㅎㅎ\n욕심내서 사진 많이보냈는데 사진 양도 알맞게 해주시니 딱 보기좋아요❤️❤️\n효과도 서비스로 넣어주시공 감사합니댜아!!!\n여러번 계속 돌려봤네요 😁😁😁\n\n너뮤너뮤 감사합니댜 이뻐요😆❤️"},
+    {name:"백** 님", date:"2026.03.05", tags:["식전 영상","영상 포스터"], text:"안녕하세요, 와이프랑 이야기했는데 넘 이쁘다고 이렇게 진행 해도 될것같습니당\n\n쭉봤는데 너무 이쁘게 이것보다 이쁘게 해주실수 없을것같아요 ㅠㅠ\n저희가 사진이 부족한데 보완을 넘 이쁘게 해주셔가지공\n\n미흡한 자료인데, 감사할정도로 신경써주셔서 넘 감사합니다 ^^"},
+    {name:"염** 님", date:"2026.03.04", tags:["식전 영상"], text:"남자친구도 보여주느라 답장이 늦었네요ㅎㅎ사장님 정말 금손이세요 ….🥹👍🏽\n몇번을 돌려봐도 정말 신경 많이 써주셨다는게 느껴져서 더 감사했어요 !!\n\n서치 많이하고 오브서화에 맡긴건데 인생에 한번뿐인 저희의 결혼식이 더 아름다워지게\n만들어주셔서 감사합니다🙂🤍🩶\n\n넹 최고에요!!!!!!🪽♥️\n감사합니다ㅎㅎ확정 하겠습니다☺️\n\n예쁘게 잘 사용하겠습니다🙇🏽‍♀️💗"},
+    {name:"홍** 님", date:"2026.03.04", tags:["식전 영상"], text:"안녕하세요 작가님!\n작업설명까지 꼼꼼읽었습니다!!\n이대로 진행하면될거같아요\n\n저희가 사진은 잘안찍고 예쁜사진이 없는데 너무 고생해주시고 신경써주셔서 감사합니다!!\n\n작가님이랑 함께할수있어 영광이였습니다 식 전까지 계속 돌려볼거같아요 ㅠㅠ 예쁜영상 감사힙니다!‘"},
+    {name:"황** 님", date:"2026.03.03", tags:["식전 영상"], text:"너무 맘에들어요ㅠㅠ\n수정할게 요대로 괜찮을거같아요\n\n고생하셨습니다🙇🏻‍♀️🙇🏻‍♀️"},
+    {name:"김** 님", date:"2026.03.03", tags:["식전 영상"], text:"안녕하세요! 전달주신 작업본 잘 확인했습니다-!\n정말 너무너무 정성스럽게 작업해주신게 설명과 제작물에 그대로 담겨서 너무 감동이에요 🥹!!\n넘넘 감사합니다!\n수정 요청사항도 오늘 중으로 남겨드릴게요! 좋은밤 되세요 💗💗\n\n제작 내내 신경 많이 써주셔서 다시 한번 감사드려요 ☺️💗\n주변에 결혼하는 친구들이 많은데 홍보 많이할게요!!"},
+    {name:"김** 님", date:"2026.02.26", tags:["식전 영상"], text:"이대로 확정 할게요..!!!\n영상이 너무너무 예쁩니다 ㅎㅎ.\n식전영상을 보면서 얼마나 정성스럽게 만드셨는지 상상이 갔습니다 ㅜㅜ.\n\n신경써서 만들어 주셔서 정말 감사합니다❤️\n\n넵 ..!!! 오늘중으로 꼭 확인해보겠습니다.!!\n영상 예쁘게 만들어주셔서 넘넘 감사합니다.. ❤️\n\n앞으로 더 번창하세요~~!!"},
+    {name:"이** 님", date:"2026.02.25", tags:["식전 영상"], text:"저희 예신이랑 영상 확인하는데 우리 연애 사진들이 이렇게 예쁠 수가 있는지 처음 알았어요ㅎㅎ\n그냥 영상이 너무 완벽하다고 칭찬만 해줬어요🫶\n\n사실 저희 연애 사진이 많아도 기록용으로 한 장,\n각자 찍은 사진들이 많아서 사실 기대가 많이 없었는데 이렇게 합성이랑,\n모션도 많이 넣어주시고 신경써주신 덕분에 너무 예쁜 영상이 나온 것 같아요ㅎㅎ\n\n제가 많은 업체를 눈팅으로 다 찾아보고 왔는데 역시 보는 눈이 있었네요🫶\n\n정말 정신없고 힘든 결혼 준비 중에 이렇게 예쁜 영상 만들어주셔서 힐링이 됩니다!\n꼭 감사인사 드리고 싶었어요❤️\n\n정말 tmi 인데 저희 엄마랑 이모들한테도 보여줬는데 너무 잘 만들었다고 칭찬 엄청 들었어요🫶"},
+    {name:"박** 님", date:"2026.02.25", tags:["식전 영상"], text:"안녕하세요! 영상 너무너무너무 예뻐요🥹🫶🏻\n\n그리고 폰트, 트랜지선 효과 등 섬세하게 작업해주신거같아 감동입니다…\n배경 이미지도 어쩜 이렇게 찰떡인걸로 골라주셨는지..!\n바다영상에 목소리 남겨두신 것도 자연스럽고 정말 잘 어울리는거같아요👍🏻\n\n멋진 영상 제작해주셔서 감사합니다🥰🥰"},
+    {name:"우** 님", date:"2026.02.20", tags:["식전 영상"], text:"영상잘 받았어요🥹\n저희정말마음에들어요!\n\n이대로 진행해도될것같아요👍🏻🫶🏻"},
+    {name:"김** 님", date:"2026.02.20", tags:["식전 영상"], text:"안녕하세요ㅎㅎ 어제 영상 잘 확인했습니댜!ㅎㅎ☺️💗\n\n식전영상 남자친구도 너무너무 마음에 들어하구\n주위 사람들도 다 예쁘다해서 수정없이 이렇게 진행하면 될 것 같습니다ㅎㅎ🫶🏻🫶🏻\n넘 맘에 들어요,,ㅠㅠ😭😭\n\n예쁘게 잘 만들어주셔서 감사합니댜!!ㅎㅎ:)\n\n흑 정말 너무너무 감사합니댜ㅠㅠㅠㅠ😭💗\n덕분에 결혼식 예쁘게 잘 할 수 있을 것 같아요ㅎㅎ:)\n점심 맛있게 드시구 오늘도 행복한 하루 보내세요!!ㅎㅎ"},
+    {name:"김** 님", date:"2026.02.19", tags:["식전 영상"], text:"수정할 부분은 없을 것 같습니다!\n감사합니다 ☺️"},
+    {name:"한** 님", date:"2026.02.13", tags:["식전 영상","웨딩 포스터"], text:"너무너무 고생많으셨어요 !!\n감사합니다 💛\n\n좋은하루 보내세요 ~!!"},
+    {name:"배** 님", date:"2026.02.10", tags:["식전 영상","영상 포스터","웨딩 포스터"], text:"확인했습니다!\n너무 마음에 들어요ㅜㅜ\n눈물 광광ㅜㅜㅠㅠㅠㅜㅜ\n\n감사합니다🩷"},
+    {name:"이** 님", date:"2026.02.10", tags:["영상 포스터"], text:"확정 해주시면될거같아용^^\n\n감사합니다~ 덕분에 이쁘게 잘쓰고 잘마무리하겠습니다^^"},
+    {name:"김** 님", date:"2026.02.06", tags:["식전 영상"], text:"안녕하세요 잘 확인했어요 ㅜㅜ\n넘 예쁘게 잘 만들어주셨어요 마음에들어요🤭\n\n수정사항은 딱히 없는거같아요!\n\n네 예쁘게만들어주셔서 넘 감사합니다 ㅎㅎ\n좋은하루 되세요🥰🥰"},
+    {name:"정** 님", date:"2026.02.06", tags:["식전 영상"], text:"안녕하세요!\n해당 건으로 최종본 해주시면 될거같습니다 !!\n\n생각했던 것보다 퀄리티도 훨 좋고 ,, 너무 예뻐서 감동했습니다🥹\n이렇게 세세하게 하나하나 디테일 잡아주신 디자이너분은 처음인거 같아요 !!\n서비스까지 해주셔서 너무 감사합니다 ㅠㅠ🥹💖\n\n합성본도 ,, 솔직히 너무 자연스러워서 원래 사진인줄 알았습니다\n진짜 너무 감사합니다 !\n\n넵 확인 했습니다!!신경써주신게 저희한테도 너무 와닿았습니다🥹\n앞으로 더 잘되시길 바랄게요 !!\n아직 설날이 좀 남긴 했지만 새해복 많이 받으세요 !!"},
+    {name:"최** 님", date:"2026.02.02", tags:["식전 영상"], text:"이대로 진행하면될것같아요! 너무맘에들어용\n\n감사합니다! 영상잘사용하겠습니당"},
+    {name:"김** 님", date:"2026.01.30", tags:["식전 영상"], text:"내일까지 어떻게 기다리지 싶었는데 하루 먼저 받아서 오히려 더 선물같았어요 !!!\n다운받았습니다!! 예쁜 영상 감사합니다 :)"},
+    {name:"김** 님", date:"2026.01.29", tags:["식전 영상"], text:"안녕하세요!\n먼저 동영상 너무 예쁘게 제작해주셔서 정말 감사합니다.\n전체 분위기랑 흐름이 너무 마음에 들어요 😊\n\n네! 확인했습니다!!\n처음 받았을때 부터 느꼇지만 뮤직비디오같아요......ㅎㅎ\n\n감사합니다♥ 짧지만 좋은 인연이였어요!!!\n주변 친구들한테 추천할게요!!감기조심하세요"},
+    {name:"김** 님", date:"2026.01.27", tags:["식전 영상"], text:"안녕하세요!\n너무 만족 스러워용 :)"},
+    {name:"신** 님", date:"2026.01.27", tags:["식전 영상"], text:"안녕하세요!\n예쁘고 정성스럽게 제작해주셔서 감사드립니다!\n\n확인했고 이상없습니다!\n감사합니다✨🤍\n\n올 한해 행복하게 보내세요😄🤍"},
+    {name:"박** 님", date:"2026.01.23", tags:["식전 영상"], text:"사장님!ㅜㅜ\n결혼 준비 막바지라 몸도 마음도 많이 지쳐 있었는데,\n사장님께서 정성껏 만들어주신 영상을 보면서 정말 큰 위로를 받고 다시 힘을 낼 수 있었어요…ㅠㅠ 진심으로 감사드립니다😭💗\n\n적어주신 작업 과정을 하나하나 읽으면서,\n사장님께서 이 영상에 얼마나 많은 정성과 시간을 쏟아주셨는지도 고스란히 느껴졌습니다…!ㅠㅠ\n\n사실 모르는 사람의 연애와 결혼 이야기를 담아내는 작업이 쉽지 않으셨을 텐데,\n이렇게까지 마음을 담아주신 점에 정말 큰 감동을 받았어요… 너무너무 감사합니다ㅜㅜ\n\n많은 신경써주셔서 제가 더 감사합니다!💕\n사장님도 따뜻한 저녁 보내세요~!🥰"},
+    {name:"정** 님", date:"2026.01.22", tags:["웨딩 포스터"], text:"작가님 안녕하세요! ㅎㅎㅎ\n작업물 확인했는데 4번 메인포스터+5번 포인트 포스터 조합으로 진행하고싶어요☺️☺️\n넘 맘에듭니다!!!!!🩷🩷\n신경 많이 써주셔서 감사합니다아ㅏㅎㅎㅎㅎ\n\n작가님 증말 감사해요오🥹🥹\n매번 제 마음에 쏙 들게 작업해주셔서 결혼 준비하면서 제일 만족스럽고 선택 잘했다고 생각 든 곳이였답니다♥\n넘 추워졌는데 작가님도 감기 조심하시고 새해 복 많이 많이 받으세요!!💖"},
+    {name:"전** 님", date:"2026.01.22", tags:["식전 영상"], text:"안녕하세요 :) 영상 확인 후 답변 드립니다 !!\n영상 잘 확인하였습니다 ㅎㅎ 이대로 진행 부탁드릴게요~!!\n\n영상 이쁘게 만들어주셔서 너무 너무 감사드려요 :)"},
+    {name:"김** 님", date:"2026.01.22", tags:["영상 포스터"], text:"이대로 확정하겠습니다!\n예쁘게 만들어주셔서 감사합니다☺️"},
+    {name:"이** 님", date:"2026.01.20", tags:["식전 영상"], text:"안녕하세요><!!\n\n제가 일하느라 지금 제대로 확인했는데..... 이게무슨일이에오ㅠㅠ\n이렇게 단기간에 완벽하게 만들어주실수가ㅠㅠ!!\n\n저희가 사진을 잘 안찍는 커플이라 이쁜사진도 별로없고 옛날거 긁어모아서 보낸건데..\n이렇게까지 영상이 이쁘게 만들어질줄이야ㅜ3ㅜ!!\n\n으어엉 영상보는데 넘 행복했어요!!!!\n수정 할 곳 없이 너무 완벽합니댜...최고에여!!!!!!!!!!!"},
+    {name:"김** 님", date:"2026.01.19", tags:["식전 영상"], text:"안녕하세요 작가님 ! ㅎㅎ\n어제 예식 마쳤는데 축가영상으로 만들어주신 영상.. 너무너무너무 잘 사용했습니다!!!\n\n어른들도 친구들도 하나같이 영상 덕분에 축가가 영화같았다거 하더라구요 다들 칭찬 일색이었어요 ㅎㅎㅎㅎㅎ\n여행 떠나기전에 급히 작가님께 후기 남기고 싶엄ㅅ어요 ㅎㅎ 너무 세심하고 예쁜 영상 감사합니다 🙇🏻‍♀️💖\n\n신랑도 축가하느라 많이 떨렸는데 영상빨(?)로 칭찬 많이 받아서 너무 뿌듯해해요 ㅎㅎㅎㅎㅎ\n저희 예식의 하이라이트였는데 작가님 덕분에 너무 성공적이었어요 !! 정말 감사합니디 ㅎㅎㅎㅎㅎ🥰"},
+    {name:"기** 님", date:"2026.01.19", tags:["식전 영상"], text:"이렇게 진행해주시면 될 것 같습니다!\n감사합니다!!"},
+    {name:"최** 님", date:"2026.01.16", tags:["식전 영상"], text:"안녕하세요! 영상 확인했습니다\n\n예쁘게 잘 만들어주셔서 감사합니다 !👍\n이대로 픽스 하겠습니다"},
+    {name:"차** 님", date:"2026.01.15", tags:["식전 영상","영상 포스터","웨딩 포스터","땡큐 카드"], text:"작가님 안녕하세요~♥️\n영상을 보면서 작가님의 센스를 또 한번 이렇게 느낍니다...\n\n작가님의 그 센스에 감동하며 수정할 거 하나도 없어요ㅠㅠ\n어려운 사진들을 많이 드려 죄송했는데 많이 신경써주신 부분들이 보여져서 정말 더더 감사드립니다!\n\n영상포스터와 웨딩포스터 그리고 땡큐카드까지다 마음에 들어요~!\n예쁘게 만들어 주셔서 감사드립니다♥️\n\n널리널리 알릴게요~!! 오브서화♥️♥️"},
+    {name:"이** 님", date:"2026.01.15", tags:["영상 포스터"], text:"너무 마음에 들어요!\n수정할 부분은 없어 보입니다🤍\n\n너무 이쁜 영상 포스터 만들어주셔서 제 결혼식이 더 빛날거같아요 너무 감사드립니다 🤍❤️"},
+    {name:"박** 님", date:"2026.01.13", tags:["식전 영상"], text:"오 감사합니당🤗\n이제 수정사항 없어요\n\n넘 예쁘게 만들어주시고 신경써주셔서 감사합니당🥰"},
+    {name:"서** 님", date:"2026.01.12", tags:["식전 영상"], text:"헉…\n사댱님🥺 너무 예뿌잖아요??!!!\n진짜 맘에 쏘옥들어요❤️\n\n친구도 곧 결혼인데 소개많이많이 해드릴게용\n생각한거보다 두 이뿌요❤️"},
+    {name:"김** 님", date:"2026.01.09", tags:["식전 영상"], text:"작가님, 퇴근하고 몇번을 돌려본 지 모르겟습니다.\n\n수정 멘트도 하나하나 신경써주시고 맘써주신게\n느껴져 참 감사드립니다.\n\n전부 다 너무 좋습니다,,\n\n다시한번 소중한 식전 영상 만들어주셔서 감사합니다🥺💖✨"},
+    {name:"신** 님", date:"2026.01.09", tags:["식전 영상"], text:"작가님~ 신랑이랑 영상 다 확인했는데 사실 .. 크게 수정이 필요하다고 느껴지는 부분은 없어서요!!\n넘 이뻐요 대박이에요..ㅎㅎ\n\n네넨!! 둘다 오전에 다 확인했고 수정 굳이 할 필요없이..\n그대로 사용해도 충분히 이쁠 것 같아요 :)!!!! 최고에욤\n\n오왕 감사합니다 💕💕💕💕\n짧은시간동안 고생 너무 많으셨어요 금손작가님 ♡\n\n사진 하나하나 정성스럽고 애정담아서 만들어주셔서 결혼식 당일 뿐만 아니라..\n추억용으로도 자주 들여다볼 것 같아요 정말 감사합니다 🥰"},
+    {name:"김** 님", date:"2026.01.09", tags:["식전 영상","영상 포스터"], text:"작가님 넘 맘에들어욤 ㅋㅋ큐ㅠㅠㅠㅠㅠㅠ\n넘넘 감사합니당!!!!!!!♥️♥️♥️"},
+    {name:"이** 님", date:"2026.01.09", tags:["식전 영상"], text:"너무너무 고생하셨습니다\n다시한번 진심으로 감사드립니다 ☺️\n\n대표님도 추운날씨에 건강 조심하시고 번창하세요!!\n\n대표님 덕분에 기분 좋게 영상제작하고\n행복한 결혼식이 될 것 같습니다\n\n감사합니다. ㅎㅎ🩷"},
+    {name:"김** 님", date:"2026.01.08", tags:["식전 영상"], text:"헉 너무 예쁘게 편집해주셔서 감사합니다🥹\n네 이미 만들어주신게 다 너무 예뻐서 더 수정할게 없는거같아요!!!\n\n예쁜 영상 만들어주셔서 너무 감사해요!\n언넝 식장에서 틀고싶을 정도에요!!!\n\n26년 더 번창하시고 행복한 한 해 되세요🌷"},
+    {name:"채** 님", date:"2026.01.07", tags:["영상 포스터"], text:"확인했습니다!!\n이대로 진행 부탁드리겠습니다!!\n\n감사합니당♥"},
+    {name:"이** 님", date:"2026.01.07", tags:["식전 영상"], text:"안녕하세요! 작가님 다 너무 마음에 들어요😆\n감사합니다"},
+    {name:"김** 님", date:"2026.01.06", tags:["식전 영상"], text:"수정 안해도 좋을것같아용 !!!!\n감사합니다 !!"},
+    {name:"김** 님", date:"2026.01.05", tags:["식전 영상","영상 포스터"], text:"작가님~!! 남자친구랑 저랑 주말 내내 너무 마음에 들어서 얼마나 돌려봤는지 모르겠어요 🥹\n정말 작가님이 얼마나 고민하며 작업해주셨는지 눈에 보이는 영상이었어요..!!!! 정말 감사합니다 🥹🫶🏻🫶🏻"},
+    {name:"명** 님", date:"2026.01.05", tags:["식전 영상","영상 포스터"], text:"너무너무 예쁘게 잘 담아주셔서 감사합니다😊\n휴무신데 제가 번거롭게 한 점도 죄송한 마음입니다ㅠㅠ\n\n제가 블로거라 후기는 꼼꼼히 작성하도록 하겠습니다🫶🏻\n날이 추운데 감기 조심하시고 새해 복 많이 받으세요!"},
+    {name:"최** 님", date:"2025.12.29", tags:["식전 영상"], text:"네넵 다운로드 잘 해놓겠습니다\n영상도 꼼꼼히 작업해주셔서 감사합니다 담당자님~😍🥰😘"},
+    {name:"최** 님", date:"2025.12.29", tags:["식전 영상"], text:"수정사항 없습니다 워터마크 제거된 최종본 부탁드려요!\n감사합니다☺️😊"},
+    {name:"정** 님", date:"2025.12.23", tags:["영상 포스터"], text:"제가 번고롭게 해드렸음에도 친철한 상담과 답변 감사드려요!!\n사장님도 항상 건강하시고 행복하시길 바랍니다"},
+    {name:"윤** 님", date:"2025.12.23", tags:["식전 영상","웨딩 포스터"], text:"식전영상 수정사항은 없습니다!!\n너무 수고하셨네요ㅠㅠ 감사합니다!\n\n오브서화 덕분에 제결혼식이 한층 더 만족스러워졌어요 ෆ\n평생 기억에 간직하겠습니다.\n감사합니다!!\n\n주변 사람들께 많이 홍보 하겠습니다 ㅎㅎ"},
+    {name:"김** 님", date:"2025.12.23", tags:["식전 영상"], text:"저야말로 예쁜 영상 감사합니다!! 식때 잘 사용할게요!!\n다른 친구들한테도 추천 많이 할게용ㅎㅎ\n연말 마무리 잘 하세요~ 감사합니다!!"},
+    {name:"임** 님", date:"2025.12.22", tags:["식전 영상"], text:"안녕하세요!\n저희 이대로 최종본 부탁드릴게요 ㅎㅇㅎ\n영상 너무 맘에 들어요! 신경많이써주셔서 감사합니다 :)\n\n예쁜 영상 감사합니다 :)"},
+    {name:"정** 님", date:"2025.12.19", tags:["식전 영상","영상 포스터"], text:"안녕하세요 오전에 연락드린다는게 깜빡했네요ㅠㅠ\n없는 사진 끌어모아서 예쁘게 만들어주셔서 진짜 너무 감사해요ㅠㅠㅠㅠㅠㅠㅠㅠㅠ\n\n완전 만족합니당!\n너무 감사드립니다 수고 많으셨어요!!!"},
+    {name:"김** 님", date:"2025.12.15", tags:["영상 포스터","웨딩 포스터"], text:"감사합니다 작가님 ~~ 저희 스튜디오 한번 더 찍기루 했아용 ㅎㅎ\n찍고 다시 식전영상이랑 포스터 하나 더 맡길게용!!"},
+    {name:"이** 님", date:"2025.12.15", tags:["식전 영상"], text:"오ㅏ... 진짜.. 입틀막..\n진짜.. 진짜너무대단하세요..\n\n영상작업설명 보는데 순간 스쳐지나가는 사진 하나하나에 정말 난이도 높은 기술이 들어가져있고.. 감탄중이에요\n\n네!!!!!! 감동이에요 너무이뻐요 감사합니다ㅠㅠ♥\n덕분에 결혼식장 미디어월은 오브서화 작품으로 멋드러지게 나오겠어요!!!!!!! +_+고맙습니다"},
+    {name:"김** 님", date:"2025.12.12", tags:["영상 포스터"], text:"사진 너무 예쁘게 합성해주셔서 감사합니다😊\n\n너무 너무 맘에 들어요🥹\n제가 느낀 오브서화 폭닥함이 같이 같이 담겨서 뭉글합니다아🤍"},
+    {name:"김** 님", date:"2025.12.11", tags:["식전 영상"], text:"저희는 따로 수정할거는 없는것같아요 ㅠㅠ\n생각보다 너무 이뻐서 감동입니당 ..!!\n\n너무감사합니단 !!!!!💛💛💛"},
+    {name:"정** 님", date:"2025.12.11", tags:["식전 영상"], text:"대표님💗 우선 하나씩 기재해주신 내용 꼼꼼하게 확인해봤는데, 어쩜 이렇게 정성스러우신지..\n🥹영상 보기도 전에 감동이었습니다!!\n\n그리고 영상 키자마자 진짜 놀랐어요,,\n생각도 못한 사진 조합과 조화로움에 감탄만 하면서 몇번을 돌려봤는지 모르겠습니다ㅠㅠㅠ\n\n신경써주신게 너무 느껴지는 영상이었습니다 정말 감사드려요 :) ♥\n\n오브서화 하길 백만번 잘했다 생각하는중이에요ㅠㅠㅠㅠ\n바쁘셨을텐데 와중에도 꼼꼼하게 작업해주셔서 정말 감사합니다!!!!🙏🏻"},
+    {name:"박** 님", date:"2025.12.10", tags:["식전 영상","영상 포스터"], text:"안녕하세요!\n저 보내주신대로 진행하겠습니당^^♡\n\n감사합니다!"},
+    {name:"고** 님", date:"2025.12.10", tags:["식전 영상"], text:"넵 3일 안으로 최종본 저장 및 오류 여부 확인 꼭!!! 할게요 작가님 ㅎㅎ\n혹여나 오류가 있으면 별도로 연락드리겠습니다!\n\n식장 예약 전부터 눈여겨 보고 있던 오브서화에서 저의 식전영상을 제작할 수 있는\n기회를 얻을 수 있어서 너무 행복했어요 작가님!♥\n\n쌉T인 예비신랑이 회사에서 눈물날 뻔 했다고 하는 거 보니 예식날 많은 이들을\n울리고 올 수 있을 것 같습니다 ㅎㅎ\n\n하객들 많이 울리고 올게요!! 감사합니다♥♥"},
+    {name:"박** 님", date:"2025.12.08", tags:["식전 영상"], text:"안녕하세요 ! 수정할거 따로 없습니다너무 맘에들어요오 … 🥺퀄리티 대박 🤭\n작업 어려우실만 했어요 ㅠㅠ감사함니다 💗💗💗"},
+    {name:"이** 님", date:"2025.12.03", tags:["식전 영상"], text:"안녕하세요! 확인했는데 다른곳은 아예 손볼곳이 없네요 대박...…\n\n하나만 수정했으면 좋을거같아서 연락 드립니다!\n맨 마지막 3분 12초에 글씨만 좀 깔끔하게 바꿨으면 좋겠어서요!!\n\n보면서 계속 감탄했읍니다...진짜....…\n\n감사합니다❤️ 손재주가 너무 좋으셔서 감탄하면서 봤어요🥹\n\n수정사항도 저거 딱 한개였고 사람들이 다 오브서화에서 식전영상 만들어야되요\n진심ㅋㅋㅋㅋ 좋은하루 보내세요오🥹🫶"},
+    {name:"양** 님", date:"2025.11.28", tags:["식전 영상"], text:"우와 너무 마음에 들어요 감사합니다🥰🥹\n저희 수정없이 이대로 할게요!\n\n감사합니다🥰🥰🥰"},
+    {name:"선** 님", date:"2025.11.28", tags:["식전 영상"], text:"제 남자친구는 보자마자 아무것도 수정 안해도 될 것 같다고 하네요ㅎㅎ\n\n감사합니다!\n예쁜 영상으로 결혼식을 하게되서 너무 좋아요☺️"},
+    {name:"홍** 님", date:"2025.11.28", tags:["영상 포스터"], text:"사장님, 잘 나온 것 같아요 ☺️\n크게 불편한부분이나 고치고싶은 부분 없는 것 같아요 ㅎ"},
+    {name:"이** 님", date:"2025.11.28", tags:["식전 영상","영상 포스터","웨딩 포스터"], text:"작가님 덕분에 저희의 밋밋했던 사진이 너무 이쁜 식전영상으로 만들어진 것 같아요!\n\n감사합니다 ㅎㅎ!!"},
+    {name:"이** 님", date:"2025.11.27", tags:["영상 포스터"], text:"수정할 부분 없는 거 같아요!!\n신경써주셔서 감사합니다!!"},
+    {name:"계** 님", date:"2025.11.27", tags:["영상 포스터"], text:"우와 ㅜㅜㅜㅜ 너무 이뻐용 ㅜㅠ🥹\n수정 없어두돠용!!!!\n\n감사합니당 ㅎㅎ"},
+    {name:"정** 님", date:"2025.11.26", tags:["영상 포스터"], text:"작가님!!! 합성 대박 ㅠㅠㅠ 완전 금손이셔요 진짜..!!!너무너무 맘에 드네용 ㅎㅎㅎ\n\n이대로 진행할게요 신경써주셔서 감사합니다🩷\n\n주변에 결혼하는 친구들한테 오브서화 소개 많이할게요🥰\n\n작업하시면서 답도 매번 빨리 해주시고 넘 예쁜 작업물 만들어주셔서 감사합니다 :)\n\n추운 겨울 감기 조심하시고 작가님도 늘 행복한 일만 가득하시길 바라요 감사합니다☘️♥️"},
+    {name:"임** 님", date:"2025.11.26", tags:["식전 영상","영상 포스터"], text:"오와 ☺️☺️ 너무맘에들어요 !!!!!! 수정요청까지 예쁘게 잘해주셔서 넘 감사합니당 ~~~\n\n결혼식 영상 예쁘게 만들어주셔서 감사합니다 제가 원하는느낌보다 더더 잘나온거같아요 ㅎㅎ\n특히 음원이랑 영상꾸며주신게 너무 잘맞아서 잔잔하니 감동적인거같아요🥹\n\n잘 간직하겠습니다 !🙇🏻‍♀️🙇🏻‍♀️\n\n오늘 하루도 좋은하루되세요 ~~"},
+    {name:"원** 님", date:"2025.11.26", tags:["식전 영상"], text:"홀이랑 찰떡에 연애부터 보니 추억돋네오ㅎㅎㅎ 예쁘게 잘만들어주셔서 감사합니다❤️\n\n너무 예쁘게 잘만들어주셔서 결혼식이 한층 더 빛날수있을거같아요🤍 다시한번 감사드립니다🫶🏻"},
+    {name:"서** 님", date:"2025.11.26", tags:["영상 포스터","식전 영상"], text:"빨리 만들어주셔서 감사해요ㅜ.ㅜ\n\n진짜 식전영상부터 해서 너어어무 이뻐요.....ㅎㅎㅎ헤헤 가끔 꺼내볼거같아요ㅎㅎㅎ\n\n소중한 영상 만들어주셔서 저도 다시한번 감사드려요ㅠㅠㅠ 번창하시고 항상 행복하시구 건강만 하세욥!!🥰❤️"},
+    {name:"류** 님", date:"2025.11.25", tags:["식전 영상"], text:"안녕하세요!!! 🥺💕 작가님 진짜 너무 마음에듭니다….💍💛💛💛💛\n\n수정 따로 필요 없을 것 같아요!!! 정말 고생하셨어요ㅠㅠ\n\n과정 올려주신거 보는데 대단하십니다…..👍🏻👍🏻👍🏻👍🏻👍🏻"},
+    {name:"김** 님", date:"2025.11.20", tags:["식전 영상"], text:"오옹ㅇ 일정을 매우 바트하게 드렸음에도 불구하고 빠르게 작업해주셔서 저희가 더 감사합니다!!ㅠㅠ\n\n최종 영상은 제가 저장해서 최종 체크해보겠씁니다!\n\n어려운 요구도 많았을텐데 모두 반영하여 제작해주셔서 정말 감사해요오 💓💓"},
+    {name:"서** 님", date:"2025.11.20", tags:["식전 영상"], text:"수정사항도 많이 요구드린거 같은데 꼼꼼하게 잘 봐주시고 너무너무 감사합니다 !\n\n본식날 예쁘게 담아서 후기 가지고 올게용!ㅋㅋㅋㅋ"},
+    {name:"서** 님", date:"2025.11.19", tags:["식전 영상"], text:"안녕하세요! 영상 방금 확인했습니다\n\n그동안 인스타 보면서 작가님 실력 알고 있긴했지만 ㅈ저희 얼굴이 들어간 영상을 보니...\n정말 감탄밖에 안나오네요...ㅠㅠ\n\n일찍이부터 예약해서 진행하길 잘했다는 생각부터 들고 솔직히 중간중간 울컥했어요\n이렇게 밝은 노래에ㅜㅜㅋㅋㅋㅋ 무튼 감사합니다!!!"},
+    {name:"홍** 님", date:"2025.11.18", tags:["식전 영상"], text:"와.. 사장님 진짜 영상 너무 마음에 들어요..💖\n\n영상 수정 작업 어떻게 하셨는지까지 이렇게 상세히 적어주실 줄은 몰랐고...\n진짜 식전영상 주인공인 당사자들보다 오히려 더 진심으로 고민해주시고 분위기에 맞게\n예쁘게 꾸며주신게 영상수정작업 설명에서 너무 잘 느껴져서 진짜 혼자 보다가 울컥했네요...ㅠㅠ\n\n거짓말 아니고 진짜 울컥했어요ㅠㅠ 진짜 너무 감사합니다ㅠㅠ🤍\n\n제가 원본 보내드린 것들이 묶음으로 제대로 못 보낸 것도 있고,\n사장님 의도와 맞지 않게 잘못 보내드린 것들도 있지만 그 와중에도 섬세하게 신경써주시고\n합성도 배경이 세로인 사진들이 많아서 다 잘려서 어려우셨을텐데 진짜 설명보고\n감탄하면서 영상 다시 새로 보면서 같이 읽었어요ㅜㅜ너무 신경써주신게 글에서 느껴져서\n또 울컥하면서 봤습니다ㅠㅠㅎㅎㅎㅎ\n\n효과도 딱 제 맘에 드는 효과들로 너무 많이 넣어주시고 식전영상이 나온다면 빈티지느낌이\n좀 났으면 했는데 제가 원하는 무드에 딱 맞게 빈티지느낌으로 맞춰주셔서 진짜 너무 깜짝 놀랬습니다!!🥹🤍🤍\n\n진짜 제가 결혼준비하면서 맡긴 모든 종류의 업체들 중 제일 원탑이에요..\n\n결혼준비하면서 단 한번도 한번에 마음에 든 업체가 없었는데, 진짜 정말 최고입니다ㅜㅜ♥️\n감사드린다는 말을 너무 많이 하는 거 아닌가 싶지만 진짜 감사드린다는 말을 도배하고싶을 정도로 ..\n영상 만들어주신 과정에 너무 감동받았고 영상이 너무 좋아요ㅠㅠ 진짜 감사합니다!!!🙂‍↕️\n\n진짜 영상 너무 예뻐서 결혼식 전까지, 또 결혼식 끝나고서도 한동안 자주 들여다볼 것 같아요ㅠㅠ\n진짜 정말 너무 감사합니다😭😭🩵"},
+    {name:"송** 님", date:"2025.11.17", tags:["식전 영상"], text:"확인했습니다!! 완벽히 했어요!! 작가님 정말 감사드리고 건강하세요ㅠㅠㅠㅠ🫶🏻🫶🏻💕"},
+    {name:"송** 님", date:"2025.11.14", tags:["식전 영상"], text:"작가님....정말 힘드셨을 것 같아요...난이도 진짜 높았을 것 같아요...반성했어요..\n죄송해요...ㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠㅠ너무 퀄리티가 높아서 저 진짜 너무 감격스러워요\n\n노트북으로 확인해서 어쩌다 함께 있는 친구랑 같이 보게 됐는데 친구랑 저랑 말없이 쳐다보면서 와...\n그랬어요 친구 부러워 죽으려고해요\n\n남친 진짜 반응없고 욕설같은 말 안하는 사람인데 퀄리티 개쩐대요 저런표현 진짜 오랜만에 들어요\n\n어떻게 여기서 수정사항을 말씀드려요 없어요 수정사항이 어딨어요\n\n또 이렇게 제작과정 세세히 말씀해주시는거 너무 대단하세요 진짜 감사해요...\n\n저도 제가 사진 많이 안드려서 기대안하기도 했고 결혼준비 중 하나라 빨리 퀘스트\n완료하는 것처럼 지나가기만 바랬는데 생각지도 못한 퀄리티를 받아서 위로받은 느낌...\n\n아 진짜 사진 더 드렸으면 더 편하셨겠다 라는 반성..미안함.. 아 몰라 너무 좋아요..\n작가님 더 높이 올라가세요ㅠㅠㅠㅠㅠ\n\n너무 실력 좋으세요ㅠㅠㅠㅠㅠ❤️❤️❤️❤️❤️\n감사합니다ㅠㅠㅠ💚💚💚"},
+    {name:"강** 님", date:"2025.11.14", tags:["식전 영상","웨딩 포스터"], text:"제가 다른건 몰라도 식전영상은 예전부터 오브서화 인스타보고 꼭 하려고 챙겨뒀었거든요🥹\n\n넘 잘한 선택인것 같아요!! ㅎㅎㅎ"},
+    {name:"김** 님", date:"2025.11.13", tags:["식전 영상"], text:"꺄허어거러라아아다거ㅠㅠㅠ 너어어무 고생 많으셨습니다 작가님😢\n\n정말정말 매우매우 마음에 드는 영상이에요...❤️‍🔥\n\n이 짧은 노래에 제 니즈를 모두 담아주시려 애쓰셨을 시간이 초 단위로 보여서 너무 감사했습니다🥺\n\n조각들로 나뉘어진 추억들을 이렇게나 아름답게 엮어주셔서 너무 감사합니다🙂‍↕️\n\n자료를 준비하고, 영상을 보는 내내 서로에게 감사했던 마음과 함께 지나온 시간들을\n다시 한 번 확인할 수 있었던 시간이었어요.\n\n평생 가지고 있으며 앞으로도 서로 보듬으며 사는동안 사랑이 좀 고갈된다 싶을 때 꺼내보겠습니다🎵📭💌ㅎㅎㅎ"},
+    {name:"신** 님", date:"2025.11.11", tags:["영상 포스터"], text:"둘다 넘 맘에들어서 고민 했지만 .. 1번 시안으로 결정했습니당!\n\n감사합니다 ! 이쁘게 잘쓰겠습니다"},
+    {name:"최** 님", date:"2025.11.11", tags:["식전 영상","웨딩 포스터"], text:"헙 영상 너무 예뻐요.. 아이들 표정까지 섬세하게 담아주시고ㅠㅠ 수정할게 없는데요!!\n\n애써주셔서 감사합니다 :) !!"},
+    {name:"윤** 님", date:"2025.10.27", tags:["식전 영상"], text:"처음부터 끝까지 완벽한 흐름으로 영상 만들어주셔서 감사합니다.\n\n덕분에 결혼 전 연애시절을 떠올리며 서로의 소중함을 다시금 느꼈던 좋은 기회였던것 같아요 V\n\n한땀한땀 고민하고 신경써주서서 감사 합니다.\n\n행복한 결혼식, 결혼생활 할게요\n\n대표님도 항상 건강하시구 행복하세요 ~!~!!~;,<"},
+    {name:"윤** 님", date:"2025.10.23", tags:["식전 영상"], text:"안녕하세요 대표님~!\n\n출근길에 영상이랑 적어주신 편집과정 보았는데\n진짜 너무 많은 고민의 흔적들이 보여 더 뭉클하고 감동이었어요..\n\n답장으로 수정사항 전달드리려했는데 도저히 감사인사를 안 드릴 수 없는 결 과물이여서 연락 남겨요 !\n정성껏 제작해주셔서 정말 감사합니다..\n\n수정사항은 퇴근후 신랑과 고민하여 남겨놓도록 하겠습니다!\n\n10/29(수)에 영상 제출일자라 딱 일정 맞을거 같아요!!\n\n다시 한 번 정성과 노력에 너무 감사드리고\n최종본까지 잘 부탁 드리겠습니다~"},
+    {name:"이** 님", date:"2025.10.22", tags:["식전 영상"], text:"작가님 너무 감사합니당~~~!!\n\n덕분에 결혼식 시작이 너무 아름다울 것 같아용"},
+    {name:"정** 님", date:"2025.10.21", tags:["식전 영상"], text:"저 어제 영상 받고 지인에게 자랑했는데\n\n눈물난다고 너무 잘 만들었다고 해서 홍보하고 왔습니다.\n식전영상 업체 알아본다길래~!"},
+    {name:"정** 님", date:"2025.10.21", tags:["식전 영상"], text:"안녕하세요\n\n어제 보내주신 영상 예랑이랑 함께 봤는데 완전 만족했습니다\n\n사진들 이쁘게 꾹꾹 담아주신 열정 너무 감사드립니다\n\n오브서화를 알게 된건 완전 행운이었어요!\n\n앞으로 번창하세요"},
+    {name:"전** 님", date:"2025.10.02", tags:["식전 영상","영상 포스터","웨딩 포스터"], text:"작가님 제작 기간동안 너무너무 고생많으셨습니다!!!\n\n작가님의 너무너무 큰 손재주가 저희에 게 너무 큰 행복을 주었어요!!!\n\n정말 감사드립니다!~"},
+    {name:"박** 님", date:"2025.10.02", tags:["영상 포스터"], text:"진짜 너무 맘에 들어요 ㅠㅠ\n\n까다로운 작업이였는데 하나하나 꼼꼼하게 해주셔서 너무 감사합니댜 ㅎㅎ\n\n연휴 즐겁게 보내세용!!"},
+    {name:"전** 님", date:"2025.10.02", tags:["식전 영상"], text:"작가님,,,,,,,,\n\n저 사무실에서 1차 영상 확인하는데,,\n눈물 흘리면서 봤어여,,,ㅠㅠㅎ작가님 제가 정말 급하게 주문하고 진행 부탁 드린건데 벌어질 정도로,,\n높은 퀄리티로 주시면 오뜨케여~~!!!!\n\n저 진짜 오 브서화에서 식전영상하길 넘넘넘 잘한 거 같아요!!\n\n결혼 준비과정에서 오브서화 식전영상이 젤 뿌뜻해요~!\n정말정말 수고 많으셨구 진짜 감사합니다! ❤︎"}
+  ];
+
+  var TAG_TONES = {"식전 영상":"tone-pink","웨딩 포스터":"tone-butter","영상 포스터":"tone-blue","땡큐 카드":"tone-mint","영상 청첩장":"tone-pink","맞춤 외주영상":"tone-mint"};
+
+  var reviewList = document.getElementById("reviewList");
+  var rvSort = document.getElementById("rvSort");
+  var rvTabs = document.getElementById("rvTabs");
+  var rvState = { sort: "latest", tag: "전체" };
+  var rvMq = window.matchMedia("(min-width: 900px)");
+
+  function reviewCardHTML(r){
+    return '<article class="review"><div class="review-quote" aria-hidden="true">“</div>'
+      + '<p class="review-text">'+esc(r.text)+'</p>'
+      + '<div class="review-meta"><cite class="review-name">'+esc(r.name)+'</cite><span class="review-date">'+esc(r.date)+'</span>'
+      + '<span class="review-tags">'+r.tags.map(function(t){ return '<span class="tag-chip '+(TAG_TONES[t]||"tone-pink")+'">'+esc(t)+'</span>'; }).join("")+'</span>'
+      + '</div></article>';
+  }
+
+  function filteredReviews(){
+    if(rvState.tag === "전체") return REVIEWS;
+    return REVIEWS.filter(function(r){ return r.tags.indexOf(rvState.tag) !== -1; });
+  }
+
+  function sortedReviews(){
+    var arr = filteredReviews().map(function(r, i){ return { r: r, i: i }; });
+    arr.sort(function(a, b){
+      if(a.r.date !== b.r.date){
+        return rvState.sort === "latest" ? (a.r.date < b.r.date ? 1 : -1) : (a.r.date < b.r.date ? -1 : 1);
+      }
+      return a.i - b.i;
+    });
+    return arr.map(function(x){ return x.r; });
+  }
+
+  function renderReviews(){
+    var html = sortedReviews().map(reviewCardHTML);
+    if(!rvMq.matches){
+      reviewList.className = "reviews";
+      reviewList.innerHTML = html.join("");
+      return;
+    }
+    reviewList.className = "reviews is-cols";
+    reviewList.innerHTML = '<div class="reviews-col"></div><div class="reviews-col"></div>';
+    var colA = reviewList.children[0], colB = reviewList.children[1];
+    colA.innerHTML = html.join("");
+    var cards = Array.prototype.slice.call(colA.children);
+    var heights = cards.map(function(c){ return c.getBoundingClientRect().height; });
+    var colGap = 22;
+    var hA = 0, hB = 0;
+    var fragA = document.createDocumentFragment(), fragB = document.createDocumentFragment();
+    cards.forEach(function(c, i){
+      if(hA <= hB){ fragA.appendChild(c); hA += heights[i] + colGap; }
+      else { fragB.appendChild(c); hB += heights[i] + colGap; }
+    });
+    colA.appendChild(fragA);
+    colB.appendChild(fragB);
+  }
+
+  if(rvTabs){
+    rvTabs.addEventListener("click", function(e){
+      var btn = e.target.closest ? e.target.closest("button[data-tag]") : null;
+      if(!btn) return;
+      var next = btn.getAttribute("data-tag");
+      if(next === rvState.tag) return;
+      rvState.tag = next;
+      Array.prototype.forEach.call(rvTabs.querySelectorAll("button[data-tag]"), function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      renderReviews();
+    });
+  }
+  if(rvSort){
+    rvSort.addEventListener("click", function(e){
+      var btn = e.target.closest ? e.target.closest("button[data-sort]") : null;
+      if(!btn) return;
+      var next = btn.getAttribute("data-sort");
+      if(next === rvState.sort) return;
+      rvState.sort = next;
+      Array.prototype.forEach.call(rvSort.querySelectorAll("button[data-sort]"), function(b){
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      renderReviews();
+    });
+  }
+  if(rvMq.addEventListener){ rvMq.addEventListener("change", renderReviews); }
+  else if(rvMq.addListener){ rvMq.addListener(renderReviews); }
+  renderReviews();
+
+  /* ── Header & slide drawer ── */
+  var header = document.getElementById("siteHeader");
+  var menuBtn = document.getElementById("menuBtn");
+  var drawer = document.getElementById("drawer");
+  var scrim = document.getElementById("scrim");
+  var drawerClose = document.getElementById("drawerClose");
+  var isOpen = false;
+
+  function onScroll(){
+    header.classList.toggle("is-scrolled", window.scrollY > 8);
+  }
+
+  function setDrawer(open, refocus){
+    if(isOpen === open) return;
+    isOpen = open;
+    document.documentElement.classList.toggle("drawer-open", open);
+    drawer.classList.toggle("open", open);
+    drawer.setAttribute("aria-hidden", open ? "false" : "true");
+    scrim.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    if(open){ drawerClose.focus(); }
+    else if(refocus !== false){ menuBtn.focus(); }
+  }
+
+  menuBtn.addEventListener("click", function(){ setDrawer(true); });
+  drawerClose.addEventListener("click", function(){ setDrawer(false); });
+  scrim.addEventListener("click", function(){ setDrawer(false); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && isOpen){ setDrawer(false); }
+  });
+  drawer.addEventListener("keydown", function(e){
+    if(e.key !== "Tab") return;
+    var f = drawer.querySelectorAll("a[href]");
+    if(!f.length) return;
+    var first = f[0], last = f[f.length-1];
+    if(e.shiftKey && document.activeElement === first){ e.preventDefault(); drawerClose.focus(); }
+    else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+  });
+
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+
+<script>
+  /* Footer copyright year: "2024–<current year>" updates automatically each year. */
+  (function(){
+    var y = new Date().getFullYear();
+    var el = document.getElementById("copyYear");
+    if(el){ el.textContent = y > 2024 ? "2024–" + y : "2024"; }
+  })();
+</script>
+</body>
+</html>
