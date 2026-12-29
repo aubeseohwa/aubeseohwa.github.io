@@ -959,7 +959,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     if(cashNone.checked) cashEl.value="";
   });
 
-  document.getElementById("ordCopyBtn").addEventListener("click", function(){
+  function collectOrder(){
     var items=loadCart(), msg=document.getElementById("ordMsg");
     var groom=document.getElementById("ordGroom").value.trim();
     var bride=document.getElementById("ordBride").value.trim();
@@ -967,16 +967,16 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     var dep=document.getElementById("ordDepositor").value.trim();
     var cash=cashNone.checked?"미신청":cashEl.value.trim();
     var agree=document.getElementById("ordAgree").checked;
-    if(!items.length){ msg.textContent="⚠️ 주문할 상품을 1개 이상 추가해 주세요."; msg.hidden=false; return; }
-    if(!groom||!bride){ msg.textContent="⚠️ 신랑님과 신부님 성함(한글·영문)을 모두 입력해 주세요."; msg.hidden=false; return; }
+    if(!items.length){ msg.textContent="⚠️ 주문할 상품을 1개 이상 추가해 주세요."; msg.hidden=false; return null; }
+    if(!groom||!bride){ msg.textContent="⚠️ 신랑님과 신부님 성함(한글·영문)을 모두 입력해 주세요."; msg.hidden=false; return null; }
     var hasBasic=items.some(function(it){ return it.id==="prewedding-film-베이직"; });
     var venue=document.getElementById("ordVenue").value.trim();
-    if(hasBasic&&!venue){ msg.textContent="⚠️ 식전영상 – 베이직 포함 시 예식장(영문)을 입력해 주세요."; msg.hidden=false; document.getElementById("ordVenue").focus(); return; }
-    if(wed.replace(/\D/g,"").length!==6){ msg.textContent="⚠️ 예식일 6자리(예: 270515)를 입력해 주세요."; msg.hidden=false; wedEl.focus(); return; }
-    if(wish.replace(/\D/g,"").length!==6){ msg.textContent="⚠️ 1차 수령 희망일 6자리(예: 270215)를 입력해 주세요."; msg.hidden=false; wishEl.focus(); return; }
-    if(!dep){ msg.textContent="⚠️ 예약금 입금자명을 입력해 주세요."; msg.hidden=false; return; }
-    if(!cashNone.checked && !cash){ msg.textContent="⚠️ 현금영수증 발급 번호를 입력하거나 '미신청'을 체크해 주세요."; msg.hidden=false; return; }
-    if(!agree){ msg.textContent="⚠️ 주문 전 유의사항 확인 및 동의에 체크해 주세요."; msg.hidden=false; return; }
+    if(hasBasic&&!venue){ msg.textContent="⚠️ 식전영상 – 베이직 포함 시 예식장(영문)을 입력해 주세요."; msg.hidden=false; document.getElementById("ordVenue").focus(); return null; }
+    if(wed.replace(/\D/g,"").length!==6){ msg.textContent="⚠️ 예식일 6자리(예: 270515)를 입력해 주세요."; msg.hidden=false; wedEl.focus(); return null; }
+    if(wish.replace(/\D/g,"").length!==6){ msg.textContent="⚠️ 1차 수령 희망일 6자리(예: 270215)를 입력해 주세요."; msg.hidden=false; wishEl.focus(); return null; }
+    if(!dep){ msg.textContent="⚠️ 예약금 입금자명을 입력해 주세요."; msg.hidden=false; return null; }
+    if(!cashNone.checked && !cash){ msg.textContent="⚠️ 현금영수증 발급 번호를 입력하거나 '미신청'을 체크해 주세요."; msg.hidden=false; return null; }
+    if(!agree){ msg.textContent="⚠️ 주문 전 유의사항 확인 및 동의에 체크해 주세요."; msg.hidden=false; return null; }
 
     var t=calcTotals(items), ev=evalWish(wish, items), lines=[];
     if(ev&&ev.urgent) lines.push("⚡ [긴급 제작 문의 · 일정 확인 필요]");
@@ -1020,16 +1020,61 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     lines.push("  (예약금 "+t.deposit.toLocaleString("ko-KR")+"원 / 잔금 "+t.balance.toLocaleString("ko-KR")+"원)");
     lines.push("");
     lines.push("■ 유의사항 동의 : 확인 및 동의함 ✓");
-    var txt=lines.join("\n");
-    if(navigator.clipboard&&navigator.clipboard.writeText){
-      navigator.clipboard.writeText(txt).then(function(){
-        msg.textContent="✓ 최종 주문서가 복사되었어요! 카카오톡 채널에 붙여넣어 보내주세요.";
-        msg.hidden=false;
-      }).catch(function(){ msg.textContent=txt; msg.hidden=false; });
-    } else { msg.textContent=txt; msg.hidden=false; }
+    return { groom:groom, bride:bride, wed:wed, wish:wish, venue:venue, dep:dep, cash:cash, memo:memo, items:items, totals:t, text:lines.join("\n") };
+  }
+
+  document.getElementById("ordSubmitBtn").addEventListener("click", function(){
+    var data=collectOrder();
+    if(!data) return;
+    var btn=document.getElementById("ordSubmitBtn"), msg=document.getElementById("ordMsg");
+    btn.disabled=true;
+    btn.textContent="제출 중...";
+    msg.hidden=true;
+    fetch("https://formsubmit.co/ajax/aubeseohwa@gmail.com", {
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({
+        _subject:"[오브서화 주문서] "+data.groom+" · "+data.bride+" (1차 "+data.wish+")",
+        _template:"box",
+        _captcha:"false",
+        신랑성함:data.groom,
+        신부성함:data.bride,
+        예식일:data.wed,
+        예식장영문:data.venue||"-",
+        "1차편집본수령일":data.wish,
+        입금자명:data.dep,
+        현금영수증:data.cash,
+        요청사항:data.memo||"-",
+        최종금액:data.totals.total.toLocaleString("ko-KR")+"원 (예약금 "+data.totals.deposit.toLocaleString("ko-KR")+"원 / 잔금 "+data.totals.balance.toLocaleString("ko-KR")+"원)",
+        주문서전체내용:data.text
+      })
+    }).then(function(r){
+      if(!r.ok) throw new Error("http_"+r.status);
+      return r.json();
+    }).then(function(){
+      btn.textContent="✓ 제출 완료";
+      msg.textContent="✓ 주문서가 오브서화로 정상 제출되었습니다!\n카카오톡 채널에 '주문서 제출 완료'라고만 남겨주시면 확인 후 안내드릴게요.";
+      msg.hidden=false;
+    }).catch(function(){
+      btn.disabled=false;
+      btn.textContent="✉️ 주문서 제출하기";
+      msg.textContent="⚠️ 일시적인 전송 오류가 발생했어요. 아래 '주문서 텍스트만 복사하기'를 눌러 카카오톡 채널로 보내주세요.";
+      msg.hidden=false;
+    });
   });
 
-  try{ var sw=localStorage.getItem("aube_estimate_wishdate_v1")||""; if(sw) wishEl.value=sw; }catch(e){}
+  document.getElementById("ordCopyBtn").addEventListener("click", function(){
+    var data=collectOrder();
+    if(!data) return;
+    var msg=document.getElementById("ordMsg");
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(data.text).then(function(){
+        msg.textContent="✓ 주문서가 복사되었어요! 카카오톡 채널에 붙여넣어 보내주세요.";
+        msg.hidden=false;
+      }).catch(function(){ msg.textContent=data.text; msg.hidden=false; });
+    } else { msg.textContent=data.text; msg.hidden=false; }
+  });
+
   renderOrder();
 })();
 </script>
