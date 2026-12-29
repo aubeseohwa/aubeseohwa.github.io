@@ -256,6 +256,8 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+.modal-frame{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:120;background:transparent}
+.modal-frame[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -495,7 +497,38 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
 
   renderShowcaseGrid(NEW_PRODUCTS, "newProductGrid", "new");
   renderShowcaseGrid(BEST_PRODUCTS, "bestProductGrid", "best");
+
+  /* ── Keep index.html behind the product detail modal ── */
+  var frame = document.getElementById("productModalFrame");
+  function openHomeModal(id){
+    if(!frame) return;
+    frame.src = "products.html?product=" + encodeURIComponent(id) + "&embed=1";
+    frame.hidden = false;
+    document.documentElement.style.overflow = "hidden";
+  }
+  function closeHomeModal(){
+    if(!frame || frame.hidden) return;
+    frame.hidden = true;
+    frame.src = "about:blank";
+    document.documentElement.style.overflow = "";
+  }
+  document.addEventListener("click", function(e){
+    if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    var card = e.target.closest ? e.target.closest(".np-card[href*='product=']") : null;
+    if(!card) return;
+    var m = card.getAttribute("href").match(/product=([^&]+)/);
+    if(!m) return;
+    e.preventDefault();
+    openHomeModal(decodeURIComponent(m[1]));
+  });
+  window.addEventListener("message", function(e){
+    if(e.data && e.data.type === "aube-close-modal"){ closeHomeModal(); }
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape"){ closeHomeModal(); }
+  });
 </script>
+<iframe id="productModalFrame" class="modal-frame" title="상품 상세 정보" hidden></iframe>
 
 <script>
   /* Footer copyright year: "2024–<current year>" updates automatically each year. */

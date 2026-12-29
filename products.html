@@ -530,8 +530,10 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 .m-interlude-badge{display:inline-flex;align-items:center;padding:3px 9px 2px;border-radius:999px;background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent);font-family:var(--ko);font-weight:700;font-size:10.5px;line-height:1.5;letter-spacing:.02em;white-space:nowrap}
 .m-interlude-label{font-family:var(--ko);font-weight:700;font-size:12.5px;line-height:1.55;letter-spacing:.005em;color:var(--ink);word-break:keep-all}
 .m-interlude-desc{margin-top:4px;font-size:11.5px;line-height:1.75;color:var(--ink-2);word-break:keep-all;text-wrap:balance}
+html.is-embed,html.is-embed body{background:transparent!important}
+html.is-embed body > *:not(#modal){display:none!important}
 @media(min-width:600px){
-  .m-interlude-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .m-interlude-grid{grid-template-columns:1fr;gap:14px}
   .m-interlude-card{padding:11px 11px 14px}
   .m-interlude-label{font-size:13px}
   .m-interlude-desc{font-size:12px}
@@ -629,8 +631,8 @@ br.m-br-m{display:none}
 .m-video-fig figcaption{margin-top:9px;text-align:center;font-size:12.5px;line-height:1.6;letter-spacing:.04em;color:var(--ink-2);word-break:keep-all}
 @media(min-width:600px){
   .m-gallery-groups{gap:22px}
-  .m-gallery-grid[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .m-gallery-grid[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .m-gallery-grid[data-cols="2"]{grid-template-columns:1fr;gap:14px}
+  .m-gallery-grid[data-cols="3"]{grid-template-columns:1fr;gap:14px}
   .m-gallery-group figcaption{font-size:12px;letter-spacing:.02em}
   .m-gallery-note{font-size:12px;line-height:1.85}
   .m-reels{gap:12px}
@@ -650,8 +652,8 @@ br.m-br-m{display:none}
 .m-dating-note{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--soft);border:1px solid var(--line);font-size:12px;line-height:1.85;color:var(--ink-2);word-break:keep-all}
 @media(min-width:600px){
   .m-dating-groups{gap:22px}
-  .m-dating-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-  .m-dating-grid[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .m-dating-grid{grid-template-columns:1fr;gap:14px}
+  .m-dating-grid[data-cols="3"]{grid-template-columns:1fr;gap:14px}
   .m-dating-group figcaption{font-size:12px;letter-spacing:.02em}
   .m-dating-note{font-size:12px;line-height:1.85}
 }
@@ -677,7 +679,7 @@ br.m-br-m{display:none}
 .m-open-note-text + .m-open-note-text{margin-top:6px}
 .m-open-note strong{font-weight:700;color:var(--accent)}
 @media(min-width:600px){
-  .m-open-grid[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .m-open-grid[data-cols="2"]{grid-template-columns:1fr;gap:14px}
   .m-open-subtitle{font-size:13px}
   .m-open-exlabel{font-size:12.5px}
   .m-open-cap{font-size:12px;letter-spacing:.02em}
@@ -707,9 +709,9 @@ br.m-br-m{display:none}
   .m-diff-item{padding:18px 18px 19px}
   .m-diff-head{font-size:13.5px}
   .m-diff-desc{font-size:12.5px}
-  .m-diff-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .m-diff-grid[data-cols="2"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .m-diff-grid[data-cols="3"]{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .m-diff-pair{grid-template-columns:1fr;gap:14px}
+  .m-diff-grid[data-cols="2"]{grid-template-columns:1fr;gap:14px}
+  .m-diff-grid[data-cols="3"]{grid-template-columns:1fr;gap:14px}
   .m-diff-fig figcaption{font-size:12px}
 }
 /* ── 영상 해상도 안내 ── */
@@ -782,7 +784,7 @@ br.m-br-m{display:none}
 .m-report-note p{margin:0}
 .m-report-note .m-report-note-text + .m-report-note-text{margin-top:8px}
 @media(min-width:600px){
-  .m-report-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+  .m-report-steps{grid-template-columns:1fr;gap:12px;align-items:stretch}
   .m-step{padding:15px 16px;gap:12px}
   .m-step-ico{width:44px;height:44px}
   .m-step-title{font-size:14px}
@@ -1075,11 +1077,11 @@ br.m-br-m{display:none}
         items:[
           {text:"가로 형태 동영상은 파일 규격이 적당하다면 단순 확대로 깔끔하게 담아드리는 편입니다.",
            videos:[
-             {src:"assets/video-horizontal-no07.mp4", w:1280, h:720, label:"가로 형태 동영상을 단순 확대로 담은 예시 영상 1"},
-             {src:"assets/video-horizontal-sample.mp4", w:1280, h:720, label:"가로 형태 동영상을 단순 확대로 담은 예시 영상 2"}
+             {src:"assets/video-horizontal-no07.mp4", poster:"assets/video-horizontal-no07-poster.jpg", w:1280, h:720, label:"가로 형태 동영상을 단순 확대로 담은 예시 영상 1"},
+             {src:"assets/video-horizontal-sample.mp4", poster:"assets/video-horizontal-sample-poster.jpg", w:1280, h:720, label:"가로 형태 동영상을 단순 확대로 담은 예시 영상 2"}
            ], caption:"가로 동영상 확대 예시"},
           {text:"세로 형태 동영상은 다양한 비율로 연출할 수 있으나,\n최근에는 깔끔한 4:3 비율로 조절해 담아드리는 방식을 많이 선호하십니다.",
-           video:{src:"assets/video-4x3-sample.mp4", label:"세로 형태 동영상을 4:3 비율로 조절한 예시 영상", caption:"4:3 비율 조절 예시"}},
+           video:{src:"assets/video-4x3-sample.mp4", poster:"assets/video-4x3-sample-poster.jpg", label:"세로 형태 동영상을 4:3 비율로 조절한 예시 영상", caption:"4:3 비율 조절 예시"}},
           {text:"세로 형태 그대로 담고 싶으신 경우 아래와 같이 연출해 드립니다.", caption:"세로 형태 그대로 담은 예시", imgs:[
             {src:"assets/video-vertical-1.jpg", alt:"세로 형태 영상을 화면 왼쪽에 그대로 담고 오른쪽 여백에 배경색과 가사 자막을 배치한 연출 예시"},
             {src:"assets/video-vertical-2.jpg", alt:"세로 형태 영상을 화면 왼쪽에 그대로 담고 오른쪽에 장미 사진과 가사 자막을 배치한 연출 예시"}
@@ -1267,7 +1269,7 @@ br.m-br-m{display:none}
       videoGuide:{
         items:[
           {text:"가로 형태 동영상은 화면 전체(16:9)에 꽉 차게 배치해 담아드립니다.",
-           video:{src:"assets/premium-video-horizontal.mp4", w:1280, h:720, label:"가로 형태 동영상을 화면 전체에 꽉 차게 배치한 예시 영상", caption:"가로 전체 화면 배치 예시"}},
+           video:{src:"assets/premium-video-horizontal.mp4", poster:"assets/premium-video-horizontal-poster.jpg", w:1280, h:720, label:"가로 형태 동영상을 화면 전체에 꽉 차게 배치한 예시 영상", caption:"가로 전체 화면 배치 예시"}},
           {text:"세로 형태 동영상은 다양한 비율로 연출할 수 있으나,\n최근에는 깔끔한 4:3 비율로 조절해 담아드리는 방식을 많이 선호하십니다.",
            caption:"세로 형태 동영상을 4:3 비율로 조절해 담아드리는 예시",
            imgs:[
@@ -2021,11 +2023,11 @@ br.m-br-m{display:none}
         var item = '<p class="m-video-text">'+esc(v.text)+'</p>';
         if(v.reels && v.reels.length){ item += reels(v.reels); }
         if(v.video){
-          item += '<figure class="m-video-fig"><div class="m-video-frame"><video controls playsinline preload="metadata" width="'+(v.video.w||1920)+'" height="'+(v.video.h||1080)+'" src="'+v.video.src+'" aria-label="'+esc(v.video.label)+'"></video></div><figcaption>'+esc(v.video.caption)+'</figcaption></figure>';
+          item += '<figure class="m-video-fig"><div class="m-video-frame"><video controls playsinline preload="metadata"'+(v.video.poster?' poster="'+v.video.poster+'"':'')+' width="'+(v.video.w||1920)+'" height="'+(v.video.h||1080)+'" src="'+v.video.src+'" aria-label="'+esc(v.video.label)+'"></video></div><figcaption>'+esc(v.video.caption)+'</figcaption></figure>';
         }
         if(v.videos && v.videos.length){
           item += '<figure class="m-video-fig"><div class="m-video-frames">'+v.videos.map(function(vd){
-            return '<div class="m-video-frame"><video controls playsinline preload="metadata" width="'+(vd.w||1920)+'" height="'+(vd.h||1080)+'" src="'+vd.src+'" aria-label="'+esc(vd.label)+'"></video></div>';
+            return '<div class="m-video-frame"><video controls playsinline preload="metadata"'+(vd.poster?' poster="'+vd.poster+'"':'')+' width="'+(vd.w||1920)+'" height="'+(vd.h||1080)+'" src="'+vd.src+'" aria-label="'+esc(vd.label)+'"></video></div>';
           }).join('')+'</div>'+(v.caption ? '<figcaption>'+esc(v.caption)+'</figcaption>' : '')+'</figure>';
         }
         if(v.imgs && v.imgs.length){
@@ -2067,6 +2069,9 @@ br.m-br-m{display:none}
     if(typeof modal.close === "function" && modal.open){ modal.close(); }
     else { modal.removeAttribute("open"); }
     document.documentElement.style.overflow = "";
+    if(document.documentElement.classList.contains("is-embed") && window.parent !== window){
+      try { window.parent.postMessage({type:"aube-close-modal"}, "*"); } catch(e){}
+    }
   }
   grid.addEventListener("click", function(e){
     var btn = e.target.closest("[data-open]");
@@ -2094,8 +2099,13 @@ br.m-br-m{display:none}
 
   /* ── Deep link: products.html?product=<id> → 해당 상품 상세 모달 자동 열기 ── */
   (function(){
-    var id = null;
-    try { id = new URLSearchParams(location.search).get("product"); } catch(e){}
+    var sp = null, id = null, embed = false;
+    try {
+      sp = new URLSearchParams(location.search);
+      id = sp.get("product");
+      embed = sp.get("embed") === "1";
+    } catch(e){}
+    if(embed){ document.documentElement.classList.add("is-embed"); }
     if(!id) return;
     openProduct(id);
   })();
