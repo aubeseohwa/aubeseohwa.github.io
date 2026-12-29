@@ -592,8 +592,7 @@ br.m-br-m{display:none}
 .m-opening-frame img{display:block;width:100%;height:100%;object-fit:cover}
 .m-opening figcaption{margin-top:8px;text-align:center;font-size:12.5px;line-height:1.6;letter-spacing:.04em;color:var(--ink-2);word-break:keep-all}
 @media(min-width:600px){
-  .m-openings{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  .m-opening figcaption{font-size:12px;letter-spacing:.02em}
+  .m-openings{grid-template-columns:1fr;gap:16px}
 }
 .m-gallery-lead{margin-top:12px;font-size:12.5px;line-height:1.9;color:var(--ink-2);word-break:keep-all;white-space:pre-line}
 .m-gallery-groups{margin-top:14px;display:grid;grid-template-columns:1fr;gap:20px}
@@ -2260,7 +2259,7 @@ br.m-br-m{display:none}
     if(p.craftGuide){ html += craftBlock(p.craftGuide); }
     if(p.openings && p.openings.length){
       html += '<div class="m-block"><h4>오프닝 디자인</h4><div class="m-openings'+(p.openings.length===1?' is-single':'')+'">'+p.openings.map(function(o){
-        return '<figure class="m-opening"><div class="m-opening-frame"><img src="'+o.img+'" alt="'+esc(o.label)+' 오프닝 미리보기" width="1920" height="1080" decoding="async"></div><figcaption>'+esc(o.label)+'</figcaption></figure>';
+        return '<figure class="m-opening"><div class="m-opening-frame"><img src="'+o.img+'" alt="'+esc(o.label)+' 오프닝 미리보기" width="1920" height="1080" decoding="async"></div></figure>';
       }).join("")+'</div></div>';
     }
     if(p.openingGuide){ html += openingGuide(p.openingGuide); }
