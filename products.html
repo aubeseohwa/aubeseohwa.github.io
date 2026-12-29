@@ -2476,10 +2476,9 @@ br.m-br-m{display:none}
     var balance = Math.max(0, total - deposit);
     return { origTotal:origTotal, subtotal:subtotal, itemDisc:itemDisc, itemDiscs:itemDiscs, posterDisc:posterDisc, serenadeDisc:serenadeDisc, videoPosterDisc:videoPosterDisc, thankyouDisc:thankyouDisc, discount:discount, total:total, deposit:deposit, balance:balance };
   }
-  function buildOrderText(items, clientName, wishDate){
+  function buildOrderText(items, wishDate){
     var t = calcCartTotals(items);
     var lines = ["[오브서화 주문서]"];
-    if(clientName) lines.push("• 성함: " + clientName);
     if(wishDate) lines.push("• 1차 편집본 수령 희망일: " + wishDate);
     lines.push("• 선택 상품 (" + items.length + "건):");
     items.forEach(function(it, idx){
@@ -2537,7 +2536,6 @@ br.m-br-m{display:none}
       + '<div class="cart-sum-row is-total"><span>총 예상 금액</span><span>'+t.total.toLocaleString('ko-KR')+'원</span></div>'
       + '</div>'
       + '<div class="cart-fields">'
-      + '<input type="text" class="cart-input" id="cartClientInput" placeholder="신랑·신부 성함 (선택)">'
       + '<input type="text" class="cart-input" id="cartDateInput" placeholder="1차 수령 희망일 (필수 · 예: 2027-02-15)" required>'
       + '</div>'
       + '<div class="m-links">'
@@ -2585,6 +2583,9 @@ br.m-br-m{display:none}
         addFee = resChosen.add || 0;
       }
       var cart = loadCart();
+      if(cart.some(function(it){ return it.id === prod.id; })){
+        if(!window.confirm("이미 견적함에 담긴 상품이에요.\n한 번 더 추가할까요?")) return;
+      }
       cart.push({ id:prod.id, name:prod.name, optLabel:optLabel, price:chosen.price + addFee, origPrice:(chosen.origPrice||chosen.price) + addFee, deposit:chosen.deposit });
       saveCart(cart);
       addBtn.textContent = "✓ 견적함에 담았어요 (" + cart.length + ")";
@@ -2606,7 +2607,6 @@ br.m-br-m{display:none}
       return;
     }
     if(e.target && e.target.id === "cartCopyBtn"){
-      var cname = (document.getElementById("cartClientInput") || {}).value || "";
       var dateEl = document.getElementById("cartDateInput");
       var wdate = (dateEl || {}).value || "";
       var msgEl = document.getElementById("cartCopyMsg");
@@ -2615,7 +2615,7 @@ br.m-br-m{display:none}
         if(dateEl){ dateEl.focus(); }
         return;
       }
-      var txt = buildOrderText(loadCart(), cname.trim(), wdate.trim());
+      var txt = buildOrderText(loadCart(), wdate.trim());
       if(navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(txt).then(function(){
           if(msgEl){ msgEl.textContent = "✓ 주문서가 복사되었어요! 카카오톡 채널에 붙여넣어 보내주세요."; msgEl.hidden = false; }
