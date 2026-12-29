@@ -499,14 +499,16 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
   renderShowcaseGrid(BEST_PRODUCTS, "bestProductGrid", "best");
 
   /* ── Keep index.html behind the product detail modal ── */
-  var frame = document.getElementById("productModalFrame");
+  function getFrame(){ return document.getElementById("productModalFrame"); }
   function openHomeModal(id){
-    if(!frame) return;
+    var frame = getFrame();
+    if(!frame){ location.href = "products.html?product=" + encodeURIComponent(id); return; }
     frame.src = "products.html?product=" + encodeURIComponent(id) + "&embed=1";
     frame.hidden = false;
     document.documentElement.style.overflow = "hidden";
   }
   function closeHomeModal(){
+    var frame = getFrame();
     if(!frame || frame.hidden) return;
     frame.hidden = true;
     frame.src = "about:blank";
