@@ -806,8 +806,10 @@ br.m-br-m{display:none}
 .m-links{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
 .m-links .btn{flex:1 1 140px;min-height:46px;padding:0 14px;font-size:12.5px}
 /* ── Cart / Estimate Bag ── */
-.m-opt-wrap{margin-top:20px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
-.m-opt-label{margin:0 0 8px;font-family:var(--ko);font-weight:700;font-size:12px;color:var(--ink)}
+.m-order-panel{margin-top:20px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--soft);display:flex;flex-direction:column;gap:12px}
+.m-order-panel .m-links{margin-top:2px}
+.m-opt-field{display:flex;flex-direction:column;gap:6px}
+.m-opt-label{margin:0;font-family:var(--ko);font-weight:700;font-size:12px;color:var(--ink)}
 .m-opt-list{display:flex;flex-wrap:wrap;gap:6px}
 .m-opt-btn{padding:6px 11px 5px;border:1px solid var(--line-2);border-radius:999px;background:#fff;font-family:var(--ko);font-size:11.5px;line-height:1.45;color:var(--ink-2);transition:all .18s ease}
 .m-opt-btn:hover{border-color:var(--ink);color:var(--ink)}
@@ -2127,10 +2129,10 @@ br.m-br-m{display:none}
   }
   function cartActionHtml(p){
     var cartOpts = CART_OPTIONS[p.id];
-    var out = '';
+    var out = '<div class="m-order-panel">';
     if(cartOpts && cartOpts.length > 1){
       var optTitle = (p.id.indexOf("prewedding-film-") === 0 || p.id === "premium-film") ? "제작 레벨 선택" : "견적함 옵션 선택";
-      out += '<div class="m-opt-wrap" data-cart-opts><p class="m-opt-label">'+optTitle+'</p>'
+      out += '<div class="m-opt-field" data-cart-opts><p class="m-opt-label">'+optTitle+'</p>'
         + '<select class="m-select" data-cart-select aria-label="'+optTitle+'">'
         + cartOpts.map(function(o, idx){
             return '<option value="'+idx+'">'+esc(o.label)+' · '+o.price.toLocaleString('ko-KR')+'원</option>';
@@ -2138,7 +2140,7 @@ br.m-br-m{display:none}
         + '</select></div>';
     }
     if(cartOpts && hasResOption(p.id)){
-      out += '<div class="m-opt-wrap" data-res-opts><p class="m-opt-label">영상 해상도 선택</p>'
+      out += '<div class="m-opt-field" data-res-opts><p class="m-opt-label">영상 해상도 선택</p>'
         + '<select class="m-select" data-res-select aria-label="영상 해상도 선택">'
         + RES_OPTIONS.map(function(r, idx){
             return '<option value="'+idx+'">'+esc(r.label)+'</option>';
@@ -2148,7 +2150,7 @@ br.m-br-m{display:none}
     out += '<div class="m-links">'
       + (cartOpts ? '<button type="button" class="btn btn-dark" data-add-cart="'+esc(p.id)+'">🛒 견적함에 담기</button>' : '')
       + '<a class="btn '+(cartOpts ? 'btn-line' : 'btn-dark')+'" href="'+KAKAO+'" target="_blank" rel="noopener">카카오톡으로 문의</a>'
-      + '</div>';
+      + '</div></div>';
     return out;
   }
   function openProduct(id){
