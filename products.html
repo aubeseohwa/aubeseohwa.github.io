@@ -2512,6 +2512,9 @@ br.m-br-m{display:none}
   function saveCart(items){
     try { localStorage.setItem(CART_KEY, JSON.stringify(items)); } catch(e){}
     updateCartFab(items);
+    if(window.parent && window.parent !== window){
+      try { window.parent.postMessage({ type:"aube-cart-updated" }, "*"); } catch(e){}
+    }
   }
   function updateCartFab(items){
     var list = items || loadCart();
