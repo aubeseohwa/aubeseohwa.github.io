@@ -131,6 +131,8 @@ button.drawer-group-head{width:100%;padding:0 12px 0 24px;border:0;background:tr
 .dl-tog:hover .dl-tog-ico{color:var(--ink)}
 .dl-tog .dl-chev{transition:transform .2s ease}
 .dl-tog[aria-expanded="true"] .dl-main,.drawer-link[aria-current="page"] .dl-main,.drawer-group.is-current .dl-main{font-weight:700;color:var(--ink)}
+.drawer.has-expanded .drawer-group.is-current .dl-main,.drawer.has-expanded .drawer-link[aria-current="page"] .dl-main{font-weight:400}
+.drawer.has-expanded .dl-tog[aria-expanded="true"] .dl-main{font-weight:700}
 .dl-tog[aria-expanded="true"] .dl-chev{transform:rotate(90deg);color:var(--ink)}
 .drawer-sub{display:flex;flex-direction:column;padding:2px 24px 12px 32px;gap:2px;background:#FAF8F7}
 .drawer-sub[hidden]{display:none}
@@ -758,6 +760,9 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     if(!wasOpen){
       sub.hidden = false;
       tog.setAttribute("aria-expanded", "true");
+      drawer.classList.add("has-expanded");
+    } else {
+      drawer.classList.remove("has-expanded");
     }
   });
   drawerClose.addEventListener("click", function(){ setDrawer(false); });

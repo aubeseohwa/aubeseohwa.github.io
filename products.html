@@ -131,6 +131,8 @@ button.drawer-group-head{width:100%;padding:0 12px 0 24px;border:0;background:tr
 .dl-tog:hover .dl-tog-ico{color:var(--ink)}
 .dl-tog .dl-chev{transition:transform .2s ease}
 .dl-tog[aria-expanded="true"] .dl-main,.drawer-link[aria-current="page"] .dl-main,.drawer-group.is-current .dl-main{font-weight:700;color:var(--ink)}
+.drawer.has-expanded .drawer-group.is-current .dl-main,.drawer.has-expanded .drawer-link[aria-current="page"] .dl-main{font-weight:400}
+.drawer.has-expanded .dl-tog[aria-expanded="true"] .dl-main{font-weight:700}
 .dl-tog[aria-expanded="true"] .dl-chev{transform:rotate(90deg);color:var(--ink)}
 .drawer-sub{display:flex;flex-direction:column;padding:2px 24px 12px 32px;gap:2px;background:#FAF8F7}
 .drawer-sub[hidden]{display:none}
@@ -859,6 +861,14 @@ br.m-br-m{display:none}
 .cart-fields{margin-top:14px;display:grid;grid-template-columns:1fr;gap:8px}
 @media(min-width:560px){.cart-fields{grid-template-columns:1fr 1fr}}
 .cart-input{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line-2);border-radius:10px;background:#fff;font-family:var(--ko);font-size:12.5px;color:var(--ink)}
+.cart-fields-grid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:520px){.cart-fields-grid{grid-template-columns:1fr 1fr}}
+.cart-date-status{margin-top:6px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#FAF8F7;font-size:12px;line-height:1.55;color:var(--ink)}
+.cart-date-status.is-urgent{border-color:#F0B5A6;background:#FFF4F1;color:#9A2B1B}
+.cart-agree{margin-top:12px;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#FAF8F7;display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.55;color:var(--ink)}
+.cart-agree input{margin-top:3px;flex:none;width:16px;height:16px;accent-color:#1E1B1C;cursor:pointer}
+.cart-agree label{cursor:pointer;flex:1}
+.cart-agree a{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-left:4px}
 .cart-copy-msg{margin:10px 0 0;font-size:12px;font-weight:700;color:var(--accent);text-align:center}
 @media(max-width:640px){
   dialog.modal{width:100vw;max-width:none;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
@@ -1331,7 +1341,7 @@ br.m-br-m{display:none}
     }),
     preweddingFilm({
       id:"prewedding-film-포스터", name:"포스터", badges:[],
-      img:"assets/product-01-poster.jpg?v=2", openings:[{img:"assets/opening-포스터-1.jpg?v=2",label:"포스터 디자인 · 예시 1"},{img:"assets/opening-포스터-3.jpg",label:"포스터 디자인 · 예시 2"},{img:"assets/opening-포스터-5.jpg",label:"포스터 디자인 · 예시 3"},{img:"assets/opening-포스터-4.jpg",label:"포스터 디자인 · 예시 4"},{img:"assets/opening-포스터-2.jpg",label:"포스터 디자인 · 예시 5"}],
+      img:"assets/product-01-poster.jpg?v=2", openings:[{img:"assets/opening-포스터-1.jpg?v=2",label:"포스터 디자인 · 예시 1"},{img:"assets/opening-포스터-3.jpg",label:"포스터 디자인 · 예시 2"},{img:"assets/opening-포스터-4.jpg",label:"포스터 디자인 · 예시 3"},{img:"assets/opening-포스터-2.jpg",label:"포스터 디자인 · 예시 4"},{img:"assets/opening-포스터-5.jpg",label:"포스터 디자인 · 예시 5"}],
       summary:"‘welcome’ 스탬프와 손글씨 ‘We are getting married!’ 문구로\n영화 포스터처럼 감성적인 분위기를 담은 오프닝 디자인입니다.",
       desc:"‘기본 · 베이직 · 포스터’는 오프닝 디자인만 다르고\n거의 동일한 구성·가격의 식전영상입니다.\n\n이 상품은 그중 ‘포스터’ 오프닝 디자인으로 제작됩니다."
     }),
@@ -2549,31 +2559,129 @@ br.m-br-m{display:none}
     var balance = Math.max(0, total - deposit);
     return { origTotal:origTotal, subtotal:subtotal, itemDisc:itemDisc, itemDiscs:itemDiscs, posterDisc:posterDisc, serenadeDisc:serenadeDisc, videoPosterDisc:videoPosterDisc, thankyouDisc:thankyouDisc, discount:discount, total:total, deposit:deposit, balance:balance };
   }
-  function buildOrderText(items, wishDate){
+
+  var CART_HOLIDAYS = {
+    "2026-01-01":"신정","2026-02-16":"설날 연휴","2026-02-17":"설날","2026-02-18":"설날 연휴",
+    "2026-03-01":"삼일절","2026-03-02":"대체공휴일","2026-05-05":"어린이날","2026-05-24":"부처님오신날",
+    "2026-05-25":"대체공휴일","2026-06-03":"지방선거","2026-06-06":"현충일","2026-08-15":"광복절",
+    "2026-08-17":"대체공휴일","2026-09-24":"추석 연휴","2026-09-25":"추석","2026-09-26":"추석 연휴",
+    "2026-10-03":"개천절","2026-10-05":"대체공휴일","2026-10-09":"한글날","2026-12-25":"성탄절",
+    "2027-01-01":"신정","2027-02-06":"설날 연휴","2027-02-07":"설날","2027-02-08":"설날 연휴",
+    "2027-02-09":"대체공휴일","2027-03-01":"삼일절","2027-05-05":"어린이날","2027-05-13":"부처님오신날",
+    "2027-06-06":"현충일","2027-08-15":"광복절","2027-08-16":"대체공휴일","2027-09-14":"추석 연휴",
+    "2027-09-15":"추석","2027-09-16":"추석 연휴","2027-10-03":"개천절","2027-10-04":"대체공휴일",
+    "2027-10-09":"한글날","2027-10-11":"대체공휴일","2027-12-25":"성탄절","2027-12-27":"대체공휴일"
+  };
+  var CART_URGENT_DATES = {"2027-01-12":1,"2027-01-18":1,"2027-02-05":1,"2027-03-04":1};
+  function cartYmd(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+  function cartShortKo(d){ var wd=["일","월","화","수","목","금","토"]; return String(d.getFullYear()).slice(2)+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+" ("+wd[d.getDay()]+")"; }
+  function cartIsClosed(d){ var w=d.getDay(); return w===0||w===6||w===3||Boolean(CART_HOLIDAYS[cartYmd(d)]); }
+  function cartPrevOpen(d){ var cur=new Date(d.getTime()); while(cartIsClosed(cur)) cur.setDate(cur.getDate()-1); return cur; }
+  function cartSubBiz(d,n){ var cur=new Date(d.getTime()), left=n; while(left>0){ cur.setDate(cur.getDate()-1); if(!cartIsClosed(cur)) left--; } return cur; }
+  function evalCartWishDate(yyMmDd, items){
+    var m = /^(\d{2})-(\d{2})-(\d{2})$/.exec(String(yyMmDd||"").trim());
+    if(!m) return null;
+    var y = 2000 + parseInt(m[1],10), mo = parseInt(m[2],10)-1, da = parseInt(m[3],10);
+    var d = new Date(y, mo, da);
+    if(d.getFullYear()!==y || d.getMonth()!==mo || d.getDate()!==da) return { invalid:true };
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var key = cartYmd(d);
+    var hasFilm = items.some(function(it){ return it.id.indexOf("prewedding-film-")===0 || it.id==="premium-film"; });
+    var hasShort = items.some(function(it){ return it.id==="cheering-video" || it.id==="video-poster"; });
+    var hasVideoPoster = items.some(function(it){ return it.id==="video-poster"; });
+    var bookedOut = Boolean(CART_URGENT_DATES[key]) || (key >= "2027-01-06" && key <= "2027-01-18");
+    var filmDead = null, shortDead = null, urgent = false;
+    if(hasFilm){
+      var raw2w = new Date(d.getTime()); raw2w.setDate(raw2w.getDate()-14);
+      filmDead = cartPrevOpen(raw2w);
+      if(bookedOut || filmDead < today) urgent = true;
+    }
+    if(hasShort){
+      shortDead = cartSubBiz(d, 5);
+      if(hasVideoPoster && (bookedOut || shortDead < today)) urgent = true;
+    }
+    return { date:d, closed:cartIsClosed(d), urgent:urgent, bookedOut:bookedOut, filmDead:filmDead, shortDead:shortDead, hasFilm:hasFilm, hasShort:hasShort };
+  }
+
+  function cleanOptForOrder(lbl){
+    return String(lbl||"").replace(/\s*\(1920×1080\)/g, "");
+  }
+  function buildOrderText(items, info){
     var t = calcCartTotals(items);
-    var lines = ["[오브서화 주문서]"];
-    if(wishDate) lines.push("• 1차 편집본 수령 희망일: " + wishDate);
-    lines.push("• 선택 상품 (" + items.length + "건):");
+    var ev = evalCartWishDate(info.wishDate, items);
+    var lines = [];
+    if(ev && ev.urgent) lines.push("⚡ [긴급 제작 문의 · 일정 확인 필요]");
+    lines.push("[주문서]");
+    if(info.name) lines.push("성함 : " + info.name);
+    if(info.phone) lines.push("연락처 : " + info.phone);
+    if(info.wedDate) lines.push("예식일 : " + info.wedDate);
+    if(info.wishDate) lines.push("1차 수령 희망일 : " + info.wishDate);
+    if(ev && !ev.invalid){
+      if(ev.filmDead && ev.shortDead){
+        lines.push("자료 마감(식전) : " + cartShortKo(ev.filmDead) + " 오전 9시");
+        lines.push("자료 마감(축가/포스터) : " + cartShortKo(ev.shortDead) + " 오전 9시");
+      } else if(ev.filmDead){
+        lines.push("자료 전달 마감 : " + cartShortKo(ev.filmDead) + " 오전 9시");
+      } else if(ev.shortDead){
+        lines.push("자료 전달 마감 : " + cartShortKo(ev.shortDead) + " 오전 9시");
+      }
+    }
+    lines.push("");
+    lines.push("■ 선택 상품 (" + items.length + "건)");
     items.forEach(function(it, idx){
       var p = Number(it.price || 0);
       var op = Number(it.origPrice || p);
-      var priceStr = op > p ? ("정가 " + op.toLocaleString("ko-KR") + "원 → " + p.toLocaleString("ko-KR") + "원") : (p.toLocaleString("ko-KR") + "원");
-      lines.push("  " + (idx + 1) + ". " + it.name + " (" + it.optLabel + ") — " + priceStr);
+      lines.push((idx + 1) + ". " + it.name + " | " + p.toLocaleString("ko-KR") + "원");
+      if(op > p) lines.push("   - 정가 " + op.toLocaleString("ko-KR") + "원");
+      lines.push("   - " + cleanOptForOrder(it.optLabel).replace(/ · /g, " / "));
     });
-    lines.push("• 상품 정가 합계: " + t.origTotal.toLocaleString("ko-KR") + "원");
     if(t.discount > 0){
-      lines.push("• 총 할인 혜택: -" + t.discount.toLocaleString("ko-KR") + "원");
+      lines.push("");
+      lines.push("■ 할인 내역 (-" + t.discount.toLocaleString("ko-KR") + "원)");
       t.itemDiscs.forEach(function(d){
-        lines.push("  - " + d.name + " 출시 기념 할인: -" + d.amount.toLocaleString("ko-KR") + "원");
+        lines.push("- " + d.name + " 출시 기념 할인 : -" + d.amount.toLocaleString("ko-KR") + "원");
       });
-      if(t.posterDisc > 0) lines.push("  - 식전영상 + 웨딩 포스터 함께 제작 할인: -" + t.posterDisc.toLocaleString("ko-KR") + "원");
-      if(t.serenadeDisc > 0) lines.push("  - 식전영상 + 축가영상 함께 제작 할인: -" + t.serenadeDisc.toLocaleString("ko-KR") + "원");
-      if(t.videoPosterDisc > 0) lines.push("  - 식전영상 + 영상 포스터 함께 제작 할인: -" + t.videoPosterDisc.toLocaleString("ko-KR") + "원");
-      if(t.thankyouDisc > 0) lines.push("  - 식전영상 + 땡큐 카드 함께 제작 할인: -" + t.thankyouDisc.toLocaleString("ko-KR") + "원");
+      if(t.posterDisc > 0) lines.push("- 식전+웨딩포스터 함께 제작 : -" + t.posterDisc.toLocaleString("ko-KR") + "원");
+      if(t.serenadeDisc > 0) lines.push("- 식전+축가 함께 제작 : -" + t.serenadeDisc.toLocaleString("ko-KR") + "원");
+      if(t.videoPosterDisc > 0) lines.push("- 식전+영상포스터 함께 제작 : -" + t.videoPosterDisc.toLocaleString("ko-KR") + "원");
+      if(t.thankyouDisc > 0) lines.push("- 식전+땡큐카드 함께 제작 : -" + t.thankyouDisc.toLocaleString("ko-KR") + "원");
     }
-    lines.push("• 총 예상 금액: " + t.total.toLocaleString("ko-KR") + "원");
-    lines.push("• 예약금 합계: " + t.deposit.toLocaleString("ko-KR") + "원 / 잔금 (작업 마무리 후 최종본 수령 전): " + t.balance.toLocaleString("ko-KR") + "원");
+    lines.push("");
+    lines.push("■ 금액 안내");
+    lines.push("- 정가 합계 : " + t.origTotal.toLocaleString("ko-KR") + "원");
+    if(t.discount > 0) lines.push("- 총 할인 : -" + t.discount.toLocaleString("ko-KR") + "원");
+    lines.push("- 최종 금액 : " + t.total.toLocaleString("ko-KR") + "원");
+    lines.push("  (예약금 " + t.deposit.toLocaleString("ko-KR") + "원 / 잔금 " + t.balance.toLocaleString("ko-KR") + "원)");
+    lines.push("");
+    lines.push("■ 유의사항 동의 : 확인 및 동의함 ✓");
     return lines.join("\n");
+  }
+  function updateCartDateStatus(){
+    var el = document.getElementById("cartDateStatus");
+    var inp = document.getElementById("cartDateInput");
+    if(!el || !inp) return;
+    var v = inp.value.trim();
+    if(v.replace(/\D/g,"").length !== 6){ el.hidden = true; el.className = "cart-date-status"; return; }
+    var ev = evalCartWishDate(v, loadCart());
+    if(!ev || ev.invalid){
+      el.hidden = false; el.className = "cart-date-status is-urgent";
+      el.innerHTML = "⚠️ 올바른 날짜(예: 270215)를 입력해 주세요.";
+      return;
+    }
+    var parts = [];
+    if(ev.urgent){
+      parts.push("<b>⚡ 긴급 제작 대상 일정이에요</b><br>진행 가능 여부를 카카오톡 채널로 먼저 문의해 주세요.");
+    }
+    if(ev.closed){
+      parts.push("선택하신 날짜는 휴무일(수·주말·공휴일)입니다.");
+    }
+    if(ev.filmDead) parts.push("• 식전영상 자료 마감: <b>" + cartShortKo(ev.filmDead) + " 오전 9시</b>");
+    if(ev.shortDead) parts.push("• 축가/영상포스터 자료 마감: <b>" + cartShortKo(ev.shortDead) + " 오전 9시</b>");
+    if(!parts.length){ el.hidden = true; return; }
+    el.className = "cart-date-status" + (ev.urgent ? " is-urgent" : "");
+    el.innerHTML = parts.join("<br>");
+    el.hidden = false;
   }
   function renderCartModal(){
     var items = loadCart();
@@ -2626,7 +2734,7 @@ br.m-br-m{display:none}
         + '</div>';
     }).join('');
     cartContent.innerHTML = '<h3 class="cart-title" id="cartTitle">🛒 견적함</h3>'
-      + '<p class="cart-sub">선택하신 상품의 예상 금액과 예약금을 한 번에 확인하고, 주문서를 복사해 카카오톡 채널로 보내주세요.</p>'
+      + '<p class="cart-sub">선택하신 상품의 예상 금액과 예약금을 확인하고, 아래 주문 정보를 입력해 주문서를 복사해 주세요.</p>'
       + '<div class="cart-items">'+rows+'</div>'
       + '<div class="cart-summary">'
       + '<div class="cart-sum-row"><span>상품 정가 합계</span><span>'+t.origTotal.toLocaleString('ko-KR')+'원</span></div>'
@@ -2641,7 +2749,19 @@ br.m-br-m{display:none}
       + '<div class="cart-sum-row is-total"><span>총 예상 금액</span><span>'+t.total.toLocaleString('ko-KR')+'원</span></div>'
       + '</div>'
       + '<div class="cart-fields">'
-      + '<input type="text" class="cart-input" id="cartDateInput" inputmode="numeric" maxlength="8" placeholder="1차 수령 희망일 (필수 · 6자리 예: 270215)" required>'
+      + '<div class="cart-fields-grid">'
+      + '<input type="text" class="cart-input" id="cartNameInput" placeholder="성함 (필수)" required>'
+      + '<input type="tel" class="cart-input" id="cartPhoneInput" inputmode="numeric" maxlength="13" placeholder="연락처 (필수 · 숫자만)" required>'
+      + '</div>'
+      + '<div class="cart-fields-grid">'
+      + '<input type="text" class="cart-input" id="cartWedDateInput" inputmode="numeric" maxlength="8" placeholder="예식일 (필수 · 6자리 예: 270515)" required>'
+      + '<input type="text" class="cart-input" id="cartDateInput" inputmode="numeric" maxlength="8" placeholder="1차 수령 희망일 (필수 · 예: 270215)" required>'
+      + '</div>'
+      + '<div class="cart-date-status" id="cartDateStatus" hidden></div>'
+      + '</div>'
+      + '<div class="cart-agree">'
+      + '<input type="checkbox" id="cartAgreeCheck">'
+      + '<label for="cartAgreeCheck">주문 전 유의사항(작업 범위·수정·환불 규정)을 모두 확인했으며 이에 동의합니다.<a href="notice.html" target="_blank" rel="noopener">유의사항 보기</a></label>'
       + '</div>'
       + '<div class="m-links">'
       + '<button type="button" class="btn btn-dark" id="cartCopyBtn">📋 주문서 복사하기</button>'
@@ -2701,12 +2821,18 @@ br.m-br-m{display:none}
   if(cartFab) cartFab.addEventListener("click", openCartModal);
   if(modalCartFab) modalCartFab.addEventListener("click", openCartModal);
   if(cartModal) cartModal.addEventListener("input", function(e){
-    if(e.target && e.target.id === "cartDateInput"){
+    if(e.target && (e.target.id === "cartDateInput" || e.target.id === "cartWedDateInput")){
       var digits = e.target.value.replace(/\D/g, "").slice(0, 6);
       var formatted = digits;
       if(digits.length > 4){ formatted = digits.slice(0,2) + "-" + digits.slice(2,4) + "-" + digits.slice(4); }
       else if(digits.length > 2){ formatted = digits.slice(0,2) + "-" + digits.slice(2); }
       e.target.value = formatted;
+      if(e.target.id === "cartDateInput") updateCartDateStatus();
+    } else if(e.target && e.target.id === "cartPhoneInput"){
+      var pd = e.target.value.replace(/\D/g, "").slice(0, 11);
+      if(pd.length > 7) e.target.value = pd.slice(0,3)+"-"+pd.slice(3,7)+"-"+pd.slice(7);
+      else if(pd.length > 3) e.target.value = pd.slice(0,3)+"-"+pd.slice(3);
+      else e.target.value = pd;
     }
   });
   if(cartModal) cartModal.addEventListener("change", function(e){
@@ -2771,15 +2897,22 @@ br.m-br-m{display:none}
       return;
     }
     if(e.target && e.target.id === "cartCopyBtn"){
+      var nameEl = document.getElementById("cartNameInput");
+      var phoneEl = document.getElementById("cartPhoneInput");
+      var wedEl = document.getElementById("cartWedDateInput");
       var dateEl = document.getElementById("cartDateInput");
-      var wdate = (dateEl || {}).value || "";
+      var agreeEl = document.getElementById("cartAgreeCheck");
       var msgEl = document.getElementById("cartCopyMsg");
-      if(wdate.replace(/\D/g, "").length !== 6){
-        if(msgEl){ msgEl.textContent = "⚠️ 1차 수령 희망일 숫자 6자리(예: 270215)를 입력해 주세요."; msgEl.hidden = false; }
-        if(dateEl){ dateEl.focus(); }
-        return;
-      }
-      var txt = buildOrderText(loadCart(), wdate.trim());
+      var cname = ((nameEl||{}).value||"").trim();
+      var cphone = ((phoneEl||{}).value||"").trim();
+      var cwed = ((wedEl||{}).value||"").trim();
+      var wdate = ((dateEl||{}).value||"").trim();
+      if(!cname){ if(msgEl){ msgEl.textContent = "⚠️ 성함을 입력해 주세요."; msgEl.hidden = false; } if(nameEl) nameEl.focus(); return; }
+      if(cphone.replace(/\D/g,"").length < 9){ if(msgEl){ msgEl.textContent = "⚠️ 연락처를 정확히 입력해 주세요."; msgEl.hidden = false; } if(phoneEl) phoneEl.focus(); return; }
+      if(cwed.replace(/\D/g,"").length !== 6){ if(msgEl){ msgEl.textContent = "⚠️ 예식일 숫자 6자리(예: 270515)를 입력해 주세요."; msgEl.hidden = false; } if(wedEl) wedEl.focus(); return; }
+      if(wdate.replace(/\D/g,"").length !== 6){ if(msgEl){ msgEl.textContent = "⚠️ 1차 수령 희망일 숫자 6자리(예: 270215)를 입력해 주세요."; msgEl.hidden = false; } if(dateEl) dateEl.focus(); return; }
+      if(!agreeEl || !agreeEl.checked){ if(msgEl){ msgEl.textContent = "⚠️ 주문 전 유의사항 확인 및 동의에 체크해 주세요."; msgEl.hidden = false; } if(agreeEl) agreeEl.focus(); return; }
+      var txt = buildOrderText(loadCart(), { name:cname, phone:cphone, wedDate:cwed, wishDate:wdate });
       if(navigator.clipboard && navigator.clipboard.writeText){
         navigator.clipboard.writeText(txt).then(function(){
           if(msgEl){ msgEl.textContent = "✓ 주문서가 복사되었어요! 카카오톡 채널에 붙여넣어 보내주세요."; msgEl.hidden = false; }
@@ -2848,6 +2981,9 @@ br.m-br-m{display:none}
     if(!wasOpen){
       sub.hidden = false;
       tog.setAttribute("aria-expanded", "true");
+      drawer.classList.add("has-expanded");
+    } else {
+      drawer.classList.remove("has-expanded");
     }
   });
   drawerClose.addEventListener("click", function(){ setDrawer(false); });
