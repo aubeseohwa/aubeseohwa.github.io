@@ -503,17 +503,44 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
   function openHomeModal(id){
     var frame = getFrame();
     if(!frame){ location.href = "products.html?product=" + encodeURIComponent(id); return; }
-    frame.src = "products.html?product=" + encodeURIComponent(id) + "&embed=1";
+    var targetUrl = "products.html?product=" + encodeURIComponent(id) + "&embed=1";
+    try {
+      if(frame.contentWindow && frame.contentWindow.location){
+        frame.contentWindow.location.replace(targetUrl);
+      } else {
+        frame.src = targetUrl;
+      }
+    } catch(e){
+      frame.src = targetUrl;
+    }
     frame.hidden = false;
     document.documentElement.style.overflow = "hidden";
+    if(!(history.state && history.state.aubeHomeModal === id)){
+      try { history.pushState({ aubeHomeModal: id }, "", "#product-" + encodeURIComponent(id)); } catch(e){}
+    }
   }
-  function closeHomeModal(){
+  function closeHomeModal(fromPop){
     var frame = getFrame();
     if(!frame || frame.hidden) return;
     frame.hidden = true;
-    frame.src = "about:blank";
+    try {
+      if(frame.contentWindow && frame.contentWindow.location){
+        frame.contentWindow.location.replace("about:blank");
+      } else {
+        frame.src = "about:blank";
+      }
+    } catch(e){
+      frame.src = "about:blank";
+    }
     document.documentElement.style.overflow = "";
+    if(!fromPop && history.state && history.state.aubeHomeModal){
+      try { history.back(); } catch(e){}
+    }
   }
+  window.addEventListener("popstate", function(){
+    var frame = getFrame();
+    if(frame && !frame.hidden){ closeHomeModal(true); }
+  });
   document.addEventListener("click", function(e){
     if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     var card = e.target.closest ? e.target.closest(".np-card[href*='product=']") : null;

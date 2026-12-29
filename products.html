@@ -812,7 +812,10 @@ br.m-br-m{display:none}
 .m-opt-btn{padding:6px 11px 5px;border:1px solid var(--line-2);border-radius:999px;background:#fff;font-family:var(--ko);font-size:11.5px;line-height:1.45;color:var(--ink-2);transition:all .18s ease}
 .m-opt-btn:hover{border-color:var(--ink);color:var(--ink)}
 .m-opt-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.m-select{width:100%;appearance:none;-webkit-appearance:none;padding:10px 34px 10px 12px;border:1px solid var(--line-2);border-radius:10px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%231E1D1B' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center;font-family:var(--ko);font-size:12.5px;line-height:1.45;color:var(--ink);cursor:pointer;transition:border-color .18s ease}
+.m-select:focus{outline:none;border-color:var(--ink)}
 .cart-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:40;display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;background:var(--ink);color:#fff;font-family:var(--ko);font-weight:700;font-size:13px;box-shadow:0 16px 36px -12px rgba(30,29,27,.45);transition:transform .2s ease,background .2s ease}
+.cart-fab.is-in-modal{z-index:60}
 .cart-fab:hover{transform:translateY(-2px);background:#34322F}
 .cart-fab[hidden]{display:none}
 .cart-fab-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font-size:11px;font-weight:700}
@@ -1013,6 +1016,10 @@ br.m-br-m{display:none}
     <button class="modal-close" type="button" aria-label="닫기" data-close>×</button>
     <div id="modalContent"></div>
   </div>
+  <button type="button" class="cart-fab is-in-modal" id="modalCartFab" hidden>
+    <span>🛒 견적함</span>
+    <span class="cart-fab-count" id="modalCartFabCount">0</span>
+  </button>
 </dialog>
 
 <!-- ══════════ CART / ESTIMATE MODAL & FAB ══════════ -->
@@ -2123,18 +2130,20 @@ br.m-br-m{display:none}
     var out = '';
     if(cartOpts && cartOpts.length > 1){
       var optTitle = (p.id.indexOf("prewedding-film-") === 0 || p.id === "premium-film") ? "제작 레벨 선택" : "견적함 옵션 선택";
-      out += '<div class="m-opt-wrap" data-cart-opts><p class="m-opt-label">'+optTitle+'</p><div class="m-opt-list">'
+      out += '<div class="m-opt-wrap" data-cart-opts><p class="m-opt-label">'+optTitle+'</p>'
+        + '<select class="m-select" data-cart-select aria-label="'+optTitle+'">'
         + cartOpts.map(function(o, idx){
-            return '<button type="button" class="m-opt-btn" data-opt-idx="'+idx+'" aria-pressed="'+(idx===0?'true':'false')+'">'+esc(o.label)+' · '+o.price.toLocaleString('ko-KR')+'원</button>';
+            return '<option value="'+idx+'">'+esc(o.label)+' · '+o.price.toLocaleString('ko-KR')+'원</option>';
           }).join('')
-        + '</div></div>';
+        + '</select></div>';
     }
     if(cartOpts && hasResOption(p.id)){
-      out += '<div class="m-opt-wrap" data-res-opts><p class="m-opt-label">영상 해상도 선택</p><div class="m-opt-list">'
+      out += '<div class="m-opt-wrap" data-res-opts><p class="m-opt-label">영상 해상도 선택</p>'
+        + '<select class="m-select" data-res-select aria-label="영상 해상도 선택">'
         + RES_OPTIONS.map(function(r, idx){
-            return '<button type="button" class="m-opt-btn" data-res-idx="'+idx+'" aria-pressed="'+(idx===0?'true':'false')+'">'+esc(r.label)+'</button>';
+            return '<option value="'+idx+'">'+esc(r.label)+'</option>';
           }).join('')
-        + '</div></div>';
+        + '</select></div>';
     }
     out += '<div class="m-links">'
       + (cartOpts ? '<button type="button" class="btn btn-dark" data-add-cart="'+esc(p.id)+'">🛒 견적함에 담기</button>' : '')
@@ -2270,6 +2279,9 @@ br.m-br-m{display:none}
     if(typeof modal.showModal === "function"){ modal.showModal(); }
     else { modal.setAttribute("open",""); }
     document.documentElement.style.overflow = "hidden";
+    if(!document.documentElement.classList.contains("is-embed") && !(history.state && history.state.aubeModal === id)){
+      try { history.pushState({ aubeModal: id }, "", "?product=" + encodeURIComponent(id)); } catch(e){}
+    }
   }
   function initModalDeadlineCalendar(root){
     var box = root.querySelector("[data-deadline-calc]");
@@ -2372,15 +2384,24 @@ br.m-br-m{display:none}
   function pauseModalVideos(){
     modalContent.querySelectorAll("video").forEach(function(v){ try { v.pause(); } catch(e){} });
   }
-  function closeModal(){
+  function closeModal(fromPop){
     pauseModalVideos();
     if(typeof modal.close === "function" && modal.open){ modal.close(); }
     else { modal.removeAttribute("open"); }
     document.documentElement.style.overflow = "";
     if(document.documentElement.classList.contains("is-embed") && window.parent !== window){
       try { window.parent.postMessage({type:"aube-close-modal"}, "*"); } catch(e){}
+      return;
+    }
+    if(!fromPop && history.state && history.state.aubeModal){
+      try { history.back(); } catch(e){}
     }
   }
+  window.addEventListener("popstate", function(){
+    if(document.documentElement.classList.contains("is-embed")) return;
+    var isOpenModal = (typeof modal.open === "boolean" && modal.open) || modal.hasAttribute("open");
+    if(isOpenModal){ closeModal(true); }
+  });
   grid.addEventListener("click", function(e){
     var card = e.target.closest(".p-card[data-id]");
     if(card) openProduct(card.getAttribute("data-id"));
@@ -2409,6 +2430,8 @@ br.m-br-m{display:none}
   var CART_KEY = "aube_estimate_cart_v1";
   var cartFab = document.getElementById("cartFab");
   var cartFabCount = document.getElementById("cartFabCount");
+  var modalCartFab = document.getElementById("modalCartFab");
+  var modalCartFabCount = document.getElementById("modalCartFabCount");
   var cartModal = document.getElementById("cartModal");
   var cartContent = document.getElementById("cartContent");
 
@@ -2424,6 +2447,8 @@ br.m-br-m{display:none}
     var list = items || loadCart();
     if(cartFabCount) cartFabCount.textContent = String(list.length);
     if(cartFab) cartFab.hidden = list.length === 0;
+    if(modalCartFabCount) modalCartFabCount.textContent = String(list.length);
+    if(modalCartFab) modalCartFab.hidden = list.length === 0;
   }
   function calcCartTotals(items){
     var origTotal = 0, subtotal = 0, deposit = 0, hasFilm = false, hasPoster = false, hasSerenade = false, hasVideoPoster = false, hasThankyou = false;
@@ -2531,37 +2556,30 @@ br.m-br-m{display:none}
     else { cartModal.removeAttribute("open"); }
   }
 
+  modal.addEventListener("change", function(e){
+    var sel = e.target;
+    if(!sel || !modalContent.contains(sel)) return;
+    if(sel.hasAttribute("data-cart-select")){
+      modalContent.querySelectorAll("select[data-cart-select]").forEach(function(s){ s.value = sel.value; });
+    } else if(sel.hasAttribute("data-res-select")){
+      modalContent.querySelectorAll("select[data-res-select]").forEach(function(s){ s.value = sel.value; });
+    }
+  });
   modal.addEventListener("click", function(e){
-    var optBtn = e.target.closest ? e.target.closest("button[data-opt-idx]") : null;
-    if(optBtn && modalContent.contains(optBtn)){
-      var chosenIdx = optBtn.getAttribute("data-opt-idx");
-      modalContent.querySelectorAll("[data-cart-opts] button[data-opt-idx]").forEach(function(b){
-        b.setAttribute("aria-pressed", b.getAttribute("data-opt-idx") === chosenIdx ? "true" : "false");
-      });
-      return;
-    }
-    var resBtn = e.target.closest ? e.target.closest("button[data-res-idx]") : null;
-    if(resBtn && modalContent.contains(resBtn)){
-      var rIdx = resBtn.getAttribute("data-res-idx");
-      modalContent.querySelectorAll("[data-res-opts] button[data-res-idx]").forEach(function(b){
-        b.setAttribute("aria-pressed", b.getAttribute("data-res-idx") === rIdx ? "true" : "false");
-      });
-      return;
-    }
     var addBtn = e.target.closest ? e.target.closest("button[data-add-cart]") : null;
     if(addBtn && modalContent.contains(addBtn)){
       var pid = addBtn.getAttribute("data-add-cart");
       var prod = PRODUCTS.filter(function(x){ return x.id === pid; })[0];
       var opts = CART_OPTIONS[pid] || [];
       if(!prod || !opts.length) return;
-      var activeOpt = modalContent.querySelector("[data-cart-opts] button[aria-pressed='true']");
-      var idx = activeOpt ? parseInt(activeOpt.getAttribute("data-opt-idx"), 10) : 0;
+      var cartSel = modalContent.querySelector("select[data-cart-select]");
+      var idx = cartSel ? parseInt(cartSel.value, 10) : 0;
       var chosen = opts[idx] || opts[0];
       var optLabel = chosen.label;
       var addFee = 0;
       if(hasResOption(pid)){
-        var activeRes = modalContent.querySelector("[data-res-opts] button[aria-pressed='true']");
-        var rIdx = activeRes ? parseInt(activeRes.getAttribute("data-res-idx"), 10) : 0;
+        var resSel = modalContent.querySelector("select[data-res-select]");
+        var rIdx = resSel ? parseInt(resSel.value, 10) : 0;
         var resChosen = RES_OPTIONS[rIdx] || RES_OPTIONS[0];
         optLabel += " · " + resChosen.label;
         addFee = resChosen.add || 0;
@@ -2575,6 +2593,7 @@ br.m-br-m{display:none}
   });
 
   if(cartFab) cartFab.addEventListener("click", openCartModal);
+  if(modalCartFab) modalCartFab.addEventListener("click", openCartModal);
   if(cartModal) cartModal.addEventListener("click", function(e){
     if(e.target === cartModal || e.target.closest("[data-cart-close]")){ closeCartModal(); return; }
     var del = e.target.closest ? e.target.closest("button[data-cart-del]") : null;
