@@ -985,7 +985,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
   function reviewCardHTML(r){
     var sp = splitReviewHighlight(r.text);
     return '<article class="review"><div class="review-quote" aria-hidden="true">“</div>'
-      + (sp.hl ? '<p class="review-hl">“'+esc(sp.hl)+'”</p>' : '')
+      + (sp.hl ? '<p class="review-hl">'+esc(sp.hl)+'</p>' : '')
       + (sp.rest ? '<p class="review-text">'+esc(sp.rest)+'</p>' : '')
       + '<div class="review-meta"><cite class="review-name">'+esc(r.name)+'</cite><span class="review-date">'+esc(r.date)+'</span>'
       + '<span class="review-tags">'+r.tags.map(function(t){ return '<span class="tag-chip '+(TAG_TONES[t]||"tone-pink")+'">'+esc(t)+'</span>'; }).join("")+'</span>'
