@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>예쁜 작업물을 위한 가이드라인 — 오브서화</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#FFFFFF;--ink:#1E1B1C;--ink-2:#3E393B;--sub:#7B7376;--line:#ECE6E8;--soft:#FAF7F8;
+  --pink:#B86B7E;--pink-soft:#FCF5F7;--pink-line:#F2CFD6;--red:#B4322B;
+  --ko:"Noto Serif KR",serif;--en:"Cormorant Garamond",serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--white);color:var(--ink);font-family:var(--ko);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:38px 20px 72px}
+.brand{text-align:center;margin-bottom:28px}
+.brand-en{font-family:var(--en);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--sub)}
+.brand-ko{margin:6px 0 0;font-size:24px;font-weight:700;letter-spacing:.04em}
+.brand-sub{margin:8px 0 0;font-size:13px;color:var(--sub);line-height:1.7}
+
+.lock-card{max-width:400px;margin:28px auto 0;border:1px solid var(--line);border-radius:18px;padding:26px 22px;text-align:center;background:#fff}
+.lock-title{margin:0 0 8px;font-size:16px;font-weight:700}
+.lock-desc{margin:0 0 18px;font-size:12.5px;color:var(--sub);line-height:1.7}
+.inp{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-family:var(--ko);font-size:15px;color:var(--ink);text-align:center;letter-spacing:.25em;background:#fff}
+.inp:focus{outline:none;border-color:var(--pink)}
+.btn{width:100%;margin-top:12px;padding:13px 16px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-family:var(--ko);font-size:13.5px;font-weight:700;cursor:pointer}
+.btn-sm{display:inline-flex;align-items:center;justify-content:center;padding:5px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;font-family:var(--ko);font-size:11.5px;font-weight:600;color:var(--ink);cursor:pointer}
+.err{margin-top:10px;font-size:12px;color:var(--red);min-height:18px}
+
+.sec-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
+.sec-pill{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--ink-2);text-decoration:none;background:#fff}
+.sec-pill:hover{border-color:var(--pink);color:var(--pink)}
+
+.card{border:1px solid var(--line);border-radius:18px;padding:22px 20px;background:#fff;margin-bottom:16px}
+.card-tag{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--pink-soft);border:1px solid var(--pink-line);color:var(--pink);font-family:var(--en);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}
+.card-title{margin:0 0 12px;font-size:16.5px;font-weight:700;color:var(--ink)}
+.callout{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.85;color:var(--ink-2)}
+.callout.pink{background:var(--pink-soft);border-color:var(--pink-line)}
+.callout b{color:var(--ink)}
+.em-red{color:var(--red);font-weight:700}
+
+ul.g-list{margin:10px 0 0;padding-left:18px;font-size:13px;line-height:1.9;color:var(--ink-2)}
+ul.g-list li+li{margin-top:4px}
+
+.method-box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px}
+.method-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:700;margin-bottom:6px}
+
+details.acc{border-top:1px solid var(--line)}
+details.acc:last-child{border-bottom:1px solid var(--line)}
+details.acc summary{cursor:pointer;list-style:none;padding:14px 4px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";font-family:var(--en);font-size:20px;color:var(--sub)}
+details.acc[open] summary::after{content:"–"}
+.acc-body{padding:0 4px 16px;font-size:13px;line-height:1.85;color:var(--ink-2)}
+
+.foot{margin-top:34px;text-align:center;font-family:var(--en);font-size:11px;letter-spacing:.16em;color:var(--sub)}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="brand">
+    <div class="brand-en">AUBE SEOHWA · 2027 VER.</div>
+    <h1 class="brand-ko">예쁜 작업물을 위한 가이드라인</h1>
+    <p class="brand-sub">예약 확정 고객님 전용 안내 페이지입니다.</p>
+  </div>
+
+  <div id="lockWrap" class="lock-card">
+    <h2 class="lock-title">🔒 입장 코드 입력</h2>
+    <p class="lock-desc">카카오톡으로 안내받으신<br>입장 코드를 입력해 주세요.</p>
+    <input class="inp" id="codeInp" type="password" inputmode="numeric" maxlength="8" placeholder="••••">
+    <button class="btn" id="unlockBtn">가이드라인 열기</button>
+    <div class="err" id="lockErr"></div>
+  </div>
+
+  <div id="guideWrap" style="display:none;">
+    <nav class="sec-nav">
+      <a class="sec-pill" href="#sec-notice">공지 · 상담</a>
+      <a class="sec-pill" href="#sec-send">파일 전달 방법</a>
+      <a class="sec-pill" href="#sec-products">제품별 가이드</a>
+      <a class="sec-pill" href="#sec-revision">수정 유의사항</a>
+    </nav>
+
+    <section class="card" id="sec-notice">
+      <span class="card-tag">Notice</span>
+      <h2 class="card-title">1. 상담 및 운영 안내</h2>
+      <div class="callout">
+        안녕하세요, <b>오브서화</b>입니다 ◡̎<br>
+        저를 믿고 소중한 영상 및 제품 제작을 맡겨 주셔서 진심으로 감사드립니다.<br><br>
+        • <b>상담 가능 시간</b> : 평일 12:00 – 16:00<br>
+        • <b>정기 휴무일</b> : <span class="em-red">매주 수요일 · 주말 · 공휴일 OFF</span> (상담 및 제작 휴무)<br>
+        • 파일 전달 기한이 휴무일과 겹치는 경우, 직전 평일 상담 시간에 미리 연락 주시면 원활하게 진행할 수 있어요.
+      </div>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn-sm" href="https://aubeseohwa.github.io/faq.html" target="_blank" rel="noopener">자주 묻는 질문 (FAQ)</a>
+        <a class="btn-sm" href="http://pf.kakao.com/_LxoGxiG" target="_blank" rel="noopener">카카오톡 채널 문의</a>
+      </div>
+    </section>
+
+    <section class="card" id="sec-send">
+      <span class="card-tag">Delivery</span>
+      <h2 class="card-title">2. 파일 정리 및 전달 방법</h2>
+      <div class="callout pink">
+        <b>필수 정리 규칙</b><br>
+        • <b>파일(폴더) 제목</b> : <code>1차 편집본 수령 날짜 _ 신랑신부님 성함</code><br>
+        • <b>압축 필수</b> : 화질 저하 방지를 위해 꼭 압축(.zip)하여 보내주세요.<br>
+        • <b>확인 연락 필수</b> : 메일/링크 전달 후 카카오톡으로 꼭 확인 연락 주세요!
+      </div>
+
+      <div class="method-box">
+        <div class="method-head">
+          <span>① 이메일 : aubeseohwa@naver.com</span>
+          <button type="button" class="btn-sm" id="copyMailBtn">메일 주소 복사</button>
+        </div>
+        <div style="font-size:12.5px;color:var(--sub);line-height:1.75;">
+          • 용량이 크면 메일 오류가 날 수 있어, 대용량은 아래 드라이브/마이박스를 이용해 주세요.
+        </div>
+      </div>
+
+      <div class="method-box">
+        <div class="method-head"><span>② Google Drive · 네이버 MYBOX</span></div>
+        <div style="font-size:12.5px;color:var(--sub);line-height:1.75;">
+          • 폴더를 올린 뒤 공유 설정을 <b>‘링크가 있는 모든 사용자(보기 가능)’</b>로 맞춰 카카오톡으로 링크를 보내주세요.
+        </div>
+      </div>
+
+      <ul class="g-list">
+        <li><b>식전영상 폴더 분류(필수)</b> : 하나의 폴더 안에 <code>연애 / 프로포즈 / 야외스냅 / 스튜디오 웨딩</code>으로 분류해 주세요.</li>
+        <li><span class="em-red">비슷한 사진끼리 파일명 지정(필수)</span> : <code>1-1 / 1-2 / 1-3</code>, <code>2-1 / 2-2</code>처럼 소량 단위로 묶어 주세요. (<code>1-1…1-31</code>처럼 너무 크게 묶거나 폴더명만 정리하시면 다시 정리 요청드릴 수 있어요.)</li>
+        <li>가사 해석본(PDF), 음원 파일, 요청사항 정리(PDF) 등 함께 전달하실 자료도 같은 폴더에 넣어 주세요.</li>
+      </ul>
+    </section>
+
+    <section class="card" id="sec-products">
+      <span class="card-tag">Products</span>
+      <h2 class="card-title">3. 제품별 가이드라인</h2>
+
+      <details class="acc" open>
+        <summary>🎬 식전영상 (MP4)</summary>
+        <div class="acc-body">
+          <ul class="g-list">
+            <li><b>자료 수량</b> : 최소 80장 – 최대 150장 (사진·동영상 포함)</li>
+            <li><b>자료 컨디션</b> : JPG / PNG / MP4 권장, 해상도 <b>300×300 이상</b>, 가로·세로 5,000px 이상 초고화질은 축소 권장, 동영상 <b>HDR 제거</b> 필수</li>
+            <li><b>중복·선택</b> : 밝기/필터만 다른 사진은 한 장만 골라 주세요. 보내주신 원본/엽사는 사용 동의하신 것으로 간주됩니다.</li>
+            <li><b>음원 기준</b> : 기본 <b>1곡 · 3분 30초 이하</b> 기준입니다. 초과 시 1절→2절 하이라이트 연결 편집(<b>+10,000원</b>) 또는 풀버전/2곡 연결(사전 별도 문의)로 진행됩니다.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>🎤 축가영상 Serenade (MP4)</summary>
+        <div class="acc-body">
+          <ul class="g-list">
+            <li><b>자료 정리</b> : 사용하실 가사·싱크용 음원 파일과 사진·영상 자료를 함께 보내주세요.</li>
+            <li><b>자료 컨디션</b> : JPG / PNG / MP4 권장, 해상도 300×300 이상, 동영상 HDR 제거</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>🎞️ 영상 포스터 (MP4)</summary>
+        <div class="acc-body">
+          <ul class="g-list">
+            <li><b>자료 수량</b> : 최소 1장 이상 (이미지·음원 개수 추가 시 추가 비용 발생)</li>
+            <li><b>음원</b> : 원하시는 음원으로 제작 시 음원 파일도 폴더에 함께 넣어 주세요.</li>
+            <li><b>컨디션</b> : JPG / PNG, 해상도 300×300 이상</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>🖼️ 웨딩 포스터 (JPG)</summary>
+        <div class="acc-body">
+          <ul class="g-list">
+            <li><b>자료 수량</b> : 선택하신 구성(메인 단품 / 메인+단색 / 메인+메인 / 메인+메인+단색)에 맞춰 전달해 주세요.</li>
+            <li><b>컨디션</b> : JPG / PNG, 해상도 300×300 이상</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>💌 땡큐 카드 (JPG)</summary>
+        <div class="acc-body">
+          <ul class="g-list">
+            <li><b>자료 수량</b> : 2장 (연애 1 + 웨딩 1 / 연애 2 / 웨딩 2 중 선택)</li>
+            <li><b>컨디션</b> : JPG / PNG, 해상도 300×300 이상</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+    <section class="card" id="sec-revision">
+      <span class="card-tag">Revision</span>
+      <h2 class="card-title">4. 수정 단계 유의사항</h2>
+      <ul class="g-list">
+        <li><b>무료 수정 범위</b> : <span class="em-red">1회 5구간</span> 제공 (제작 전 모든 구간 배치를 사전 지정하신 경우 3구간). 횟수로 차감되므로 수정 사항을 모아 한꺼번에 전달해 주세요.</li>
+        <li><b>요청 양식</b> : <span class="em-red">“00분 00초 – 00분 00초”</span> 형태의 정확한 타임코드와 확정된 내용을 말씀해 주세요. (“알아서 다시 해 달라”는 모호한 요청은 반영이 어렵습니다.)</li>
+        <li><b>마감 & 소요 시간</b> : <b>평일 오후 3시까지</b> 전달된 수정 요청 기준 <b>2~3영업일</b>(수요일·주말·공휴일 제외) 소요됩니다. 오후 3시 이후 전달 건은 다음 영업일 오전에 확인합니다.</li>
+        <li>1차 편집본으로 되돌리는 수정도 정식 수정 1회에 포함되며, 수정 완료 후에는 1차 편집본이나 복수 선택을 통한 최종본 전달이 불가합니다.</li>
+        <li>무료 수정 소진 후 추가 수정 시 구간당 별도 비용이 발생합니다.</li>
+      </ul>
+    </section>
+
+    <div class="foot">copyright ⓒ 2024. aubeseohwa. all rights reserved</div>
+  </div>
+</main>
+
+<script>
+(function(){
+  var ACCESS_CODE = "0416";
+  var KEY = "aube_guide_unlocked_v1";
+  var lockWrap = document.getElementById("lockWrap");
+  var guideWrap = document.getElementById("guideWrap");
+  var codeInp = document.getElementById("codeInp");
+  var errEl = document.getElementById("lockErr");
+
+  function openGuide(){
+    lockWrap.style.display = "none";
+    guideWrap.style.display = "";
+  }
+  try {
+    if(sessionStorage.getItem(KEY) === ACCESS_CODE) openGuide();
+  } catch(e){}
+
+  function tryUnlock(){
+    var v = (codeInp.value || "").trim();
+    if(v === ACCESS_CODE){
+      try { sessionStorage.setItem(KEY, ACCESS_CODE); } catch(e){}
+      errEl.textContent = "";
+      openGuide();
+    } else {
+      errEl.textContent = "입장 코드가 일치하지 않습니다. 다시 확인해 주세요.";
+      codeInp.focus();
+    }
+  }
+  document.getElementById("unlockBtn").addEventListener("click", tryUnlock);
+  codeInp.addEventListener("keydown", function(e){ if(e.key === "Enter") tryUnlock(); });
+
+  var copyBtn = document.getElementById("copyMailBtn");
+  copyBtn.addEventListener("click", function(){
+    var mail = "aubeseohwa@naver.com";
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(mail).then(function(){
+        copyBtn.textContent = "복사 완료 ✓";
+        setTimeout(function(){ copyBtn.textContent = "메일 주소 복사"; }, 1800);
+      }).catch(function(){});
+    }
+  });
+})();
+</script>
+</body>
+</html>
