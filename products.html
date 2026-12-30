@@ -2402,10 +2402,10 @@ br.m-br-m{display:none}
       "2028-10-04":"추석 연휴","2028-10-05":"대체공휴일","2028-10-09":"한글날","2028-12-25":"성탄절"
     };
     var URGENT_DATES = {
-      "2027-01-12":"일반 예약 마감","2027-01-18":"일반 예약 마감",
+      "2027-01-12":"일반 예약 마감","2027-01-25":"일반 예약 마감",
       "2027-02-05":"일반 예약 마감","2027-03-04":"일반 예약 마감","2027-04-06":"일반 예약 마감"
     };
-    function isBookedOut(k){ return Boolean(URGENT_DATES[k]) || (k >= "2027-01-06" && k <= "2027-01-18"); }
+    function isBookedOut(k){ return Boolean(URGENT_DATES[k]) || (k >= "2027-01-06" && k <= "2027-01-25"); }
     var WDAYS = ["일","월","화","수","목","금","토"];
     function pad(n){ return n < 10 ? "0" + n : String(n); }
     function ymd(d){ return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
@@ -2597,7 +2597,7 @@ br.m-br-m{display:none}
     "2027-09-15":"추석","2027-09-16":"추석 연휴","2027-10-03":"개천절","2027-10-04":"대체공휴일",
     "2027-10-09":"한글날","2027-10-11":"대체공휴일","2027-12-25":"성탄절","2027-12-27":"대체공휴일"
   };
-  var CART_URGENT_DATES = {"2027-01-12":1,"2027-01-18":1,"2027-02-05":1,"2027-03-04":1};
+  var CART_URGENT_DATES = {"2027-01-12":1,"2027-01-25":1,"2027-02-05":1,"2027-03-04":1,"2027-04-06":1};
   function cartYmd(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
   function cartShortKo(d){ var wd=["일","월","화","수","목","금","토"]; return String(d.getFullYear()).slice(2)+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+" ("+wd[d.getDay()]+")"; }
   function cartIsClosed(d){ var w=d.getDay(); return w===0||w===6||w===3||Boolean(CART_HOLIDAYS[cartYmd(d)]); }
@@ -2617,7 +2617,7 @@ br.m-br-m{display:none}
     var hasVideoPoster = items.some(function(it){ return it.id==="video-poster"; });
     var hasPoster3 = items.some(function(it){ return it.id==="wedding-poster" || it.id==="composite-work"; });
     var hasThankyou = items.some(function(it){ return it.id==="thankyou-card"; });
-    var bookedOut = Boolean(CART_URGENT_DATES[key]) || (key >= "2027-01-06" && key <= "2027-01-18");
+    var bookedOut = Boolean(CART_URGENT_DATES[key]) || (key >= "2027-01-06" && key <= "2027-01-25");
     var filmDead = null, shortDead = null, posterDead = null, urgent = false;
     if(hasFilm){
       var raw2w = new Date(d.getTime()); raw2w.setDate(raw2w.getDate()-14);
@@ -2654,7 +2654,10 @@ br.m-br-m{display:none}
   }
 
   function cleanOptForOrder(lbl){
-    return String(lbl||"").replace(/\s*\(1920×1080\)/g, "");
+    return String(lbl||"")
+      .replace(/기본 해상도\s*\([^)]*\)/g, "기본 해상도")
+      .replace(/그 외 해상도\s*\([^)]*\)/g, "그 외 해상도 (+20,000원)")
+      .replace(/\s*\(1920[×*]1080\)/g, "");
   }
   function buildOrderText(items, info){
     var t = calcCartTotals(items);
@@ -2667,39 +2670,24 @@ br.m-br-m{display:none}
       else if(ev.hasThankyou) lines.push("자료 마감 : 당일 제작 가능 (당일 오전 9시까지 전달)");
     }
     lines.push("");
-    lines.push("■ 선택 상품 (" + items.length + "건)");
+    lines.push("■ 상품 (" + items.length + "건)");
     items.forEach(function(it, idx){
-      var p = Number(it.price || 0);
-      var op = Number(it.origPrice || p);
-      lines.push((idx + 1) + ". " + it.name + " | " + p.toLocaleString("ko-KR") + "원");
-      if(op > p) lines.push("   - 정가 " + op.toLocaleString("ko-KR") + "원");
+      lines.push((idx + 1) + ". " + it.name);
       lines.push("   - " + cleanOptForOrder(it.optLabel).replace(/ · /g, " / "));
     });
-    if(t.discount > 0){
-      lines.push("");
-      lines.push("■ 할인 내역 (-" + t.discount.toLocaleString("ko-KR") + "원)");
-      t.itemDiscs.forEach(function(d){
-        lines.push("- " + d.name + " 출시 기념 할인 : -" + d.amount.toLocaleString("ko-KR") + "원");
-      });
-      if(t.posterDisc > 0) lines.push("- 식전+웨딩포스터 함께 제작 : -" + t.posterDisc.toLocaleString("ko-KR") + "원");
-      if(t.serenadeDisc > 0) lines.push("- 식전+축가 함께 제작 : -" + t.serenadeDisc.toLocaleString("ko-KR") + "원");
-      if(t.videoPosterDisc > 0) lines.push("- 식전+영상포스터 함께 제작 : -" + t.videoPosterDisc.toLocaleString("ko-KR") + "원");
-      if(t.thankyouDisc > 0) lines.push("- 식전+땡큐카드 함께 제작 : -" + t.thankyouDisc.toLocaleString("ko-KR") + "원");
-    }
     lines.push("");
-    lines.push("■ 금액 안내");
     var urgFee = (ev && !ev.invalid && !ev.closed && ev.urgent) ? (ev.urgentFee || 0) : 0;
     var finalTotal = t.total + urgFee;
     var finalBal = Math.max(0, finalTotal - t.deposit);
-    lines.push("- 정가 합계 : " + t.origTotal.toLocaleString("ko-KR") + "원");
-    if(t.discount > 0) lines.push("- 총 할인 : -" + t.discount.toLocaleString("ko-KR") + "원");
+    lines.push("■ 금액" + (t.discount > 0 ? " (할인 -" + t.discount.toLocaleString("ko-KR") + "원 적용)" : ""));
     if(urgFee > 0) lines.push("- 긴급 제작 추가 : +" + urgFee.toLocaleString("ko-KR") + "원" + (ev.hasCompUrg ? "~" : ""));
     lines.push("- 최종 금액 : " + finalTotal.toLocaleString("ko-KR") + "원");
     var onlyComp = items.length > 0 && items.every(function(it){ return it.id==="composite-work"; });
     if(onlyComp){
-      lines.push("  (상담 확정 후 전액 선입금)");
+      lines.push("- 상담 확정 후 전액 선입금");
     } else {
-      lines.push("  (예약금 " + t.deposit.toLocaleString("ko-KR") + "원 / 잔금 " + finalBal.toLocaleString("ko-KR") + "원)");
+      lines.push("- 예약금 : " + t.deposit.toLocaleString("ko-KR") + "원");
+      lines.push("- 잔금 : " + finalBal.toLocaleString("ko-KR") + "원");
     }
     return lines.join("\n");
   }

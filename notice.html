@@ -869,11 +869,10 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
             <div class="acc-body">
               <p class="refund-basis">본 규정의 ‘제작 시작일’은 예약 안내 시 확정된 작업 착수 예정일(또는 고객이 자료를 최종 제출하여 제작에 착수한 날)을 기준으로 합니다.</p>
               <ol class="scope-list">
-                <li><span class="scope-num" aria-hidden="true">①</span><span>제작 시작일 <b>10일 전까지</b> 취소 시 : 예약금 <b>100%</b> 환불</span></li>
-                <li><span class="scope-num" aria-hidden="true">②</span><span>제작 시작일 <b>5~9일 전</b> 취소 시 : 예약금 <b>50%</b> 환불</span></li>
-                <li><span class="scope-num" aria-hidden="true">③</span><span>제작 시작일 <b>1~4일 전</b> 취소 시 : 예약금 <b>25%</b> 환불</span></li>
-                <li><span class="scope-num" aria-hidden="true">④</span><span>제작 시작일 <b>당일 이후</b> 또는 작업 착수 후 : 환불 불가</span></li>
-                <li><span class="scope-num" aria-hidden="true">⑤</span><span><b>제작자 귀책사유</b>로 인한 지연 또는 불이행 시 전액 환불됩니다.</span></li>
+                <li><span class="scope-num" aria-hidden="true">①</span><span>제작 시작일 <b>15일 전까지</b> 취소 시 : 예약금 <b>100%</b> 환불</span></li>
+                <li><span class="scope-num" aria-hidden="true">②</span><span>제작 시작일 <b>8~14일 전</b> 취소 시 : 예약금 <b>50%</b> 환불</span></li>
+                <li><span class="scope-num" aria-hidden="true">③</span><span>제작 시작일 <b>0~7일 전</b> 또는 작업 착수 후 : 환불 불가</span></li>
+                <li><span class="scope-num" aria-hidden="true">④</span><span><b>제작자 귀책사유</b>로 인한 지연 또는 불이행 시 전액 환불됩니다.</span></li>
               </ol>
               <p class="acc-highlight">※ 확정된 제작 일정은 다른 고객분들께 마감된 슬롯으로 운영되므로, 신중한 결정 후 일정 변경 또는 취소를 진행해 주세요. (예약 확정 후 타 상품으로 변경 시, 기존 예약은 환불 규정에 따라 취소 후 재예약으로 진행됩니다.)</p>
             </div>
@@ -1013,11 +1012,11 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     };
     var URGENT_DATES = {
       "2027-01-12":"일반 예약 마감",
-      "2027-01-18":"일반 예약 마감",
+      "2027-01-25":"일반 예약 마감",
       "2027-02-05":"일반 예약 마감",
       "2027-03-04":"일반 예약 마감"
     };
-    function isBookedOut(k){ return Boolean(URGENT_DATES[k]) || (k >= "2027-01-06" && k <= "2027-01-18"); }
+    function isBookedOut(k){ return Boolean(URGENT_DATES[k]) || (k >= "2027-01-06" && k <= "2027-01-25"); }
     var WDAYS = ["일","월","화","수","목","금","토"];
     function pad(n){ return n < 10 ? "0" + n : String(n); }
     function ymd(d){ return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
