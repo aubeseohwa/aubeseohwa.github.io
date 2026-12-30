@@ -782,6 +782,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 
     function renderCal(){
       calTitle.textContent = viewY + "년 " + (viewM + 1) + "월";
+      if(nextBtn) nextBtn.disabled = (viewY > 2027 || (viewY === 2027 && viewM >= 5));
       var firstDow = new Date(viewY, viewM, 1).getDay();
       var lastDate = new Date(viewY, viewM + 1, 0).getDate();
       var html = "";
@@ -793,7 +794,8 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
         var key = ymd(d);
         var closed = isClosed(d);
         var tooSoon = d < minBookDay;
-        var disabled = closed || tooSoon;
+        var tooFar = key > "2027-06-30";
+        var disabled = closed || tooSoon || tooFar;
         var bookedOut = isBookedOut(key);
         var urgent = !disabled && (bookedOut || prevOpenDay(addDays(d, -14)) < today);
         var cls = "cal-day";
@@ -845,6 +847,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
       renderCal();
     });
     nextBtn.addEventListener("click", function(){
+      if(viewY > 2027 || (viewY === 2027 && viewM >= 5)) return;
       viewM++; if(viewM > 11){ viewM = 0; viewY++; }
       renderCal();
     });

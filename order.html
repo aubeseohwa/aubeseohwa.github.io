@@ -969,6 +969,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     if(d.getFullYear()!==y||d.getMonth()!==mo||d.getDate()!==da) return {invalid:true};
     var now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
     var key=ymd(d);
+    if(key>"2027-06-30") return { tooFar:true };
     var hasFilm=items.some(function(it){ return it.id.indexOf("prewedding-film-")===0||it.id==="premium-film"; });
     var hasShort=items.some(function(it){ return it.id==="cheering-video"||it.id==="video-poster"; });
     var hasVP=items.some(function(it){ return it.id==="video-poster"; });
@@ -1090,6 +1091,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     if(v.replace(/\D/g,"").length!==6){ statusEl.hidden=true; return; }
     var ev=evalWish(v, loadCart());
     if(!ev||ev.invalid){ statusEl.hidden=false; statusEl.className="order-status is-urgent"; statusEl.innerHTML="⚠️ 올바른 날짜(예: 270215)를 입력해 주세요."; return; }
+    if(ev.tooFar){ statusEl.hidden=false; statusEl.className="order-status is-urgent"; statusEl.innerHTML="⚠️ 현재 <b>2027년 6월</b>까지만 예약 가능해요. (7월 이후 일정은 2027년 4월 16일 오픈 예정)"; return; }
     if(ev.closed){
       statusEl.className="order-status is-urgent";
       statusEl.innerHTML="⚠️ 선택하신 날짜는 휴무일(수·주말·공휴일)입니다.<br>다른 평일(월·화·목·금)을 입력해 주세요.";
@@ -1464,6 +1466,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 
     function renderCal(){
       calTitle.textContent = viewY + "년 " + (viewM + 1) + "월";
+      if(nextBtn) nextBtn.disabled = (viewY > 2027 || (viewY === 2027 && viewM >= 5));
       var firstDow = new Date(viewY, viewM, 1).getDay();
       var lastDate = new Date(viewY, viewM + 1, 0).getDate();
       var html = "";
@@ -1475,7 +1478,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
         var key = ymd(d);
         var closed = isClosed(d);
         var tooSoon = d < minBookDay;
-        var disabled = closed || tooSoon;
+        var disabled = closed || tooSoon || (key > "2027-06-30");
         var bookedOut = isBookedOut(key);
         var urgent = !disabled && (bookedOut || prevOpenDay(addDays(d, -14)) < today);
         var cls = "cal-day";
@@ -1524,6 +1527,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
       renderCal();
     });
     nextBtn.addEventListener("click", function(){
+      if(viewY > 2027 || (viewY === 2027 && viewM >= 5)) return;
       viewM++; if(viewM > 11){ viewM = 0; viewY++; }
       renderCal();
     });

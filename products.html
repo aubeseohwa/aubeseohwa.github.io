@@ -2425,12 +2425,14 @@ br.m-br-m{display:none}
     var calResult = box.querySelector("[data-cal-result]");
     function renderCal(){
       calTitle.textContent = viewY + "년 " + (viewM + 1) + "월";
+      var nb = box.querySelector("[data-cal-next]");
+      if(nb) nb.disabled = (viewY > 2027 || (viewY === 2027 && viewM >= 5));
       var firstDow = new Date(viewY, viewM, 1).getDay();
       var lastDate = new Date(viewY, viewM + 1, 0).getDate();
       var h = "";
       for(var i = 0; i < firstDow; i++) h += '<button class="cal-day is-empty" type="button" disabled tabindex="-1" aria-hidden="true"></button>';
       for(var day = 1; day <= lastDate; day++){
-        var d = new Date(viewY, viewM, day), key = ymd(d), closed = isClosed(d), disabled = closed || (d < minBookDay);
+        var d = new Date(viewY, viewM, day), key = ymd(d), closed = isClosed(d), disabled = closed || (d < minBookDay) || (key > "2027-06-30");
         var bookedOut = isBookedOut(key);
         var urgent = !noUrgentMark && !disabled && (bookedOut || (isShort ? (subBizDays(d, 5) < today) : (prevOpenDay(addDays(d, -14)) < today)));
         var cls = "cal-day" + (closed ? " is-closed" : "") + (urgent ? " is-urgent" : "") + (key === ymd(today) ? " is-today" : "") + (selected && key === ymd(selected) ? " is-selected" : "");
@@ -2483,7 +2485,7 @@ br.m-br-m{display:none}
       renderCal(); renderResult();
     });
     box.querySelector("[data-cal-prev]").addEventListener("click", function(){ viewM--; if(viewM < 0){ viewM = 11; viewY--; } renderCal(); });
-    box.querySelector("[data-cal-next]").addEventListener("click", function(){ viewM++; if(viewM > 11){ viewM = 0; viewY++; } renderCal(); });
+    box.querySelector("[data-cal-next]").addEventListener("click", function(){ if(viewY > 2027 || (viewY === 2027 && viewM >= 5)) return; viewM++; if(viewM > 11){ viewM = 0; viewY++; } renderCal(); });
     renderCal();
   }
   function pauseModalVideos(){
@@ -2612,6 +2614,7 @@ br.m-br-m{display:none}
     var now = new Date();
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     var key = cartYmd(d);
+    if(key > "2027-06-30") return { tooFar:true };
     var hasFilm = items.some(function(it){ return it.id.indexOf("prewedding-film-")===0 || it.id==="premium-film"; });
     var hasShort = items.some(function(it){ return it.id==="cheering-video" || it.id==="video-poster"; });
     var hasVideoPoster = items.some(function(it){ return it.id==="video-poster"; });
@@ -2701,6 +2704,11 @@ br.m-br-m{display:none}
     if(!ev || ev.invalid){
       el.hidden = false; el.className = "cart-date-status is-urgent";
       el.innerHTML = "⚠️ 올바른 날짜(예: 270215)를 입력해 주세요.";
+      return;
+    }
+    if(ev.tooFar){
+      el.hidden = false; el.className = "cart-date-status is-urgent";
+      el.innerHTML = "⚠️ 현재 <b>2027년 6월</b>까지만 예약 가능해요. (7월 이후 일정은 2027년 4월 16일 오픈 예정)";
       return;
     }
     if(ev.closed){

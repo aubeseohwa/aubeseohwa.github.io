@@ -795,10 +795,12 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     var calTitle=document.getElementById("faqCalTitle"), calGrid=document.getElementById("faqCalGrid"), calResult=document.getElementById("faqCalResult");
     function renderCal(){
       calTitle.textContent = viewY+"년 "+(viewM+1)+"월";
+      var nb = document.getElementById("faqCalNext");
+      if(nb) nb.disabled = (viewY > 2027 || (viewY === 2027 && viewM >= 5));
       var firstDow=new Date(viewY,viewM,1).getDay(), lastDate=new Date(viewY,viewM+1,0).getDate(), html="";
       for(var i=0;i<firstDow;i++) html+='<button class="cal-day is-empty" type="button" disabled tabindex="-1" aria-hidden="true"></button>';
       for(var day=1;day<=lastDate;day++){
-        var d=new Date(viewY,viewM,day), key=ymd(d), closed=isClosed(d), disabled=closed||(d<minBookDay), bookedOut=isBookedOut(key);
+        var d=new Date(viewY,viewM,day), key=ymd(d), closed=isClosed(d), disabled=closed||(d<minBookDay)||(key>"2027-06-30"), bookedOut=isBookedOut(key);
         var urgent=!disabled&&(bookedOut||prevOpenDay(addDays(d,-14))<today);
         var cls="cal-day"+(closed?" is-closed":"")+(urgent?" is-urgent":"")+(key===ymd(today)?" is-today":"")+(selected&&key===ymd(selected)?" is-selected":"");
         html+='<button class="'+cls+'" type="button" data-date="'+key+'"'+(disabled?' disabled':'')+'>'+day+'</button>';
@@ -816,7 +818,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     }
     calGrid.addEventListener("click",function(e){ var b=e.target.closest("button[data-date]"); if(!b||b.disabled) return; var p=b.getAttribute("data-date").split("-"); selected=new Date(Number(p[0]),Number(p[1])-1,Number(p[2])); renderCal(); renderResult(); });
     document.getElementById("faqCalPrev").addEventListener("click",function(){ viewM--; if(viewM<0){viewM=11;viewY--;} renderCal(); });
-    document.getElementById("faqCalNext").addEventListener("click",function(){ viewM++; if(viewM>11){viewM=0;viewY++;} renderCal(); });
+    document.getElementById("faqCalNext").addEventListener("click",function(){ if(viewY>2027||(viewY===2027&&viewM>=5)) return; viewM++; if(viewM>11){viewM=0;viewY++;} renderCal(); });
     renderCal();
   })();
 
