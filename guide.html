@@ -17,7 +17,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--white);color:var(--ink);font-family:var(--ko);-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:680px;margin:0 auto;padding:38px 20px 72px}
+.wrap{max-width:860px;margin:0 auto;padding:38px 20px 72px}
 .brand{text-align:center;margin-bottom:28px}
 .brand-en{font-family:var(--en);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--sub)}
 .brand-ko{margin:6px 0 0;font-size:24px;font-weight:700;letter-spacing:.04em}
@@ -29,34 +29,64 @@ a{color:inherit}
 .inp{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-family:var(--ko);font-size:15px;color:var(--ink);text-align:center;letter-spacing:.25em;background:#fff}
 .inp:focus{outline:none;border-color:var(--pink)}
 .btn{width:100%;margin-top:12px;padding:13px 16px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-family:var(--ko);font-size:13.5px;font-weight:700;cursor:pointer}
-.btn-sm{display:inline-flex;align-items:center;justify-content:center;padding:5px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;font-family:var(--ko);font-size:11.5px;font-weight:600;color:var(--ink);cursor:pointer}
 .err{margin-top:10px;font-size:12px;color:var(--red);min-height:18px}
 
-.sec-nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:22px}
-.sec-pill{padding:6px 12px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--ink-2);text-decoration:none;background:#fff}
-.sec-pill:hover{border-color:var(--pink);color:var(--pink)}
+.layout{display:grid;gap:22px}
+@media(min-width:760px){.layout{grid-template-columns:240px 1fr;align-items:start}}
+.side-notice{border:1px solid var(--line);border-radius:16px;padding:18px 16px;background:var(--soft);font-size:12.5px;line-height:1.8;color:var(--ink-2)}
+.side-notice h3{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.08em}
+.side-btns{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.btn-sm{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:var(--ko);font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer}
+.btn-sm:hover{border-color:var(--pink);color:var(--pink)}
 
-.card{border:1px solid var(--line);border-radius:18px;padding:22px 20px;background:#fff;margin-bottom:16px}
-.card-tag{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--pink-soft);border:1px solid var(--pink-line);color:var(--pink);font-family:var(--en);font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}
-.card-title{margin:0 0 12px;font-size:16.5px;font-weight:700;color:var(--ink)}
-.callout{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:13px;line-height:1.85;color:var(--ink-2)}
+.sec-h{margin:0 0 10px;font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px}
+.sec-h small{font-family:var(--en);font-size:11px;letter-spacing:.18em;color:var(--sub);text-transform:uppercase;font-weight:600}
+
+.board-list{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;margin-bottom:24px}
+.board-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:0;border-bottom:1px solid var(--line);background:#fff;text-align:left;font-family:var(--ko);font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer}
+.board-row:last-child{border-bottom:0}
+.board-row:hover{background:var(--pink-soft)}
+.board-row span.sub{font-size:11.5px;font-weight:400;color:var(--sub)}
+
+.prod-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:600px){.prod-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.prod-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;text-align:left;padding:0;cursor:pointer;display:flex;flex-direction:column;transition:transform .16s ease,border-color .16s ease}
+.prod-card:hover{border-color:var(--pink);transform:translateY(-2px)}
+.prod-thumb{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--pink-soft);display:block}
+.prod-thumb-empty{width:100%;aspect-ratio:4/3;background:var(--pink-soft);display:grid;place-items:center;font-size:28px}
+.prod-body{padding:12px 13px 14px}
+.prod-name{font-size:14px;font-weight:700;color:var(--ink)}
+.prod-meta{margin-top:4px;font-size:11.5px;color:var(--sub);line-height:1.5}
+.prod-cta{margin-top:8px;font-size:11px;font-weight:700;color:var(--pink)}
+
+dialog.g-modal{border:0;padding:0;margin:auto;width:min(720px,calc(100vw - 24px));max-height:min(88vh,920px);border-radius:20px;background:#fff;color:var(--ink);box-shadow:0 30px 90px -30px rgba(0,0,0,.35);overflow:hidden}
+dialog.g-modal::backdrop{background:rgba(30,27,28,.55)}
+.gm-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;background:#fff;border-bottom:1px solid var(--line)}
+.gm-title{margin:0;font-size:16px;font-weight:700}
+.gm-close{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:18px;cursor:pointer}
+.gm-body{padding:18px 20px 30px;overflow-y:auto;max-height:calc(min(88vh,920px) - 67px);font-size:13px;line-height:1.85;color:var(--ink-2)}
+
+.callout{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:12px}
 .callout.pink{background:var(--pink-soft);border-color:var(--pink-line)}
-.callout b{color:var(--ink)}
+.sec-bar{background:var(--pink-soft);border:1px solid var(--pink-line);border-radius:10px;padding:8px 12px;margin:14px 0 8px;font-size:13.5px}
+.g-hr{border:0;border-top:1px solid var(--line);margin:12px 0}
 .em-red{color:var(--red);font-weight:700}
-
-ul.g-list{margin:10px 0 0;padding-left:18px;font-size:13px;line-height:1.9;color:var(--ink-2)}
-ul.g-list li+li{margin-top:4px}
-
-.method-box{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-top:10px}
-.method-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:700;margin-bottom:6px}
-
-details.acc{border-top:1px solid var(--line)}
+.em-pink{color:var(--pink);font-weight:700}
+.em-sub{color:var(--ink-2)}
+.g-link{color:var(--pink);text-decoration:underline}
+.g-img{display:block;width:100%;max-width:560px;height:auto;border-radius:12px;border:1px solid var(--line);margin:10px 0}
+ul.g-list{margin:6px 0 10px;padding-left:18px}
+ul.g-list li+li{margin-top:5px}
+details.acc{border-top:1px solid var(--line);margin-top:4px}
 details.acc:last-child{border-bottom:1px solid var(--line)}
-details.acc summary{cursor:pointer;list-style:none;padding:14px 4px;font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+details.acc summary{cursor:pointer;list-style:none;padding:12px 4px;font-size:13.5px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
 details.acc summary::-webkit-details-marker{display:none}
 details.acc summary::after{content:"+";font-family:var(--en);font-size:20px;color:var(--sub)}
 details.acc[open] summary::after{content:"–"}
-.acc-body{padding:0 4px 16px;font-size:13px;line-height:1.85;color:var(--ink-2)}
+.acc-body{padding:0 4px 14px}
+.m-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.m-tbl th,.m-tbl td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+.m-tbl th{color:var(--sub);font-weight:600}
 
 .foot{margin-top:34px;text-align:center;font-family:var(--en);font-size:11px;letter-spacing:.16em;color:var(--sub)}
 </style>
@@ -78,136 +108,68 @@ details.acc[open] summary::after{content:"–"}
   </div>
 
   <div id="guideWrap" style="display:none;">
-    <nav class="sec-nav">
-      <a class="sec-pill" href="#sec-notice">공지 · 상담</a>
-      <a class="sec-pill" href="#sec-send">파일 전달 방법</a>
-      <a class="sec-pill" href="#sec-products">제품별 가이드</a>
-      <a class="sec-pill" href="#sec-revision">수정 유의사항</a>
-    </nav>
+    <div class="layout">
+      <aside class="side-notice">
+        <h3>ଘ NOTICE ⊹˚.⋆</h3>
+        <div><b>상담 가능 시간</b><br>평일 12:00 – 16:00</div>
+        <div style="margin-top:6px;"><b>정기 휴무일</b><br><span class="em-red">수요일 · 주말 · 공휴일 OFF</span></div>
+        <div style="margin-top:8px;font-size:12px;color:var(--sub);">파일 전달 기한이 휴무일과 겹치면 직전 평일 상담 시간에 미리 연락 부탁드려요.</div>
+        <div class="side-btns">
+          <a class="btn-sm" href="https://aubeseohwa.github.io/faq.html" target="_blank" rel="noopener">자주 묻는 질문 (FAQ)</a>
+          <a class="btn-sm" href="http://pf.kakao.com/_LxoGxiG" target="_blank" rel="noopener">카카오톡 채널 문의</a>
+        </div>
+      </aside>
 
-    <section class="card" id="sec-notice">
-      <span class="card-tag">Notice</span>
-      <h2 class="card-title">1. 상담 및 운영 안내</h2>
-      <div class="callout">
-        안녕하세요, <b>오브서화</b>입니다 ◡̎<br>
-        저를 믿고 소중한 영상 및 제품 제작을 맡겨 주셔서 진심으로 감사드립니다.<br><br>
-        • <b>상담 가능 시간</b> : 평일 12:00 – 16:00<br>
-        • <b>정기 휴무일</b> : <span class="em-red">매주 수요일 · 주말 · 공휴일 OFF</span> (상담 및 제작 휴무)<br>
-        • 파일 전달 기한이 휴무일과 겹치는 경우, 직전 평일 상담 시간에 미리 연락 주시면 원활하게 진행할 수 있어요.
+      <div>
+        <h2 class="sec-h">게시판 <small>Board</small></h2>
+        <div class="board-list">
+          <button type="button" class="board-row" data-modal="delivery">
+            <span>📁 파일 전달 방법</span><span class="sub">메일 · 드라이브 · MYBOX ›</span>
+          </button>
+          <button type="button" class="board-row" data-modal="revision">
+            <span>✏️ 수정 단계 유의사항</span><span class="sub">1회 (5구간) · 오후 3시 마감 ›</span>
+          </button>
+          <button type="button" class="board-row" data-modal="music">
+            <span>🎵 영상 포스터 소장 음원 리스트</span><span class="sub">50곡 확인하기 ›</span>
+          </button>
+        </div>
+
+        <h2 class="sec-h">제품별 가이드라인 <small>Products</small></h2>
+        <div class="prod-grid">
+          <button type="button" class="prod-card" data-modal="premovie">
+            <img class="prod-thumb" src="assets/guide/premovie_cover.jpg" alt="식전영상">
+            <div class="prod-body"><div class="prod-name">식전영상</div><div class="prod-meta">80~150장 · 3분 30초 기준</div><div class="prod-cta">자세히 보기 ›</div></div>
+          </button>
+          <button type="button" class="prod-card" data-modal="serenade">
+            <div class="prod-thumb-empty">🎤</div>
+            <div class="prod-body"><div class="prod-name">축가영상</div><div class="prod-meta">Serenade · 음원+자료</div><div class="prod-cta">자세히 보기 ›</div></div>
+          </button>
+          <button type="button" class="prod-card" data-modal="vposter">
+            <img class="prod-thumb" src="assets/guide/vposter_cover.jpg" alt="영상 포스터">
+            <div class="prod-body"><div class="prod-name">영상 포스터</div><div class="prod-meta">최소 1장 · 음원 선택</div><div class="prod-cta">자세히 보기 ›</div></div>
+          </button>
+          <button type="button" class="prod-card" data-modal="wposter">
+            <img class="prod-thumb" src="assets/guide/wposter_cover.jpg" alt="웨딩 포스터">
+            <div class="prod-body"><div class="prod-name">웨딩 포스터</div><div class="prod-meta">구성별 디자인 확인</div><div class="prod-cta">자세히 보기 ›</div></div>
+          </button>
+          <button type="button" class="prod-card" data-modal="thankyou">
+            <img class="prod-thumb" src="assets/guide/thankyou_cover.jpg" alt="땡큐 카드">
+            <div class="prod-body"><div class="prod-name">땡큐 카드</div><div class="prod-meta">사진 2장 · 디자인 확인</div><div class="prod-cta">자세히 보기 ›</div></div>
+          </button>
+        </div>
       </div>
-      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn-sm" href="https://aubeseohwa.github.io/faq.html" target="_blank" rel="noopener">자주 묻는 질문 (FAQ)</a>
-        <a class="btn-sm" href="http://pf.kakao.com/_LxoGxiG" target="_blank" rel="noopener">카카오톡 채널 문의</a>
-      </div>
-    </section>
-
-    <section class="card" id="sec-send">
-      <span class="card-tag">Delivery</span>
-      <h2 class="card-title">2. 파일 정리 및 전달 방법</h2>
-      <div class="callout pink">
-        <b>필수 정리 규칙</b><br>
-        • <b>파일(폴더) 제목</b> : <code>1차 편집본 수령 날짜 _ 신랑신부님 성함</code><br>
-        • <b>압축 필수</b> : 화질 저하 방지를 위해 꼭 압축(.zip)하여 보내주세요.<br>
-        • <b>확인 연락 필수</b> : 메일/링크 전달 후 카카오톡으로 꼭 확인 연락 주세요!
-      </div>
-
-      <div class="method-box">
-        <div class="method-head">
-          <span>① 이메일 : aubeseohwa@naver.com</span>
-          <button type="button" class="btn-sm" id="copyMailBtn">메일 주소 복사</button>
-        </div>
-        <div style="font-size:12.5px;color:var(--sub);line-height:1.75;">
-          • 용량이 크면 메일 오류가 날 수 있어, 대용량은 아래 드라이브/마이박스를 이용해 주세요.
-        </div>
-      </div>
-
-      <div class="method-box">
-        <div class="method-head"><span>② Google Drive · 네이버 MYBOX</span></div>
-        <div style="font-size:12.5px;color:var(--sub);line-height:1.75;">
-          • 폴더를 올린 뒤 공유 설정을 <b>‘링크가 있는 모든 사용자(보기 가능)’</b>로 맞춰 카카오톡으로 링크를 보내주세요.
-        </div>
-      </div>
-
-      <ul class="g-list">
-        <li><b>식전영상 폴더 분류(필수)</b> : 하나의 폴더 안에 <code>연애 / 프로포즈 / 야외스냅 / 스튜디오 웨딩</code>으로 분류해 주세요.</li>
-        <li><span class="em-red">비슷한 사진끼리 파일명 지정(필수)</span> : <code>1-1 / 1-2 / 1-3</code>, <code>2-1 / 2-2</code>처럼 소량 단위로 묶어 주세요. (<code>1-1…1-31</code>처럼 너무 크게 묶거나 폴더명만 정리하시면 다시 정리 요청드릴 수 있어요.)</li>
-        <li>가사 해석본(PDF), 음원 파일, 요청사항 정리(PDF) 등 함께 전달하실 자료도 같은 폴더에 넣어 주세요.</li>
-      </ul>
-    </section>
-
-    <section class="card" id="sec-products">
-      <span class="card-tag">Products</span>
-      <h2 class="card-title">3. 제품별 가이드라인</h2>
-
-      <details class="acc" open>
-        <summary>🎬 식전영상 (MP4)</summary>
-        <div class="acc-body">
-          <ul class="g-list">
-            <li><b>자료 수량</b> : 최소 80장 – 최대 150장 (사진·동영상 포함)</li>
-            <li><b>자료 컨디션</b> : JPG / PNG / MP4 권장, 해상도 <b>300×300 이상</b>, 가로·세로 5,000px 이상 초고화질은 축소 권장, 동영상 <b>HDR 제거</b> 필수</li>
-            <li><b>중복·선택</b> : 밝기/필터만 다른 사진은 한 장만 골라 주세요. 보내주신 원본/엽사는 사용 동의하신 것으로 간주됩니다.</li>
-            <li><b>음원 기준</b> : 기본 <b>1곡 · 3분 30초 이하</b> 기준입니다. 초과 시 1절→2절 하이라이트 연결 편집(<b>+10,000원</b>) 또는 풀버전/2곡 연결(사전 별도 문의)로 진행됩니다.</li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="acc">
-        <summary>🎤 축가영상 Serenade (MP4)</summary>
-        <div class="acc-body">
-          <ul class="g-list">
-            <li><b>자료 정리</b> : 사용하실 가사·싱크용 음원 파일과 사진·영상 자료를 함께 보내주세요.</li>
-            <li><b>자료 컨디션</b> : JPG / PNG / MP4 권장, 해상도 300×300 이상, 동영상 HDR 제거</li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="acc">
-        <summary>🎞️ 영상 포스터 (MP4)</summary>
-        <div class="acc-body">
-          <ul class="g-list">
-            <li><b>자료 수량</b> : 최소 1장 이상 (이미지·음원 개수 추가 시 추가 비용 발생)</li>
-            <li><b>음원</b> : 원하시는 음원으로 제작 시 음원 파일도 폴더에 함께 넣어 주세요.</li>
-            <li><b>컨디션</b> : JPG / PNG, 해상도 300×300 이상</li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="acc">
-        <summary>🖼️ 웨딩 포스터 (JPG)</summary>
-        <div class="acc-body">
-          <ul class="g-list">
-            <li><b>자료 수량</b> : 선택하신 구성(메인 단품 / 메인+단색 / 메인+메인 / 메인+메인+단색)에 맞춰 전달해 주세요.</li>
-            <li><b>컨디션</b> : JPG / PNG, 해상도 300×300 이상</li>
-          </ul>
-        </div>
-      </details>
-
-      <details class="acc">
-        <summary>💌 땡큐 카드 (JPG)</summary>
-        <div class="acc-body">
-          <ul class="g-list">
-            <li><b>자료 수량</b> : 2장 (연애 1 + 웨딩 1 / 연애 2 / 웨딩 2 중 선택)</li>
-            <li><b>컨디션</b> : JPG / PNG, 해상도 300×300 이상</li>
-          </ul>
-        </div>
-      </details>
-    </section>
-
-    <section class="card" id="sec-revision">
-      <span class="card-tag">Revision</span>
-      <h2 class="card-title">4. 수정 단계 유의사항</h2>
-      <ul class="g-list">
-        <li><b>무료 수정 범위</b> : <span class="em-red">1회 5구간</span> 제공 (제작 전 모든 구간 배치를 사전 지정하신 경우 3구간). 횟수로 차감되므로 수정 사항을 모아 한꺼번에 전달해 주세요.</li>
-        <li><b>요청 양식</b> : <span class="em-red">“00분 00초 – 00분 00초”</span> 형태의 정확한 타임코드와 확정된 내용을 말씀해 주세요. (“알아서 다시 해 달라”는 모호한 요청은 반영이 어렵습니다.)</li>
-        <li><b>마감 & 소요 시간</b> : <b>평일 오후 3시까지</b> 전달된 수정 요청 기준 <b>2~3영업일</b>(수요일·주말·공휴일 제외) 소요됩니다. 오후 3시 이후 전달 건은 다음 영업일 오전에 확인합니다.</li>
-        <li>1차 편집본으로 되돌리는 수정도 정식 수정 1회에 포함되며, 수정 완료 후에는 1차 편집본이나 복수 선택을 통한 최종본 전달이 불가합니다.</li>
-        <li>무료 수정 소진 후 추가 수정 시 구간당 별도 비용이 발생합니다.</li>
-      </ul>
-    </section>
-
+    </div>
     <div class="foot">copyright ⓒ 2024. aubeseohwa. all rights reserved</div>
   </div>
 </main>
+
+<dialog class="g-modal" id="gModal">
+  <div class="gm-head">
+    <h3 class="gm-title" id="gmTitle"></h3>
+    <button type="button" class="gm-close" id="gmClose">×</button>
+  </div>
+  <div class="gm-body" id="gmBody"></div>
+</dialog>
 
 <script>
 (function(){
@@ -217,39 +179,32 @@ details.acc[open] summary::after{content:"–"}
   var guideWrap = document.getElementById("guideWrap");
   var codeInp = document.getElementById("codeInp");
   var errEl = document.getElementById("lockErr");
-
-  function openGuide(){
-    lockWrap.style.display = "none";
-    guideWrap.style.display = "";
-  }
-  try {
-    if(sessionStorage.getItem(KEY) === ACCESS_CODE) openGuide();
-  } catch(e){}
-
+  function openGuide(){ lockWrap.style.display="none"; guideWrap.style.display=""; }
+  try{ if(sessionStorage.getItem(KEY)===ACCESS_CODE) openGuide(); }catch(e){}
   function tryUnlock(){
-    var v = (codeInp.value || "").trim();
-    if(v === ACCESS_CODE){
-      try { sessionStorage.setItem(KEY, ACCESS_CODE); } catch(e){}
-      errEl.textContent = "";
-      openGuide();
-    } else {
-      errEl.textContent = "입장 코드가 일치하지 않습니다. 다시 확인해 주세요.";
-      codeInp.focus();
-    }
+    var v=(codeInp.value||"").trim();
+    if(v===ACCESS_CODE){ try{sessionStorage.setItem(KEY,ACCESS_CODE);}catch(e){} errEl.textContent=""; openGuide(); }
+    else{ errEl.textContent="입장 코드가 일치하지 않습니다. 다시 확인해 주세요."; codeInp.focus(); }
   }
   document.getElementById("unlockBtn").addEventListener("click", tryUnlock);
-  codeInp.addEventListener("keydown", function(e){ if(e.key === "Enter") tryUnlock(); });
+  codeInp.addEventListener("keydown", function(e){ if(e.key==="Enter") tryUnlock(); });
 
-  var copyBtn = document.getElementById("copyMailBtn");
-  copyBtn.addEventListener("click", function(){
-    var mail = "aubeseohwa@naver.com";
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(mail).then(function(){
-        copyBtn.textContent = "복사 완료 ✓";
-        setTimeout(function(){ copyBtn.textContent = "메일 주소 복사"; }, 1800);
-      }).catch(function(){});
-    }
+  var MODALS = {"delivery": {"title": "📁 파일 전달 방법", "html": "<div class=\"callout\">\n𝗡𝗢𝗧𝗜𝗖𝗘\n\n<hr class=\"g-hr\">\n\n아래 방법 중 편하신 방법으로 선택해서 전달해주시면 됩니다 !<br /><br /><span class=\"em-pink\">(*식전영상 제작 시 예약 확정 후 전달드린 </span><a href=\"https://aubeseohwa.notion.site/28c934f2dc668026a652d2fc677ae9db?source=copy_link\" target=\"_blank\" rel=\"noopener\" class=\"g-link\"><b><span class=\"em-pink\">가이드라인</span></b></a><span class=\"em-pink\">에 맞춰 파일 정리는 필수입니다.)</span>\n</div>\n\n\n\n<p class=\"sec-bar\">\n<b>1. 𝑬-𝒎𝒂𝒊𝒍 : <b>aubeseohwa@naver.com</b></b>\n</p>\n\n<hr class=\"g-hr\">\n\n<img class=\"g-img\" src=\"assets/guide/delivery_1.png\" loading=\"lazy\" alt=\"안내 이미지\">\n\n<ul>\n<li>\n<b>(필수) </b>파일 제목 : 1차 편집본 수령 날짜 \\_ 신랑신부님 성함\n</li>\n<li>\n<b>(필수)</b> 파일은 꼭 압축해서 보내주세요 (화질이 깨질 위험이 있어요)\n</li>\n<li>\n<b>(필수)</b> 파일 하나에 폴더를 ’연애 / 프로포즈 / 야외스냅 / 스튜디오 웨딩‘으로 분류 및 정리 작업해주세요<br /><br />→  정리가 되어 있지 않은 경우/ 너무 방대한 양의 파일을 주신 경우 다시 전달 요청드립니다 / 제작시간 평균 이상 소요됨 \n</li>\n<li>\n<b>(필수)</b> 비슷한 사진들은 묶어서 <span class=\"em-red\">파일명을 설정</span>해주세요 (ex. 1-1 / 1-2 / 1-3 , 2-1 / 2-2)\n</li>\n<li>\n가사 해석본(PDF) 파일, 음원 파일, 그 외 요청사항 정리(PDF) 등등 따로 전달주실 파일도 함께 넣어서 보내주세요 \n</li>\n<li>\n<b>메일로 보내주신 후 확인차 연락 꼭 해주세요 !</b>\n</li>\n<li>\n파일 용량이 클 경우 오류가 빈번하게 발생하기 때문에 용량이 크신 분들은 구글드라이브 혹은 네이버 마이박스로 공유해주세요\n</li>\n</ul>\n\n\n\n<p class=\"sec-bar\">\n<b>2. 𝑮𝒐𝒐𝒈𝒍𝒆-𝑫𝒓𝒊𝒗𝒆</b>\n</p>\n\n<hr class=\"g-hr\">\n\n<img class=\"g-img\" src=\"assets/guide/delivery_2.png\" loading=\"lazy\" alt=\"안내 이미지\">\n\n<ul>\n<li>\n<b>(필수) </b><b><span class=\"em-pink\"><u>하나의 드라이브 링크</u></span></b> 생성 후<b> </b>’연애 / 프로포즈 / 야외스냅 / 스튜디오 웨딩‘ 폴더로 분류 및 정리 작업 필수<br /><br />→ 링크 여러개 보내주시지 마시고 하나의 드라이브 링크에 폴더 정리 꼭 부탁 드립니다<br />→ 정리가 되어 있지 않은 경우/ 너무 방대한 양의 파일을 주신 경우 다시 전달 요청드립니다 / 제작시간 평균 이상 소요됨 \n</li>\n<li>\n<b>(필수)</b> 비슷한 사진들은 묶어서 <span class=\"em-red\">파일명을 설정</span>해주세요 (ex. 1-1 / 1-2 / 1-3 , 2-1 / 2-2)\n</li>\n<li>\n가사 해석본(PDF) 파일, 음원 파일, 그 외 요청사항 정리(PDF) 등등 따로 전달주실 파일도 함께 넣어서 보내주세요 \n</li>\n<li>\n분류 및 정리가 끝난 후 구글 드라이브 링크를 <b>오브서화 카카오톡으로 전달해주세요 !</b>\n</li>\n</ul>\n\n\n\n<p class=\"sec-bar\">\n<b>3. 𝑵𝒂𝒗𝒆𝒓 𝑴𝒚 𝑩𝒐𝒙</b>\n</p>\n\n<hr class=\"g-hr\">\n\n<img class=\"g-img\" src=\"assets/guide/delivery_3.png\" loading=\"lazy\" alt=\"안내 이미지\">\n\n<ul>\n<li>\n<b>(필수) </b><b><span class=\"em-pink\"><u>하나의 드라이브 링크</u></span></b> 생성 후<b> </b>’연애 / 프로포즈 / 야외스냅 / 스튜디오 웨딩‘ 폴더로 분류 및 정리 작업 필수<br /><br />→ 링크 여러개 보내주시지 마시고 하나의 드라이브 링크에 폴더 정리 꼭 부탁 드립니다<br />→ 정리가 되어 있지 않은 경우/ 너무 방대한 양의 파일을 주신 경우 다시 전달 요청드립니다 / 제작시간 평균 이상 소요됨 \n</li>\n<li>\n<b>(필수)</b> 비슷한 사진들은 묶어서 <span class=\"em-red\">파일명을 설정</span>해주세요 (ex. 1-1 / 1-2 / 1-3 , 2-1 / 2-2)\n</li>\n<li>\n가사 해석본(PDF) 파일, 음원 파일, 그 외 요청사항 정리(PDF) 등등 따로 전달주실 파일도 함께 넣어서 보내주세요 \n</li>\n<li>\n분류 및 정리가 끝난 후 구글 드라이브 링크를 <b>오브서화 카카오톡으로 전달해주세요 !</b>\n</li>\n</ul>\n\n<hr class=\"g-hr\">\n\n"}, "revision": {"title": "✏️ 수정 단계 유의사항", "html": "<div class=\"callout pink\" style=\"margin-bottom:14px;\">\n<b>2027년 추가 수정 안내</b>\n<ul class=\"g-list\">\n<li>무료 수정은 <b>1회 (5구간)</b> 제공됩니다. (전체 구간 사전 지정 시 <b>1회 (3구간)</b>)</li>\n<li>수정 진행 후 <b>처음 모습(1차 편집본)으로 되돌리는 요청도 정식 수정 1회에 포함</b>됩니다.</li>\n<li>변경하실 이미지가 1차 전달 파일에 없는 새 파일이라면, 카카오톡 전송 시 화질 저하가 발생하므로 <b>반드시 메일(aubeseohwa@naver.com)로 다시 전달</b>해 주세요.</li>\n<li>동일한 사진(개인 보정 전/후만 다른 경우)이라도 새로 합성해야 하는 경우에는 <b>합성 파일 개수에 새로 카운팅</b>됩니다.</li>\n</ul></div><div class=\"callout\">\n𝗡𝗢𝗧𝗜𝗖𝗘\n\n<hr class=\"g-hr\">\n\n제품별 1차 편집본을 보내드린 후, 수정 요청 사항을 정리하실 때<br />참고하실 요소들을 아래에 정리해두었습니다.<br /><br />확인하신 뒤 양식에 맞게 수정 내용을 전달 부탁드립니다\n</div>\n\n\n\n<div class=\"callout\">\n<b>식전 영상 (mp.4)</b>\n\n<hr class=\"g-hr\">\n\n<details class=\"acc\"><summary>내용 확인하기</summary><div class=\"acc-body\">\n<ul>\n<li>\n<b><span class=\"em-red\">1회 (5구간)</span></b> 제공 (횟수로 차감) \n</li>\n<li>\n횟수로 차감되기 때문에 수정하고 싶은 사항은 정리 후 한꺼번에 전달해주세요.\n</li>\n<li>\n수정 횟수가 제한되어 있으므로, 신랑·신부님께서 확정된 의견을 <span class=\"em-red\">명확히 전달해 주신 후 작업을 진행</span>합니다.<br /><br />→“알아서 다시 해 달라”처럼 모호한 수정 요청은 반영하지 않습니다.<br />다만, 몇몇 사진을 보내주신 뒤 분위기에 맞는 파일을 골라 사용해 달라는 요청은 허용됩니다.\n</li>\n<li>\n수정하고 싶은 부분은 <b><span class=\"em-red\">“몇 분 몇 초 – 몇 분 몇 초”</span></b> 형태의 타임코드로 말씀해 주세요.<br /><br />→ 영상 편집 프로그램은 세세한 구간 단위로 나눠져 있는 경우가 많기 때문에, 정확한 수정 요청을 위해선 타임라인이 반드시 필요합니다.\n</li>\n</ul>\n</div></details>\n\n<details class=\"acc\"><summary>소요 시간</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li>보통 수정 사항을 전달받은 날로부터 2-3일(수요일 · 주말 및 공휴일 제외) 소요됩니다.<br /><br />다만 일정에 따라 더 소요될 경우 미리 안내드리고 있습니다.</li>\n<li>수정사항은 평일 상담가능시간(오후 3시) 이후에 보내주시면 다음날 오전 중으로 확인 후 연락드리고 있습니다.<br /><br />평일 오후 3시까지 전달 부탁드리며, 그 이후로 전달주실 경우에는 다음주 월요일 오전 중으로 확인 후 연락드리고 있습니다.</li>\n</ul>\n</div></details>\n\n<details class=\"acc\"><summary>유의 사항</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li>제작 전 모든 구간의 배치를 지정해주신 경우에는 1회 수정시, 가능한 수정 구간은 1회 (3구간)입니다.</li>\n<li>1차 편집본으로 되돌리는 수정 또한 정식 수정 범위에 포함되며, 이 경우 추가 비용이 발생할 수 있습니다.</li>\n<li>수정 작업이 완료된 이후에는, 1차 편집본 영상 파일이나 복수 선택을 통한 최종본 파일 전달은 불가능합니다. 따라서 수정 요청을 신중하게 주십시오.</li>\n<li>무료 수정 횟수를 모두 사용한 후에는, 추가로 수정이 필요할 경우 구간당 별도 비용이 발생합니다.</li>\n</ul>\n</div></details>\n</div>\n\n<div class=\"callout\">\n<b>영상 포스터 (mp.4)</b>\n\n<hr class=\"g-hr\">\n\n<details class=\"acc\"><summary>내용 확인하기</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li><b><span color=\"blue\">1회 가능</span></b>하십니다. (횟수로 차감)</li>\n<li><b><span color=\"blue\">디자인 레이아웃 및 폰트는 변경 불가합니다.</span></b></li>\n</ul>\n</div></details>\n\n<details class=\"acc\"><summary>소요 시간</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li>보통 수정 사항을 전달받은 날로부터 2-3일(수요일 · 주말 및 공휴일 제외) 소요됩니다.<br /><br />다만 일정에 따라 더 소요될 경우 미리 안내드리고 있습니다.</li>\n<li>수정사항은 평일 상담가능시간(오후 3시) 이후에 보내주시면 다음날 오전 중으로 확인 후 연락드리고 있습니다.<br /><br />평일 오후 3시까지 전달 부탁드리며, 그 이후로 전달주실 경우에는 다음주 월요일 오전 중으로 확인 후 연락드리고 있습니다.</li>\n</ul>\n</div></details>\n\n<details class=\"acc\"><summary>유의 사항</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li>무료 수정 횟수를 모두 사용한 후에는, 추가로 수정이 필요할 경우 구간당 별도 비용이 발생합니다.</li>\n</ul>\n</div></details>\n</div>\n\n<div class=\"callout\">\n<b>영상  청첩장 (mp.4)</b>\n\n<hr class=\"g-hr\">\n\n<details class=\"acc\"><summary>내용 확인하기</summary><div class=\"acc-body\">\n<ul>\n<li>\n<b><span class=\"em-pink\">1회 3구간 </span></b>제공 (횟수로 차감) \n</li>\n<li>\n<b><span class=\"em-pink\">음원, 디자인 레이아웃 및 폰트는 변경 불가합니다.</span></b>\n</li>\n<li>\n수정 횟수가 제한되어 있으므로, 신랑·신부님께서 확정된 의견을 <span class=\"em-red\">명확히 전달해 주신 후 작업을 진행</span>합니다.<br /><br />→“알아서 다시 해 달라”처럼 모호한 수정 요청은 반영하지 않습니다.\n</li>\n<li>\n수정하고 싶은 부분은 <b><span class=\"em-pink\">“몇 분 몇 초 – 몇 분 몇 초”</span></b> 형태의 타임코드로 말씀해 주세요.<br /><br />→ 영상 편집 프로그램은 세세한 구간 단위로 나눠져 있는 경우가 많기 때문에, 정확한 수정 요청을 위해선 타임라인이 반드시 필요합니다.\n</li>\n</ul>\n</div></details>\n\n<details class=\"acc\"><summary>소요 시간</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li>보통 수정 사항을 전달받은 날로부터 2-3일(수요일 · 주말 및 공휴일 제외) 소요됩니다.<br /><br />다만 일정에 따라 더 소요될 경우 미리 안내드리고 있습니다.</li>\n<li>수정사항은 평일 상담가능시간(오후 3시) 이후에 보내주시면 다음날 오전 중으로 확인 후 연락드리고 있습니다.<br /><br />평일 오후 3시까지 전달 부탁드리며, 그 이후로 전달주실 경우에는 다음주 월요일 오전 중으로 확인 후 연락드리고 있습니다.</li>\n</ul>\n</div></details>\n\n<details class=\"acc\"><summary>유의 사항</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li>1차 편집본으로 되돌리는 수정 또한 정식 수정 범위에 포함되며, 이 경우 추가 비용이 발생할 수 있습니다.</li>\n<li>수정 작업이 완료된 이후에는, 1차 편집본 영상 파일이나 복수 선택을 통한 최종본 파일 전달은 불가능합니다. 따라서 수정 요청을 신중하게 주십시오.</li>\n<li>무료 수정 횟수를 모두 사용한 후에는, 추가로 수정이 필요할 경우 구간당 별도 비용이 발생합니다.</li>\n</ul>\n</div></details>\n</div>\n\n<div class=\"callout\">\n<b>웨딩 포스터 (jpg)</b>\n\n<hr class=\"g-hr\">\n\n<details class=\"acc\"><summary>내용 확인하기</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li><b><span color=\"yellow\">1회 가능</span></b>하십니다. (횟수로 차감)</li>\n<li><b><span color=\"yellow\">디자인 레이아웃 및 폰트는 변경 불가합니다.</span></b></li>\n</ul>\n</div></details>\n\n<details class=\"acc\"><summary>소요 시간</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li>보통 수정 사항을 전달받은 날로부터 2-3일(수요일 · 주말 및 공휴일 제외) 소요됩니다.<br /><br />다만 일정에 따라 더 소요될 경우 미리 안내드리고 있습니다.</li>\n<li>수정사항은 평일 상담가능시간(오후 3시) 이후에 보내주시면 다음날 오전 중으로 확인 후 연락드리고 있습니다.<br /><br />평일 오후 3시까지 전달 부탁드리며, 그 이후로 전달주실 경우에는 다음주 월요일 오전 중으로 확인 후 연락드리고 있습니다.</li>\n</ul>\n</div></details>\n\n<details class=\"acc\"><summary>유의 사항</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li>무료 수정 횟수를 모두 사용한 후에는, 추가로 수정이 필요할 경우 구간당 별도 비용이 발생합니다.</li>\n</ul>\n</div></details>\n</div>\n\n<hr class=\"g-hr\">\n\n"}, "music": {"title": "🎵 영상 포스터 소장 음원 리스트 (50곡)", "html": "<div class=\"callout pink\">영상 포스터 제작 시 아래 소장 음원 리스트에서 선택하시거나, 원하시는 음원 파일을 폴더에 함께 넣어 보내주세요.</div>\n<div style=\"overflow-x:auto;margin-top:12px;\"><table class=\"m-tbl\"><thead><tr><th>구분</th><th>음원 제목</th><th>아티스트</th><th>길이</th></tr></thead><tbody><tr><td>국내 음원</td><td><b>Love Is All</b></td><td>검정치마</td><td>2분 44초</td></tr><tr><td>해외 음원</td><td><b>She</b></td><td>Elvis Costello</td><td>3분 8초</td></tr><tr><td>국내 음원</td><td><b>너의 모든 순간</b></td><td>도경수(D.O.)</td><td>3분 54초</td></tr><tr><td>국내 음원</td><td><b>Small girl (feat. 도경수(D.O.))</b></td><td>이영지</td><td>3분 10초</td></tr><tr><td>국내 음원</td><td><b>생각을 멈추다 보면</b></td><td>최유리</td><td>3분 16초</td></tr><tr><td>해외 음원</td><td><b>Still Falling For You</b></td><td>Ellie Goulding</td><td>4분</td></tr><tr><td>국내 음원</td><td><b>LOVE YA!</b></td><td>혁오 (HYUKOH)</td><td>4분 12초</td></tr><tr><td>국내 음원</td><td><b>It&#x27;s You</b></td><td>헨리</td><td>3분 51초</td></tr><tr><td>국내 음원</td><td><b>I&#x27;m Always by Your Side</b></td><td>존박</td><td>3분 50초</td></tr><tr><td>국내 음원</td><td><b>D-DAY</b></td><td>휘인</td><td>3분 10초</td></tr><tr><td>국내 음원</td><td><b>perhaps love (사랑인가요)</b></td><td>김민석</td><td>03분 59초</td></tr><tr><td>국내 음원</td><td><b>Antifreeze</b></td><td>백예린</td><td>4분 10초</td></tr><tr><td>국내 음원</td><td><b>사랑의 언어</b></td><td>김민석</td><td>3분 5초</td></tr><tr><td>국내 음원</td><td><b>사랑</b></td><td>최유리</td><td>3분 33초</td></tr><tr><td>국내 음원</td><td><b>그댄 달라요</b></td><td>한예슬</td><td>3분 37초</td></tr><tr><td>국내 음원</td><td><b>파테코 &amp; Kid Wine</b></td><td>작은 날</td><td>4분 12초</td></tr><tr><td>국내 음원</td><td><b>바다에 적신 햇무리 반지</b></td><td>원위</td><td>3분 50초</td></tr><tr><td>국내 음원</td><td><b>Irene</b></td><td>Jimmy Brown</td><td>3분 20초</td></tr><tr><td>국내 음원</td><td><b>커플</b></td><td>젝스키스</td><td>4분 10초</td></tr><tr><td>해외 음원</td><td><b>Before You</b></td><td>Benson Boone</td><td>3분 08초</td></tr><tr><td>국내 음원</td><td><b>우리 사랑은</b></td><td>찰리빈웍스</td><td>3분 26초</td></tr><tr><td>국내 음원</td><td><b>1-4-3</b></td><td>백예린</td><td>3분 28초</td></tr><tr><td>해외 음원</td><td><b>faith</b></td><td>stevie wonder</td><td>2분 42초</td></tr><tr><td>국내 음원</td><td><b>한 걸음씩 발맞춰서</b></td><td>홍대광</td><td>3분 15초</td></tr><tr><td>국내 음원</td><td><b>자꾸만 웃게 돼</b></td><td>부석순</td><td>3분 33초</td></tr><tr><td>국내 음원</td><td><b>내게 사랑이 뭐냐고 물어본다면</b></td><td>로이킴</td><td>3분 43초</td></tr><tr><td>국내 음원</td><td><b>Love on the canvas</b></td><td>소희 (HOHEE)</td><td>3분 12초</td></tr><tr><td>국내 음원</td><td><b>이름이 맘에 든다는 이유만으로</b></td><td>가을방학</td><td>4분 14초</td></tr><tr><td>해외 음원</td><td><b>Just the Way You Are</b></td><td>Bruno Mars</td><td>3분 40초</td></tr><tr><td>국내 음원</td><td><b>사랑의 이름으로!</b></td><td>잔나비 (feat. 카리나 of aespa)</td><td>3분 25초</td></tr><tr><td>국내 음원</td><td><b>로맨틱 선데이</b></td><td>카더가든</td><td>3분 50초</td></tr><tr><td>국내 음원</td><td><b>사진</b></td><td>육성재 김남주</td><td>3분 42초</td></tr><tr><td>국내 음원</td><td><b>우리 사랑은 필름 같았으면 해요</b></td><td>그_냥</td><td>4분 4초</td></tr><tr><td>국내 음원</td><td><b>달리 표현할 수 없어요</b></td><td>로이킴</td><td>3분 56초</td></tr><tr><td>국내 음원</td><td><b>매일 크리스마스</b></td><td>다비치</td><td>3분 8초</td></tr><tr><td>해외 음원</td><td><b>You !</b></td><td>Lany</td><td>4분 34초</td></tr><tr><td>국내 음원</td><td><b>한시 오분</b></td><td>검정 치마</td><td>4분</td></tr><tr><td>해외 음원</td><td><b>Sunny days</b></td><td>Wave to earth</td><td>4분 09초</td></tr><tr><td>해외 음원</td><td><b>Pure imagination</b></td><td>Timothee Challamet</td><td>3분 08초</td></tr><tr><td>해외 음원</td><td><b>Summer</b></td><td>The Volunteers</td><td>4분 11초</td></tr><tr><td>해외 음원</td><td><b>I do too</b></td><td>The Reflows</td><td>3분 14초</td></tr><tr><td>해외 음원</td><td><b>Close to you</b></td><td>The Carpenters</td><td>4분 36초</td></tr><tr><td>해외 음원</td><td><b>Lover</b></td><td>Taylor Swift</td><td>3분 41초</td></tr><tr><td>해외 음원</td><td><b>Sheluvme</b></td><td>Tai Verdes</td><td>2분 31초</td></tr><tr><td>해외 음원</td><td><b>Until I found you</b></td><td>Stephen Sanchez</td><td>2분 58초</td></tr><tr><td>해외 음원</td><td><b>Summer is for Falling in love</b></td><td>Sarah Kang</td><td>3분 06초</td></tr><tr><td>해외 음원</td><td><b>It&#x27;s you</b></td><td>Ramzi</td><td>3분 05초</td></tr><tr><td>해외 음원</td><td><b>At My Worst</b></td><td>Pink Sweat$</td><td>2분 50초</td></tr><tr><td>해외 음원</td><td><b>Nevertheless</b></td><td>Peder Elias</td><td>3분 21초</td></tr><tr><td>해외 음원</td><td><b>Dive</b></td><td>Olivia Dean</td><td>3분 21초</td></tr></tbody></table></div>"}, "premovie": {"title": "🎬 식전영상 가이드라인", "html": "<div class=\"callout\">\n자세한 내용은 ‘▶’ 부분을 클릭하시면<br />확인하실 수 있습니다.\n</div>\n\n\n\n<div class=\"callout\">\n<b>파일 정리 관련 (** 필수)</b>\n\n<hr class=\"g-hr\">\n\n<details class=\"acc\"><summary><b>1번. </b>자료 컨디션 체크하기</summary><div class=\"acc-body\">\n❶ <span class=\"em-sub\">자료는 JPG, PNG, MP4 등 일반적인 포맷으로 제출해 주세요. </span>\n\n❷ <span class=\"em-sub\">이미지 파일 해상도는 ‘300*300’이상인지 확인해주세요</span>\n\n❸ <span class=\"em-sub\">이미지의 규격이 5,000이상인 경우에는 규격 Down</span>\n\n❹ <span class=\"em-sub\">동영상 파일은 HDR 제거해서 제출해주세요.</span>\n</div></details>\n\n<details class=\"acc\"><summary><b>2번. </b>자료 정리 체크하기</summary><div class=\"acc-body\">\n❶ <span class=\"em-sub\">파일 정리는 신중하게 해주세요. (원본과 엽사도 보내주시면 사용에 동의하신 걸로 간주됩니다.)</span>\n\n❷ <span class=\"em-sub\">중복되는 파일이 없도록 다시 한 번 확인해 주세요.(밝기나 필터만 다른 이미지들은 신랑·신부님께서 서로 상의하신 후, 한 장만 선택해 주시는 것이 좋습니다.)</span>\n\n❸ <b><span class=\"em-red\"><u>모든</u></span></b><b><u> </u></b><b><span class=\"em-red\"><u>연애 웨딩 파일들</u></span></b><span class=\"em-red\">은 비슷한 이미지들끼리 </span><b><span class=\"em-red\">파일명</span></b><span class=\"em-red\">을 설정해주세요. (ex. 1-1 / 1-2 / 1-3)</span>\n\n<div class=\"callout\">\n저희 영상은 비슷한 무드의 이미지를 배치해 영상미와 퀄리티를 극대화하는 것이 특징입니다.<br /><br />그래서 번거로우시더라도 세부적인 파일 분류를 부탁드리고 있는데요.<br />최근 들어 <b><span class=\"em-red\">비슷한 사진들끼리</span></b> <b><span class=\"em-red\">소량 단위가 아닌 크게 크게 담아주시는 경우가 있습니다. (ex.1-1…1-31)<br /></span></b><br /><span class=\"em-red\">너무 크게 나눠서 정리해주시는 경우에는 </span><span class=\"em-red\"><u>다시 정리 요청드릴 예정인 점 참고해주세요 !</u></span>\n</div>\n\n<div class=\"callout\">\n간혹 파일명이 아닌 폴더명을 정리해주시는 경우도 있는데<br /><br />이런 경우에는 오히려 파일 파악이 어려워 제작 난이도가 무척 높아집니다. 폴더명이 아닌 파일명을 정리해주시는 걸 권장드립니다.\n\n<span class=\"em-pink\">\\[잘못된 정리 방법 모습 - </span><b><span class=\"em-pink\">폴더 생성 후 사진을 한꺼번에 넣어주신 모습</span></b><span class=\"em-pink\">\\]</span>\n\n<img class=\"g-img\" src=\"assets/guide/premovie_4.png\" loading=\"lazy\" alt=\"안내 이미지\">\n</div>\n\n❹ <span class=\"em-sub\">꼭 담고 싶은 파일은 파일명에 따로 표시해주세요.</span><br /><br /><span class=\"em-red\"><u>✦ 파일 정리가 되어 있지 않은 경우 다시 요청드리며, 그로 인한 일정 차질은 제작자의 책임이 아닙니다.</u></span>\n</div></details>\n\n<details class=\"acc\"><summary><b>3번. </b>폴더별 자료 정리하기</summary><div class=\"acc-body\">\n<p>\n❶ <span class=\"em-sub\">‘연애, 프로포즈, 웨딩’ 폴더를 만든 후에 그에 맞게 파일들을 담아주세요. (프로포즈 파일이 따로 없는 경우 제외해주셔도 됩니다)</span><br /><br />✦ 가사 해석본(PDF) 파일, 음원 파일, 그 외 요청사항 정리(PDF) 등등 따로 전달주실 파일도 함께 넣어서 보내주세요 \n</p>\n</div></details>\n\n<details class=\"acc\"><summary><b>4번. </b>필요한 파일 갯수</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li><span class=\"em-sub\">선택하신 음원의 길이와 보내주신 파일들의 상태에 따라 사용되는 사진 수는 달라질 수 있으며, </span><b><span class=\"em-red\">최소 80장 \\~ 최대 150장</span></b><span class=\"em-sub\">까지 파일을 받고 있습니다.</span></li>\n<li><span class=\"em-sub\">식전영상에는 보통 최소 50 -  최대 110장까지 사용되며, 150장은 여유있게 보내주실 수 있도록 안내드린 수치입니다.<br /><br />그 이상으로 보내주실 경우, 내용 확인이 어려워지고 영상의 퀄리티에도 영향을 줄 수 잇어서<br /><br /> 파일 갯수 150장이 초과할 경우 파일 정리를 다시 요청드리며, 그로 인한 일정 차질은 제작자의 책임이 아닙니다</span>.</li>\n</ul>\n</div></details>\n\n<details class=\"acc\"><summary><b>5번. </b>편한 방법으로 파일 전달하기 <a href=\"https://aubeseohwa.notion.site/28c934f2dc668012a985d62f75baa96c?source=copy_link\" target=\"_blank\" rel=\"noopener\" class=\"g-link\"><i><span class=\"em-red\">(*게시판 글 참고)</span></i></a></summary><div class=\"acc-body\">\n<img class=\"g-img\" src=\"assets/guide/premovie_5.png\" loading=\"lazy\" alt=\"안내 이미지\">\n\n<ul class=\"g-list\">\n<li><b>(메일 발송시 필수) </b><span class=\"em-sub\">파일 제목 : 1차 편집본 수령 날짜 \\_ 신랑신부님 성함</span></li>\n<li><b>(메일 발송시 필수)</b> <span class=\"em-sub\">파일은 꼭 압축(zip)해서 보내주세요 (화질이 깨질 위험이 있어요)</span></li>\n<li><b>(메일 발송시 필수) </b><span class=\"em-sub\">메일 발송 완료 후 확인차 카톡 남겨주세요</span></li>\n<li><b>(그 외 발송시 필수) </b><b><span class=\"em-pink\"><u>하나의 드라이브 링크</u></span></b> <span class=\"em-sub\">생성 후</span><b><span class=\"em-sub\"> </span></b><span class=\"em-sub\">’연애 / 프로포즈 / 야외스냅 / 스튜디오 웨딩‘ 폴더로 분류 및 정리 작업 필수</span></li>\n</ul>\n</div></details>\n</div>\n\n<div class=\"callout\">\n<b>그 외 확인이 필요한 부분</b>\n\n<hr class=\"g-hr\">\n\n<details class=\"acc\"><summary>음원</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li><span class=\"em-sub\">제작 시작 전까지는 </span><b><span class=\"em-sub\">1회 변경 가능</span></b><span class=\"em-sub\">하며, 제작이 시작된 이후에는 변경이 불가능합니다.<br /><br />만약 주문서 제출 후 음원 변경을 원하시는 분들은 천천히 고민해 보시고, 파일을 전달해 주실 때 변경을 원하시는 음원을 함께 알려주시면 해당 음원으로 제작해 드리겠습니다.</span></li>\n<li><span class=\"em-sub\">가끔 제작사에서 음원 구매가 제한되어 있는 경우가 있어, 이럴 땐 </span><b><span class=\"em-sub\">음원 변경 요청</span></b><span class=\"em-sub\">을 드릴 수 있습니다. ( 대표 음원 : Lauv - Steal The Show (From \"Elemental\"))</span></li>\n<li><span class=\"em-sub\">음원 길이는 <b>1곡 · 3분 30초 이하</b>가 기본 기준입니다. 초과 시 1절→2절 하이라이트 연결 편집(<b>+10,000원</b>) 또는 풀버전/2곡 연결(사전 별도 문의)로 진행됩니다.</span></li>\n<li><span class=\"em-sub\">음원 길이 편집은 별도로 제공하지 않습니다. 다만, 길이 편집된 음원 파일을 보내주시면 해당 음원에 맞춰 제작해 드립니다.</span></li>\n<li><span class=\"em-sub\">오브서화는 템플릿을 사용해서 제작하는 것이 아닌 보내주신 자료에 맞춰 커스텀으로 제작되기 때문에,<br /><br />제작 이후 음원 변경은 동영상 하나를 추가로 더 제작하는 것으로 간주되며 그에 맞게 가격 안내를 추가로 해드리고 있습니다.</span></li>\n</ul>\n</div></details>\n\n<details class=\"acc\"><summary>음원 가사 해석본</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li><span class=\"em-sub\">해외 음원을 사용하시는 경우, 취향에 따라 가사 해석이 달라질 수 있으므로, 원하시는 </span><b><span class=\"em-sub\">가사 해석본을 정리한 PDF 파일</span></b><span class=\"em-sub\">을 함께 요청드립니다.</span></li>\n<li><span class=\"em-sub\">제작이 시작된 이후에는 가사 전체를 수정할 수 없으니, 신중히 정리 부탁드립니다. (일부 수정은 가능합니다.)</span></li>\n<li><span class=\"em-sub\">샘플 영상이나 해석 내용과 동일하게 진행하기 원하시거나, 따로 파일 준비가 어려우신 경우 가사 수정이 불가한 점을 미리 인지해 주시면, 저희가 준비해 둔 가사 해석본으로 작업해 드리겠습니다. </span><i><span class=\"em-sub\">(이 부분에 해당하시는 경우 파일 전달해주실 때 함께 말씀해주세요)<br /><br /></span></i><span class=\"em-red\"><u>✦국내 음원으로 제작하시는 분들은 제외인 사항입니다.</u></span></li>\n</ul>\n</div></details>\n\n<details class=\"acc\"><summary>파일 전달 기한</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li><span class=\"em-sub\">예약 상담시 신랑 신부님께 전달드린 파일 전달기한을 꼭 지켜주세요.</span></li>\n<li><span class=\"em-sub\">보정본 수령 연기로 인한 예약 일정 변경은 사전에 협의 필요하며, 상황에 따라 긴급제작 비용이 발생할 수 있습니다.</span></li>\n</ul>\n</div></details>\n\n<details class=\"acc\"><summary>요청사항이 있을 경우</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li><span class=\"em-sub\">텍스트로 소통을 진행하다 보니 소통의 오류를 방지하고자, 요청사항을 PDF파일로 정리해서 메일 전달주실 때 함께 전달주시는 걸 권장드리고 있습니다 !</span></li>\n</ul>\n</div></details>\n\n<details class=\"acc\"><summary>추가 제작 제품이 있을 경우</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li><span class=\"em-sub\">사용하고 싶은 이미지를 따로 표시해주시거나, 폴더를 따로 생성해서 담아주세요 !</span></li>\n</ul>\n</div></details>\n</div>\n\n<div class=\"callout\">\n<b>예쁜 식전영상 제작을 위한 작은 TIP</b>\n\n<hr class=\"g-hr\">\n\n<details class=\"acc\"><summary>연애 웨딩 비슷한 사진 3장씩 묶어서 보내주세요 !</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li><span class=\"em-sub\">저희 영상은 </span><span class=\"em-sub\"><u>중간에 3컷 콜라주 디자인을 담아드리는 것이 가장 큰 특징</u></span><span class=\"em-sub\">입니다.<br />이때, 가로형태 보다는 ‘세로’형태로 보내주시는 걸 권장드립니다. (가로인 경우에는 얼굴이 잘려요)<br /><br /></span><b><span class=\"em-pink\">➀ 신랑님 단독 사진 / 커플 사진 / 신부님 단독사진 (연애)</span></b></li>\n</ul>\n  <img class=\"g-img\" src=\"assets/guide/premovie_6.png\" loading=\"lazy\" alt=\"안내 이미지\">\n\n  <img class=\"g-img\" src=\"assets/guide/premovie_7.png\" loading=\"lazy\" alt=\"안내 이미지\">\n\n  <p>\n  <b><span class=\"em-pink\"><br />② 신랑님 단독 사진 / 커플 사진 / 신부님 단독사진 (웨딩)</span></b>\n  </p>\n\n  <img class=\"g-img\" src=\"assets/guide/premovie_8.png\" loading=\"lazy\" alt=\"안내 이미지\">\n\n  <img class=\"g-img\" src=\"assets/guide/premovie_9.png\" loading=\"lazy\" alt=\"안내 이미지\">\n\n  <p>\n  <b><span class=\"em-pink\"><br />③ 동일한 컨셉 3장으로 구성 (연애)</span></b>\n  </p>\n\n  <img class=\"g-img\" src=\"assets/guide/premovie_10.png\" loading=\"lazy\" alt=\"안내 이미지\">\n\n  <img class=\"g-img\" src=\"assets/guide/premovie_11.png\" loading=\"lazy\" alt=\"안내 이미지\">\n\n  <p>\n  <b><span class=\"em-pink\"><br />④ 동일한 컨셉 3장으로 구성 (웨딩)</span></b>\n  </p>\n\n  <img class=\"g-img\" src=\"assets/guide/premovie_12.png\" loading=\"lazy\" alt=\"안내 이미지\">\n\n  <img class=\"g-img\" src=\"assets/guide/premovie_13.png\" loading=\"lazy\" alt=\"안내 이미지\">\n\n  <img class=\"g-img\" src=\"assets/guide/premovie_14.png\" loading=\"lazy\" alt=\"안내 이미지\">\n</div></details>\n\n<details class=\"acc\"><summary>3컷 콜라주 때 <b><span color=\"blue\">‘다른 장소 똑같은 자세’</span></b> 보다는 <b><span class=\"em-pink\">‘같은 장소 다른 포즈’</span></b>로 촬영하신 게 더 예뻐요 !</summary><div class=\"acc-body\">\n<b><span class=\"em-pink\">➀ 비슷한 사진 1 / 비슷한 사진 2 / 비슷한 사진 3</span></b>\n\n<img class=\"g-img\" src=\"assets/guide/premovie_15.png\" loading=\"lazy\" alt=\"안내 이미지\">\n</div></details>\n\n<details class=\"acc\"><summary>담고 싶은 꽃 선물이나 여행 풍경 사진도 함께 보내주세요 !</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li><span class=\"em-sub\">3컷 콜라주 구간 배경 이미지도 신랑신부님의 사진으로 채워드리는데 간혹 깔끔하지 못한 경우에는 따로 보내주신 꽃, 풍경사진, 소품사진 등등을 활용해서 최대한 분위기 있게 담아드리고 있어요. </span><i><span class=\"em-red\">(이런 경우 ‘기타’ 폴더를 따로 생성해서 담아주세요)</span></i></li>\n</ul>\n</div></details>\n\n<details class=\"acc\"><summary>연애 사진는 1컷 보다는 <b>2컷 이상씩</b> 보내주세요 !</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li><span class=\"em-sub\">연애 사진은 대체로 합성이 불가하기 때문에 1컷씩 보내주실 경우 활용하는 데에 한계가 있을 수 있습니다.<br /><br />2컷씩 보내주실 때에도 최대한 비슷한 이미지들로 묶어서 보내주시는 걸 권장드립니다.<br /><br /></span><b><span class=\"em-pink\">2컷 콜라주로 담은 모습 ➀</span></b></li>\n</ul>\n  <img class=\"g-img\" src=\"assets/guide/premovie_16.png\" loading=\"lazy\" alt=\"안내 이미지\">\n\n  \n\n  <p>\n  <b><span class=\"em-pink\">2컷 콜라주로 담은 모습 ➁</span></b>\n  </p>\n\n  <img class=\"g-img\" src=\"assets/guide/premovie_17.png\" loading=\"lazy\" alt=\"안내 이미지\">\n</div></details>\n</div>\n\n<hr class=\"g-hr\">\n\n"}, "serenade": {"title": "🎤 축가영상 (Serenade) 가이드라인", "html": "<div class=\"callout\">자세한 내용은 아래 항목을 눌러 확인해 주세요.</div>\n<div class=\"callout\"><b>파일 정리 관련 (** 필수)</b><hr class=\"g-hr\">\n<details class=\"acc\" open><summary>1번. 자료 컨디션 체크하기</summary><div class=\"acc-body\"><ul class=\"g-list\">\n<li>자료는 JPG, PNG, MP4 등 일반적인 포맷으로 제출해 주세요.</li>\n<li>이미지 파일 해상도는 <b>300×300 이상</b>인지 확인해 주세요.</li>\n<li>동영상 파일은 <b>HDR 제거</b> 후 제출해 주세요.</li>\n</ul></div></details>\n<details class=\"acc\" open><summary>2번. 음원 및 자료 전달</summary><div class=\"acc-body\"><ul class=\"g-list\">\n<li>가사·싱크 작업에 사용하실 <b>음원 파일</b>을 폴더에 꼭 함께 넣어 주세요.</li>\n<li><b>(메일 발송 시 필수)</b> 파일 제목 : <code>1차 편집본 수령 날짜 _ 신랑신부님 성함</code> / 압축(.zip) 전달 / 발송 후 카톡 확인 연락 필수</li>\n</ul></div></details></div>"}, "vposter": {"title": "🎞️ 영상 포스터 가이드라인", "html": "<div class=\"callout\">\n자세한 내용은 ‘▶’ 부분을 클릭하시면<br />확인하실 수 있습니다.\n</div>\n\n\n\n\n\n\n\n<div class=\"callout\">\n<b>파일 정리 관련 (** 필수)</b>\n\n<hr class=\"g-hr\">\n\n<details class=\"acc\"><summary><b>1번.  </b>자료 컨디션 체크하기</summary><div class=\"acc-body\">\n❶ <span class=\"em-sub\">자료는 JPG, PNG 일반적인 포맷으로 제출해 주세요. </span>\n\n❷ <span class=\"em-sub\">이미지 파일 해상도는 ‘300*300’이상인지 확인해주세요</span>\n</div></details>\n\n<details class=\"acc\"><summary><b>2번. </b>편한 방법으로 파일 전달하기 <a href=\"https://aubeseohwa.notion.site/28c934f2dc668012a985d62f75baa96c?source=copy_link\" target=\"_blank\" rel=\"noopener\" class=\"g-link\"><i><span class=\"em-red\">(*게시판 글 참고)</span></i></a></summary><div class=\"acc-body\">\n<img class=\"g-img\" src=\"assets/guide/vposter_26.png\" loading=\"lazy\" alt=\"안내 이미지\">\n\n<ul class=\"g-list\">\n<li><b>(메일 발송시 필수) </b><span class=\"em-sub\">파일 제목 : 1차 편집본 수령 날짜 \\_ 신랑신부님 성함</span></li>\n<li><b>(메일 발송시 필수) </b><span class=\"em-sub\">메일 발송 완료 후 확인차 카톡 남겨주세요</span></li>\n</ul>\n\n<br /><span class=\"em-red\">✦ 원하시는 음원으로 제작시 음원 파일도 폴더에 함께 넣어서 보내주세요 </span>\n</div></details>\n</div>\n\n<div class=\"callout\">\n<b>그 외 확인이 필요한 부분</b>\n\n<hr class=\"g-hr\">\n\n<details class=\"acc\"><summary>음원</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li><span class=\"em-sub\">해당 제품은 오브서화의 음원 리스트 중에서 선택하셔서 제작 가능하지만, 원하시는 음원이 따로 있으시면 음원 파일을 같이 보내주시면 해당 음원으로 제작해 드립니다.</span></li>\n<li><span class=\"em-sub\">오브서화가 소장하고 있는 음원리스트 확인이 필요하신 분들은 아래 링크 클릭해주세요 !<br /></span><span class=\"em-sub\"><mention url=\"https://app.notion.com/p/28d934f2dc6680f5b66acdfd29afc221\">영상 포스터 제작 시 음원 확인</mention></span><span class=\"em-sub\"> </span></li>\n</ul>\n</div></details>\n\n<details class=\"acc\"><summary>파일 전달 기한</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li><span class=\"em-sub\">예약 상담시 신랑 신부님께 전달드린 파일 전달기한을 꼭 지켜주세요.</span></li>\n<li><span class=\"em-sub\">보정본 수령 연기로 인한 예약 일정 변경은 사전에 협의 필요하며, 상황에 따라 긴급제작 비용이 발생할 수 있습니다.</span></li>\n</ul>\n</div></details>\n</div>\n\n<div class=\"callout\">\n<b>영상 포스터 디자인 확인하기</b>\n\n<hr class=\"g-hr\">\n\n<details class=\"acc\"><summary>기본 해상도(1920*1080)로 제작</summary><div class=\"acc-body\">\n<video source=\"notion-file://28c934f2-dc66-80dd-bc7e-da2ad9721fa8/76b6a78e-d2ae-4cc5-9458-9079bdd6e82b/%E1%84%80%E1%85%B5%E1%86%B7%E1%84%83%E1%85%A1%E1%84%89%E1%85%A9%E1%86%B7%E1%84%82%E1%85%B5%E1%86%B7_%E1%84%8B%E1%85%A7%E1%86%BC%E1%84%89%E1%85%A1%E1%86%BC%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5.mp4#notion_record=block.29b934f2-dc66-80b2-aa4a-c26d182e0be1.d70e92d4-8fef-433b-951d-9bd5d23e2e36\" />\n</div></details>\n\n<details class=\"acc\"><summary>그 외 해상도로 제작</summary><div class=\"acc-body\">\n<ul class=\"g-list\">\n<li><span class=\"em-sub\"><u>기본 해상도 외에 가로로 긴 해상도</u></span><span class=\"em-sub\">의 경우에는 양 옆에 신랑 신부님 단독 이미지 혹은 커플 이미지를 고정으로 두고 가운데 부분만 영상 포스터 영상이 반복되게끔 제작해드리고 있습니다.</span><span class=\"em-red\"><br /></span></li>\n</ul>\n  <video source=\"notion-file://28c934f2-dc66-80dd-bc7e-da2ad9721fa8/ee8c0a8a-b1f9-490a-9ddc-d0103ee0e768/%28%E1%84%8E%E1%85%AC%E1%84%8C%E1%85%A9%E1%86%BC%29_%E1%84%92%E1%85%A9%E1%86%BC%E1%84%8C%E1%85%B5%E1%84%89%E1%85%AE%E1%84%82%E1%85%B5%E1%86%B7_%E1%84%8B%E1%85%A7%E1%86%BC%E1%84%89%E1%85%A1%E1%86%BC%E1%84%91%E1%85%A9%E1%84%89%E1%85%B3%E1%84%90%E1%85%A5.mp4#notion_record=block.29b934f2-dc66-8069-bb2a-e5cc07be5bbe.d70e92d4-8fef-433b-951d-9bd5d23e2e36\" />\n\n  <p>\n  <i><span class=\"em-red\">(위의 샘플 영상은 4736*1536 사이즈 입니다.)</span></i>\n  </p>\n</div></details>\n</div>\n\n<hr class=\"g-hr\">\n\n"}, "wposter": {"title": "🖼️ 웨딩 포스터 가이드라인", "html": "<div class=\"callout\">\n자세한 내용은 ‘▶’ 부분을 클릭하시면<br />확인하실 수 있습니다.\n</div>\n\n\n\n\n\n\n\n<div class=\"callout\">\n<b>파일 정리 관련 (** 필수)</b>\n\n<hr class=\"g-hr\">\n\n<details class=\"acc\"><summary><b>1번.</b> 자료 컨디션 체크하기</summary><div class=\"acc-body\">\n❶ <span class=\"em-sub\">자료는 JPG, PNG 일반적인 포맷으로 제출해 주세요. </span>\n\n❷ <span class=\"em-sub\">이미지 파일 해상도는 ‘300*300’이상인지 확인해주세요</span>\n</div></details>\n\n<details class=\"acc\"><summary><b>2번.</b> 편한 방법으로 파일 전달하기 <a href=\"https://aubeseohwa.notion.site/28c934f2dc668012a985d62f75baa96c?source=copy_link\" target=\"_blank\" rel=\"noopener\" class=\"g-link\"><i><span class=\"em-red\">(*게시판 글 참고)</span></i></a></summary><div class=\"acc-body\">\n<img class=\"g-img\" src=\"assets/guide/wposter_18.png\" loading=\"lazy\" alt=\"안내 이미지\">\n\n<ul class=\"g-list\">\n<li><b>(메일 발송시 필수) </b><span class=\"em-sub\">파일 제목 : 1차 편집본 수령 날짜 \\_ 신랑신부님 성함</span></li>\n<li><b>(메일 발송시 필수) </b><span class=\"em-sub\">메일 발송 완료 후 확인차 카톡 남겨주세요</span></li>\n</ul>\n</div></details>\n</div>\n\n<div class=\"callout\">\n<b>웨딩 포스터 디자인 확인하기</b>\n\n<hr class=\"g-hr\">\n\n<details class=\"acc\"><summary>메인 포스터 (단품)</summary><div class=\"acc-body\">\n<img class=\"g-img\" src=\"assets/guide/wposter_19.jpg\" loading=\"lazy\" alt=\"안내 이미지\">\n</div></details>\n\n<details class=\"acc\"><summary>메인 + 단색 포스터</summary><div class=\"acc-body\">\n<columns>\n<column ratio=\"50\">\n<img class=\"g-img\" src=\"assets/guide/wposter_20.png\" loading=\"lazy\" alt=\"안내 이미지\">\n</column>\n<column ratio=\"50\">\n<img class=\"g-img\" src=\"assets/guide/wposter_21.png\" loading=\"lazy\" alt=\"안내 이미지\">\n</column>\n</columns>\n</div></details>\n\n<details class=\"acc\"><summary>메인 + 메인 포스터</summary><div class=\"acc-body\">\n<columns>\n<column ratio=\"50\">\n<img class=\"g-img\" src=\"assets/guide/wposter_22.png\" loading=\"lazy\" alt=\"안내 이미지\">\n\n<img class=\"g-img\" src=\"assets/guide/wposter_23.png\" loading=\"lazy\" alt=\"안내 이미지\">\n</column>\n<column ratio=\"50\">\n<img class=\"g-img\" src=\"assets/guide/wposter_24.png\" loading=\"lazy\" alt=\"안내 이미지\">\n\n<img class=\"g-img\" src=\"assets/guide/wposter_25.png\" loading=\"lazy\" alt=\"안내 이미지\">\n</column>\n</columns>\n</div></details>\n\n<details class=\"acc\"><summary>메인 + 메인 + 단색 포스터</summary><div class=\"acc-body\">\n<i><span class=\"em-red\">(곧 공개 예정)</span></i>\n</div></details>\n</div>\n\n<hr class=\"g-hr\">\n\n"}, "thankyou": {"title": "💌 땡큐 카드 가이드라인", "html": "<div class=\"callout\">\n자세한 내용은 ‘▶’ 부분을 클릭하시면<br />확인하실 수 있습니다.\n</div>\n\n\n\n<div class=\"callout\">\n<b>파일 정리 관련 (** 필수)</b>\n\n<hr class=\"g-hr\">\n\n<details class=\"acc\"><summary>1번. 자료 컨디션 체크하기</summary><div class=\"acc-body\">\n❶ <span class=\"em-sub\">자료는 JPG, PNG 일반적인 포맷으로 제출해 주세요. </span>\n\n❷ <span class=\"em-sub\">이미지 파일 해상도는 ‘300*300’이상인지 확인해주세요</span>\n</div></details>\n\n<details class=\"acc\"><summary>2번. 편한 방법으로 파일 전달하기 <a href=\"https://aubeseohwa.notion.site/28c934f2dc668012a985d62f75baa96c?source=copy_link\" target=\"_blank\" rel=\"noopener\" class=\"g-link\"><i><span class=\"em-red\">(*게시판 글 참고)</span></i></a></summary><div class=\"acc-body\">\n<img class=\"g-img\" src=\"assets/guide/thankyou_27.png\" loading=\"lazy\" alt=\"안내 이미지\">\n\n<ul class=\"g-list\">\n<li><b>(메일 발송시 필수) </b><span class=\"em-sub\">파일 제목 : 1차 편집본 수령 날짜 \\_ 신랑신부님 성함</span></li>\n<li><b>(메일 발송시 필수) </b><span class=\"em-sub\">메일 발송 완료 후 확인차 카톡 남겨주세요</span></li>\n</ul>\n</div></details>\n</div>\n\n<div class=\"callout\">\n<b>땡큐카드 디자인 확인하기</b>\n\n<hr class=\"g-hr\">\n\n<img class=\"g-img\" src=\"assets/guide/thankyou_28.png\" loading=\"lazy\" alt=\"안내 이미지\">\n</div>\n\n<hr class=\"g-hr\">\n\n"}};
+  var dlg = document.getElementById("gModal");
+  var gmTitle = document.getElementById("gmTitle");
+  var gmBody = document.getElementById("gmBody");
+  document.querySelectorAll("[data-modal]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var item = MODALS[btn.dataset.modal];
+      if(!item) return;
+      gmTitle.textContent = item.title;
+      gmBody.innerHTML = item.html;
+      dlg.showModal();
+      gmBody.scrollTop = 0;
+    });
   });
+  document.getElementById("gmClose").addEventListener("click", function(){ dlg.close(); });
+  dlg.addEventListener("click", function(e){ if(e.target === dlg) dlg.close(); });
 })();
 </script>
 </body>
