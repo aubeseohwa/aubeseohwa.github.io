@@ -466,6 +466,59 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 @media(min-width:900px){.page-lead{margin-top:12px;font-size:14px}}
 .page-hero + .section{border-top:0;padding-top:34px}
 @media(min-width:900px){.page-hero + .section{padding-top:58px}}
+/* ── Deadline calendar calculator ───────────────────────────── */
+.calc-card{
+  background:var(--card,#fff);border:1px solid var(--line);border-radius:var(--r,16px);
+  padding:20px 18px;max-width:540px;margin-top:16px;
+}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.cal-title{font-size:15.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+.cal-nav{display:flex;gap:6px}
+.cal-btn{
+  width:32px;height:32px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;
+  font-size:15px;line-height:1;transition:border-color .15s,background .15s;
+}
+.cal-btn:hover{border-color:#ccc;background:#fafafa}
+.cal-week,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-week{margin-bottom:6px;font-size:11.5px;font-weight:600;color:var(--sub)}
+.cal-week span:first-child{color:#c96b7e}
+.cal-week span:last-child{color:#6a82b5}
+.cal-day{
+  position:relative;height:38px;border-radius:10px;border:1px solid transparent;
+  font-size:13.5px;font-weight:500;color:var(--ink);background:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.cal-day:not(:disabled):hover{background:var(--pink-soft);border-color:rgba(184,107,126,.3)}
+.cal-day.is-today{border-color:#d8c2c9}
+.cal-day.is-urgent{background:#fff5f2;border-color:#ecc6ba;color:#9d4a36}
+.cal-day.is-urgent:not(:disabled):hover{background:#ffebe5;border-color:#df9f8c}
+.cal-day.is-selected,.cal-day.is-urgent.is-selected{background:var(--pink);color:#fff;font-weight:600;border-color:var(--pink)}
+.cal-day:disabled{color:#c8c8c8;background:#fafafa;cursor:not-allowed}
+.cal-day.is-closed:disabled{color:#c5b8bc;background:#faf7f8}
+.cal-day.is-empty{background:transparent;pointer-events:none}
+.cal-legend{display:flex;flex-wrap:wrap;gap:12px 16px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line-soft,#eee);font-size:12px;color:var(--sub)}
+.cal-legend span{display:inline-flex;align-items:center;gap:6px}
+.cal-dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.cal-dot.open{background:var(--pink)}
+.cal-dot.urgent{background:#d97b62}
+.cal-dot.closed{background:#dfd4d8}
+.cal-result{margin-top:16px;padding:14px 16px;border-radius:12px;background:#fcf9fa;border:1px solid #f0e1e6}
+.cal-empty-msg{font-size:13px;color:var(--ink-2);line-height:1.6}
+.cal-res-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 0;font-size:13px;border-bottom:1px solid rgba(184,107,126,.12)}
+.cal-res-row:last-of-type{border-bottom:none}
+.cal-res-row span{color:var(--ink-2);flex:0 0 auto}
+.cal-res-row strong{color:var(--ink);font-weight:600;text-align:right}
+.cal-res-row strong.accent{color:var(--pink)}
+.cal-res-note{margin-top:10px;font-size:12px;line-height:1.65;color:var(--ink-2)}
+.cal-res-warn{margin-top:10px;padding:9px 12px;border-radius:8px;background:#fff4f5;border:1px solid #f2cfd6;color:#9d4257;font-size:12px;line-height:1.55}
+@media(max-width:520px){
+  .calc-card{padding:16px 12px}
+  .cal-day{height:36px;font-size:13px}
+  .cal-res-row{flex-direction:column;gap:2px}
+  .cal-res-row strong{text-align:left}
+}
 /* ── FAQ categories ───────────────── */
 .faq-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:18px}
 .faq-tabs{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
@@ -644,17 +697,17 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
   var FAQ = [
-    ["미리 예약 가능한가요 ?", "보정본을 받기 전이라도 미리 예약하실 수 있습니다.\n다만, 예식장에 영상 파일을 제출해야 하는 기한과 웨딩·스냅 보정본 수령 일정을 함께 고려하여 여유 있게 예약해 주세요.\n보정본 수령이 지연되어 예약 일정을 변경하시려는 경우에는 반드시 사전 협의가 필요하며, 상황에 따라 긴급 제작 비용이 추가될 수 있습니다.\n현재 예약 가능한 일정은 공지 페이지와 카카오톡 채널에서 확인하실 수 있습니다."],
-    ["언제 예약하는 것이 좋을까요 ?", "예약 시기를 결정하실 때 꼭 확인하셔야 할 두 가지가 있습니다.\n1. 예식장에 영상 파일을 제출해야 하는 기한 — 예식장마다 파일을 전달해야 하는 마감일이 다르므로, 반드시 먼저 확인해 주세요.\n2. 영상 제작에 필요한 파일들을 정해진 기한 내에 확실히 보내주실 수 있는지 여부 — 특히 웨딩 사진이나 스냅 사진 등은 모두 보정본을 수령하신 후에 보내주시는 것이 좋습니다.\n이 두 가지를 모두 체크하셨다면, 적절한 시기에 예약해 주시면 됩니다!"],
-    ["원하는 예약날짜를 다른 분께서 이미 확정받으셨다면 어떻게 하나요 ?", "1차 주문서에 기재해주신 ‘예식 날짜’와 남아 있는 예약 날짜를 고려하여, 가능한 일정으로 조정한 뒤 안내드리고 있습니다."],
-    ["다른 분이 예약 취소하면 따로 연락주실 수 있나요 ?", "죄송하지만, 개인 일정을 직접 안내드리기는 어렵습니다.\n혹시 며칠 뒤 다시 연락 주신다면, 다른 분들의 제작 일정이 예정보다 앞당겨져 여유가 생긴 경우 예약 가능 여부를 확인해 드릴 수는 있습니다.\n그동안 공지를 여러 차례 안내드렸음에도 카카오톡 채널로 무리한 개인 요청이 반복되어, 영상 작업 일정에 차질이 생기고 있습니다. 이해 부탁드리며, 앞으로는 개인적인 요청은 자제해 주시면 감사하겠습니다."],
-    ["저희 예식 날짜 전까지 영상 받아볼 수 있나요 ?", "예식장마다 식전 영상 파일 제출 기한이 정해져 있으니, 우선적으로 그 날짜를 확인해 주세요.\n오브서화 예약 날짜는 1차 편집본을 받아보실 날짜이며, 신랑·신부님께서 보내주신 수정 요청사항을 확인한 날을 기준으로 보통 2~3일 내외 (주말 및 공휴일 제외)의 시간이 소요됩니다.\n단, 작업 일정이나 수정 분량에 따라 더 시간이 필요한 경우에는 사전에 안내드리니 안심해 주세요."],
-    ["예약 마감 되었는데 추가 예약 안될까요 ?", "일정 조율로 제작이 가능할 경우, 예약 안내를 드릴 수 있습니다. 다만, 사용하시는 음원의 길이에 제약이 있을 수 있는 점은 참고 부탁드립니다.\n보다 정확한 안내를 위해 아래 두 가지를 알려주시면, 일정을 확인한 뒤 추가 예약 가능 여부를 신속히 회신 드리겠습니다.\n1. 예식장에 파일을 전달해야 하는 기한\n2. 사용하실 음원\n추가 예약이 진행될 경우, 긴급 제작 요금이 자동으로 부과됩니다."],
-    ["한 달에 긴급 제작은 얼마나 받으시나요 ?", "매월 제 개인 스케줄에 따라 운영 일정이 달라지므로, 정확한 안내는 어려울 수 있습니다.\n일반 제작 예약이 마감된 분들을 위해 소량의 긴급 제작 건이 오픈될 수 있으나, 추가 긴급 제작 건이 없을 수도 있는 점 참고 부탁드립니다."],
+    ["미리 예약 가능한가요 ?", "보정본을 받기 전이라도 미리 예약하실 수 있습니다.\n다만 원하시는 1차 편집본 수령일마다 자료를 전달해 주셔야 하는 기한(오전 9시 마감)이 정해져 있으니, 아래 캘린더에서 마감 기한과 보정본 수령 일정을 먼저 확인해 주세요.", "cal"],
+    ["미리 예약을 했는데 일정 변경 가능한가요 ?", "변경 가능 여부는 예약 일정에 따라 상이합니다.\n변경을 원하시는 날짜에 일반 예약이 남아 있는 경우에는 일정을 변경해 드릴 수 있으나, 이미 예약이 마감된 일정으로 변경하시는 경우에는 긴급 제작 비용이 발생합니다.\n웨딩·스냅 보정본 수령 지연 등으로 파일 전달이 늦어질 경우에는 반드시 사전 협의를 부탁드립니다."],
+    ["언제 예약하는 것이 좋을까요 ?", "예약 시기를 결정하실 때 꼭 확인하셔야 할 두 가지가 있습니다.\n1. 예식장에 영상 파일을 제출해야 하는 기한 — 예식장마다 파일을 전달해야 하는 마감일이 다르므로 반드시 먼저 확인해 주세요.\n2. 정해진 기한 내에 자료를 전달하실 수 있는지 여부 — 넉넉하게 예식 3~4주 전, 늦어도 1차 편집본 수령일 기준 2주 전(오전 9시)까지 보정본 등 모든 자료 전달이 가능할 때 예약해 주시는 것이 좋습니다."],
+    ["원하는 예약날짜를 다른 분께서 이미 확정받으셨다면 어떻게 하나요 ?", "홈페이지 내 예약 캘린더에서 남아 있는 다른 평일(월·화·목·금)을 선택해 주시거나, 일정이 급하신 경우 긴급 제작으로 신청해 주시면 됩니다."],
+    ["저희 예식 날짜 전까지 영상 받아볼 수 있나요 ?", "오브서화 예약 날짜는 1차 편집본을 받아보실 날짜이며, 신랑·신부님께서 보내주신 수정 요청사항을 확인한 날을 기준으로 보통 2~3일 내외 (수요일 · 주말 · 공휴일 제외)의 시간이 소요됩니다.\n단, 작업 일정이나 수정 분량에 따라 더 시간이 필요한 경우에는 사전에 안내드리니 안심해 주세요."],
+    ["긴급 제작도 마감되어 있는데 추가 예약 안될까요 ?", "긴급 제작까지 모두 마감된 일정이라도, 카카오톡 채널로 원하시는 1차 수령일과 예식장 파일 제출 기한을 말씀해 주시면 기존 일정 조정이 가능한지 확인 후 안내드리겠습니다."],
+    ["예약금 입금은 언제까지 해야 하나요 ?", "주문서 제출 후 6시간 이내에 예약금을 입금해 주셔야 예약이 최종 확정됩니다.\n6시간이 지나도록 입금이 확인되지 않으면 해당 예약 슬롯은 자동으로 취소될 수 있으니, 입금 후 입금자명이 다른 경우 꼭 카카오톡 채널로 말씀해 주세요."],
     ["현금영수증 처리 해주시나요 ?", "네, 오브서화는 모든 작업이 완료된 후, 주문서에 기재하신 번호로 현금영수증 처리를 도와드립니다.\n만약 주문서에 기재된 번호가 아닌 다른 번호로 현금영수증 발급을 원하실 경우, 마지막 잔금 입금 시 따로 말씀해 주시면 변경된 번호로 처리해 드리겠습니다."],
     ["음원 길이에 따른 추가비용이 어떻게 될까요 ?", "기본 1곡 · 3분 30초 이하 기준으로 제작해 드립니다.\n3분 30초를 초과하는 음원은 ① 3분 내외 하이라이트 연결 편집(+10,000원)으로 진행하시거나, ② 원곡 풀버전 제작·2곡 연결 등 별도 가공이 필요한 경우 사전 문의를 통해 추가 비용이 안내됩니다."],
     ["환불 규정이 어떻게 될까요 ?", "환불 규정은 제작 시작일을 기준으로 적용됩니다.\n‘제작 시작일’은 예약 안내 시 확정된 작업 착수 예정일(또는 고객이 자료를 최종 제출하여 제작에 착수한 날)을 기준으로 합니다.\n· 제작 시작일 15일 전까지 취소 시 : 예약금 100% 환불\n· 제작 시작일 8~14일 전 취소 시 : 예약금 50% 환불\n· 제작 시작일 0~7일 전 취소 또는 작업 착수 후 : 환불 불가\n· 제작자 귀책사유로 인한 지연 또는 불이행 시 전액 환불됩니다.\n※ 확정된 제작 일정은 다른 고객분들께 마감된 슬롯으로 운영되므로, 신중한 결정 후 일정 변경 또는 취소를 진행해 주세요. (예약 확정 후 타 상품으로 변경 시, 기존 예약은 환불 규정에 따라 취소 후 재예약으로 진행됩니다.)"],
-    ["만약 파일 전달기한까지 전달하지 못하면 어떻게 되나요 ?", "최대한 일정을 조율해 드리려 노력하고 있습니다. 다만, 한 번 조정한 날짜마저 파일 전달이 지연될 경우에는 긴급 제작 비용이 추가됩니다.\n또한, 이로 인해 다른 신랑·신부님의 예약 일정에 차질이 생길 경우에는 환불 규정에 따라 취소가 될 수 있습니다."],
+    ["만약 파일 전달기한까지 전달하지 못하면 어떻게 되나요 ?", "파일 전달 기한(오전 9시 마감)까지 전달하지 못하실 경우 긴급 제작 비용이 추가될 수 있습니다.\n또한, 이로 인해 다른 신랑·신부님의 예약 일정에 차질이 생길 경우에는 환불 규정에 따라 취소가 될 수 있습니다."],
     ["파일을 여러 날짜에 나눠서 따로 따로 보내주셔도 괜찮을까요?", "식전 영상 속 연애 웨딩 구성은 보내주신 파일에 맞춰서 커스텀으로 제작하기 때문에 모든 파일을 전달받은 날부터 제작이 시작됩니다.\n각각 다른 날짜에 파일을 보내주셔도 최종적으로 제작이 시작되는 건 모든 파일을 전달받은 이후입니다."],
     ["파일 전달 이후에 추가로 더 전달드려도 되나요 ?", "영상 속 연애 웨딩 구성을 보내주신 파일에 맞춰서 커스텀으로 제작을 하기 때문에 제작이 시작된 후에는 추가로 받지 않습니다.\n이런 경우에는 1차 편집본을 받아보시고 교체 및 변경하고 싶은 구간에 추가로 넣고 싶은 사진을 대체해드리고 있습니다."],
     ["파일 해상도와 HDR 조절 작업은 안해주시나요 ?", "네, 저희는 방대한 양의 이미지와 영상 파일을 전달받기 때문에, 신랑신부님들께서 파일을 보내주시기 전에 해상도 조절과 HDR 기능을 꺼주실 것을 요청드립니다. 이러한 작업을 미리 해주시면, 영상 제작 과정에서의 효율성과 품질 향상에 큰 도움이 됩니다."],
@@ -662,7 +715,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     ["파일 해상도는 어떻게 확인하나요 ?", "파일 해상도는 PC에서 파일 속성 확인, 이미지 편집 프로그램 등등을 통해 간단하게 확인하실 수 있습니다.\n【 PC에서 파일 해상도를 확인하는 방법 】\n· 윈도우: 파일을 마우스 오른쪽 클릭 → 속성 → ‘자세히’ 탭에서 너비, 높이, 해상도(DPI)를 확인\n· 맥: Finder에서 파일 선택 → ‘정보 가져오기 (Command + I)’로 이미지 속성 창에서 해상도 정보 확인\n【 PDF 등 기타 파일 해상도 확인 】\n· PDF 뷰어나 편집 프로그램에서 파일을 열기 → 보기 옵션 또는 파일 속성에서 해상도 정보 확인 (* 단, PDF 자체에 해상도 정보가 없을 수 있습니다.)\n· 이미지 편집 프로그램(ex. 포토샵, 그림판 등등)에서도 상단 메뉴에서 해상도 확인이 가능합니다."],
     ["동영상 파일 HDR 제거 안하면 어떻게 되나요 ?", "HDR이 제거되지 않은 영상은 색감, 노출 및 화질 저하 문제가 발생할 수 있습니다. 따라서 가능하다면 HDR 제거된 영상을 제공해 주시는 것을 권장드립니다.\n만약 HDR 제거 여부를 확인하지 않고 영상을 보내주실 경우, 발생하는 문제에 대해 동의하신 것으로 간주하여 추가 안내 없이 그대로 작업을 진행합니다."],
     ["HEIC 파일인데 꼭 일반적인 포맷으로 전환해야 하나요 ?", "네, HEIC 파일은 영상 편집 프로그램이나 포토샵에서 인식되지 않는 경우가 잦습니다. 이로 인해 작업이 지연될 수 있으므로, HEIC 파일 외에도 JPG, PNG, MP4 등 일반적인 포맷으로 제출해 주시면 더욱 원활하게 작업이 진행됩니다.\n만약 해당 작업을 진행하지 않고 파일을 보내주실 경우, 발생하는 문제에 대해 동의하신 것으로 간주하여 추가 안내 없이 그대로 작업을 진행하며 해당 파일들은 사용에서 제외될 수 있습니다."],
-    ["영상 제작에 얼마나 시간이 소요되나요 ?", "저희는 템플릿 방식이 아닌, 신랑·신부님께서 선택하신 음원과 보내주신 파일을 바탕으로 커스텀 제작하여 특별한 식전영상을 만들어 드립니다. 특히 웨딩 이미지는 상황에 따라 최대 30장까지 합성 작업을 거치고, 카메라 앱 워터마크나 웨딩 촬영 업체 워터마크가 있는 사진도 제거해서 식전영상에 담아드리기 때문에 다른 영상과는 달리 시간 소요가 크며 약 2~3주 정도의 여유 기간을 두고 예약해 주시는 것이 좋습니다."],
+    ["영상 제작에 얼마나 시간이 소요되나요 ?", "저희는 템플릿 방식이 아닌, 신랑·신부님께서 선택하신 음원과 보내주신 파일을 바탕으로 커스텀 제작하여 특별한 식전영상을 만들어 드립니다.\n특히 웨딩 이미지는 선택하신 레벨(1레벨 15장 · 2레벨 20장 · 3레벨 30장)에 맞춰 정교한 합성 작업을 거치고, 카메라 앱 워터마크나 웨딩 촬영 업체 워터마크가 있는 사진도 제거해서 식전영상에 담아드리기 때문에 다른 영상과는 달리 시간 소요가 크며 약 2~3주 정도의 여유 기간을 두고 예약해 주시는 것이 좋습니다."],
     ["작업시간 왜 이렇게 오래 걸리나요?", "저희는 단순히 템플릿에 사진을 넣어 제작하는 공장형식이 아닙니다. 고객님께서 보내주신 음원의 분위기와 가사에 맞춰 사진을 신중하게 선정하여 영상을 제작합니다. 각각의 사진은 그 컨디션과 개수에 따라 영상의 포인트 구간에 미세한 차이를 보일 수 있습니다.\n또한, 자연스러움뿐만 아니라 디테일한 부분까지 꼼꼼하게 합성 작업을 진행하여, 타 업체에 비해 더 많은 시간이 소요됩니다. 이러한 정성스러운 작업을 통해 고객님께 만족스러운 결과물을 제공하고자 합니다."],
     ["개인 보정도 해주시나요?", "개인적인 보정 작업(예: 얼굴, 바디 라인, 피부 보정 등)은 제공되지 않습니다.\n다만, 세로 사진을 가로로 합성하는 과정에서 팔이 잘리거나 연결 부위가 어색해 보일 경우, 자연스러운 흐름을 위해 최소한의 보정 작업을 진행할 수 있습니다. 이러한 보정은 전체적인 영상의 품질을 높이기 위한 것으로, 개별적인 요청에 의한 보정은 진행되지 않습니다."],
     ["연애 사진만으로 영상 제작이 가능할까요?", "네, 가능합니다!\n다만, 오프닝과 엔딩 부분은 웨딩 이미지로만 제작이 가능하므로, 웨딩 이미지 2장을 필수로 전달해주셔야 합니다.\n또한, 연애 사진은 합성 작업에 포함되지 않으며, 1차 편집본을 수령하신 후에는 연애와 웨딩 비율 조정이 불가합니다. 이 점을 충분히 이해하신 후에도 연애 사진으로만 제작을 원하신다면, 해당 요청에 맞춰 작업을 진행해드리겠습니다."],
@@ -671,28 +724,26 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     ["음원 길이 편집해주시나요?", "네, 3분 30초를 초과하는 음원의 경우 1절 하이라이트에서 2절 하이라이트로 자연스럽게 이어지는 연결 편집(+10,000원)을 지원해 드리고 있습니다.\n또한 원하시는 구간으로 고객님께서 직접 편집하신 음원 파일을 전달해 주시면 그에 맞춰 영상 타이밍을 맞춰 커스텀 제작해 드립니다.\n편집된 음원을 사용하실 경우, 가사와 해석본도 수정된 음원 버전에 맞춰 정리한 PDF 파일로 함께 전달해 주셔야 영상 제작이 정확하게 진행될 수 있습니다."],
     ["오프닝과 엔딩 구간에 사용하는 이미지는 선택할 수 있나요?", "네, 원하시는 사진을 선택하여 이미지에 표시해주시면 해당 부분을 반영하여 작업해드리고 있습니다. 다만, 합성이 불가능한 사진은 사용이 어려운 점 양해 부탁드립니다.\n또한, 합성 작업을 원하는 사진들을 따로 폴더에 모아 전달해주시는 것도 가능합니다. 이 경우에도 최대한 반영해드리지만, 합성이 불가능한 사진은 작업이 진행되지 않음을 안내드리고 있습니다."],
     ["색감 조정해주시나요 ?", "아니요! 모든 사진과 영상을 일괄적으로 색감 조정하는 것은 작업 범위 상 어려움이 있습니다.\n다만, 너무 어둡게 찍힌 사진이나 영상의 경우에는 화질 저하가 발생하지 않는 범위 안에서 밝기·대비 정도의 보정은 도와드릴 수 있습니다."],
-    ["주문서 제출 후 음원 변경 가능한가요 ?", "넵, 음원 변경은 1회 가능합니다. 천천히 고민해보시고, 파일을 전달해주실 때 변경 요청하시는 음원을 함께 알려주시면 해당 음원으로 제작해드리겠습니다."],
-    ["주문서 제출 후 영상 해상도 변경 가능한가요 ?", "제작이 시작된 이후에는 변경이 불가능합니다. 특히 영상 해상도에 맞춰 합성 작업을 진행하므로, 예약 전에 예식장 스크린의 해상도를 반드시 확인해 주세요!"],
+    ["주문서 제출 후 음원 변경 가능한가요 ?", "제작 시작 전(자료 전달 시)까지 1회 변경 가능합니다.\n다만 제작이 시작된 후에는 보내주신 사진에 따라 영상 포인트들을 조절하며 제작하기 때문에 음원 변경 시 새로운 영상을 다시 제작하는 것과 동일하여 변경이 불가합니다. 음원 선택은 신중하게 부탁드리겠습니다."],
+    ["영상 해상도는 언제까지 변경 가능한가요 ?", "영상 해상도는 제작 시작 전(자료 전달 전)까지만 변경 가능합니다.\n제작이 시작된 이후에는 선택하신 해상도에 맞춰 합성 작업이 진행되므로 변경이 불가하오니, 예약 전 예식장 스크린의 정확한 픽셀 수(예: 1920*1080)를 반드시 확인해 주세요!"],
     ["사진이나 동영상 배치 순서를 정해도 되나요 ?", "네, 가능합니다! 원하시는 자료 배치 순서가 있으신 경우, 간단한 PPT 형식으로 정리 후 PDF로 변환하여 전달해주시면 확인 후 해당 구성에 맞춰 영상에 담아드리고 있습니다.\n※ 이 경우, 파일명도 정리된 순서와 일치하도록 구성해주셔야 정확한 작업이 가능합니다.\n단, 고객님의 구성 요청을 100% 반영해 커스텀 제작이 진행되는 만큼, 수정은 1회 / 최대 3구간까지만 가능한 점 미리 안내드립니다."],
     ["샘플이랑 같은 음원을 사용했는데, 왜 결과물이 다르게 느껴지나요?", "오브서화는 정해진 틀에 사진만 넣는 공장형 제작 방식이 아닌, 보내주신 신랑·신부님의 자료에 맞춰 1:1 커스텀 제작을 진행하고 있습니다. 동일한 음원을 사용하더라도, 사진의 분위기, 구도, 해상도, 타이밍 등이 모두 달라지기 때문에 최종 결과물은 샘플과 다르게 느껴질 수 있어요.\n영상 퀄리티는 보내주신 자료의 완성도와 정리 상태에 크게 좌우되기 때문에, 조금 번거로우시더라도 자료 정리에 특히 신경 써주시면 더욱 만족스러운 결과물을 받아보실 수 있습니다."],
     ["최종본 파일에서는 워터마크 제거되나요 ?", "네, 작업이 완료되기 전까지는 모든 파일에 워터마크가 삽입된 상태로 전달드립니다. 잔금 입금이 확인된 후에는 워터마크가 제거된 최종 파일을 전달드리니 안심하셔도 됩니다!"],
-    ["1차 편집본을 확인한 후, 최종본 파일은 언제 받을 수 있나요 ?", "보통 고객님께서 수정 사항을 전달해주신 날로부터 2~3일 이내(주말 및 공휴일 제외)에 최종본 파일을 전달해 드리고 있습니다. 상황에 따라 약간의 변동이 있을 수 있으며, 이런 경우 미리 안내드리고 있습니다."],
-    ["수정 사항은 언제까지 전달해드려야 하나요 ?", "1차 편집본을 받으신 날로부터 2~3일 이내에 피드백을 주시길 권장드립니다.\n수정 작업은 피드백을 확인한 다음 추가 상담을 거쳐 진행되며, 요청하신 수정사항을 전달받은 날로부터 2~3일 정도 (주말 및 공휴일 제외) 소요됩니다.\n특히 금요일에 수정사항을 전달 주실 경우에는 오후 3시 30분 전까지 전달 부탁드립니다."],
-    ["제작이 시작된 후에 해상도 변경 가능한가요 ?", "제작이 시작된 후에는 변경 불가입니다. 특히 영상해상도에 맞춰서 합성작업을 진행하기 때문에, 꼭 예약하시기 전에 예식장 스크린 해상도 확인해주세요!"],
-    ["제작이 시작된 후에 음원 변경 가능한가요 ?", "제작이 시작된 후에는 변경 불가입니다. 저희는 템플릿을 사용하지 않고, 보내주신 사진에 따라 영상 포인트들을 조절하며 제작해드리기 때문에 제작이 시작된 후에 음원 변경할 경우 새로운 영상을 하나 더 제작하는 것과 동일합니다. 음원 선택은 신중하게 해주시길 부탁드리겠습니다."],
+    ["1차 편집본을 확인한 후, 최종본 파일은 언제 받을 수 있나요 ?", "보통 고객님께서 수정 사항을 전달해주신 날로부터 2~3일 이내(수요일 · 주말 · 공휴일 제외)에 최종본 파일을 전달해 드리고 있습니다. 상황에 따라 약간의 변동이 있을 수 있으며, 이런 경우 미리 안내드리고 있습니다."],
+    ["수정 사항은 언제까지 전달해드려야 하나요 ?", "1차 편집본을 받으신 날로부터 2~3일 이내에 피드백을 주시길 권장드립니다.\n수정 작업은 피드백을 확인한 다음 추가 상담을 거쳐 진행되며, 요청하신 수정사항을 전달받은 날로부터 2~3일 정도 (수요일 · 주말 · 공휴일 제외) 소요됩니다.\n수정안 접수는 평일 오후 3시 마감이며, 오후 3시 이후에 전달해 주시는 경우 다음 영업일 기준으로 2~3일 이내 소요됩니다."],
     ["제작이 시작된 후에 오프닝 디자인 변경 가능한가요 ?", "변경 가능합니다. 다만 제작이 시작된 후 오프닝 디자인을 변경하실 경우 추가 비용이 발생할 수 있습니다. 제작 전에 미리 말씀해주시면, 추가 비용 없이 변경해드릴 수 있습니다."],
     ["제작이 시작된 후에 자막 위치 변경 가능한가요 ?", "변경 가능합니다. 다만 제작이 시작된 후에 자막 위치를 변경하실 경우 추가비용 발생하십니다."],
     ["수정 1회를 다 사용했는데 추가로 수정작업을 더 진행하고 싶어요", "추가적으로 수정하실 구간이 있을 경우, 구간당 ₩5,000의 추가 비용이 발생합니다."],
     ["최종본 전달 받고 3일이 지났는데 수정 가능할까요 ?", "죄송하지만, 최종본 전달 3일 이후에는 모든 파일을 삭제하기 때문에 그 이후에는 수정 작업을 도와드릴 수 없습니다."]
   ];
 
-  /* 노션 [많이 주는 질문 답변 모음] QnA 분류 (예약 7 · 결제 3 · 파일 8 · 제작 14 · 수정 8 = 40) */
+  /* 단계별 FAQ 분류 (예약 6 · 결제 4 · 파일 8 · 제작 14 · 수정 6 = 38) */
   var FAQ_CATS = [
-    {name:"예약 관련", from:0, to:6},
-    {name:"결제 관련", from:7, to:9},
+    {name:"예약 관련", from:0, to:5},
+    {name:"결제 관련", from:6, to:9},
     {name:"파일 관련", from:10, to:17},
     {name:"제작 관련", from:18, to:31},
-    {name:"수정 관련", from:32, to:39}
+    {name:"수정 관련", from:32, to:37}
   ];
   document.getElementById("faqList").innerHTML = FAQ_CATS.map(function(cat, ci){
     var items = FAQ.slice(cat.from, cat.to + 1);
@@ -701,11 +752,73 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
       + '<h3 class="faq-cat" id="'+catId+'">'+esc(cat.name)+'</h3>'
       + '<div class="panel">'
       + items.map(function(item){
+          var extra = item[2] === "cal" ? '<div id="faqCalMount"></div>' : '';
           return '<details class="acc faq"><summary><span class="faq-q" aria-hidden="true">Q</span><span class="faq-t">'+esc(item[0])+'</span></summary>'
-            + '<div class="acc-body faq-a">'+esc(item[1])+'</div></details>';
+            + '<div class="acc-body faq-a">'+esc(item[1])+extra+'</div></details>';
         }).join("")
       + '</div></section>';
   }).join("");
+
+  /* ── FAQ 1번 내부 예약 캘린더 ── */
+  (function initFaqCal(){
+    var mount = document.getElementById("faqCalMount");
+    if(!mount) return;
+    mount.innerHTML = '<div class="calc-card">'
+      + '<div class="cal-head"><span class="cal-title" id="faqCalTitle"></span>'
+      + '<div class="cal-nav"><button class="cal-btn" type="button" id="faqCalPrev" aria-label="이전 달">‹</button><button class="cal-btn" type="button" id="faqCalNext" aria-label="다음 달">›</button></div></div>'
+      + '<div class="cal-week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>'
+      + '<div class="cal-grid" id="faqCalGrid" role="grid" aria-label="예약 날짜 선택 달력"></div>'
+      + '<div class="cal-legend"><span><i class="cal-dot open"></i>일반 예약 가능</span><span><i class="cal-dot urgent"></i>긴급 제작 문의</span><span><i class="cal-dot closed"></i>휴무 (수·주말·공휴일)</span></div>'
+      + '<div class="cal-result" id="faqCalResult" aria-live="polite"><p class="cal-empty-msg">달력에서 원하시는 <b>식전영상 1차 편집본 수령 날짜</b>를 눌러 보세요.<br>자료 전달 마감일(오전 9시)을 바로 계산해 드립니다.</p></div>'
+      + '</div>';
+    var HOLIDAYS = {
+      "2026-12-25":"성탄절","2027-01-01":"신정","2027-02-06":"설날 연휴","2027-02-07":"설날","2027-02-08":"설날 연휴",
+      "2027-02-09":"대체공휴일","2027-03-01":"삼일절","2027-05-05":"어린이날","2027-05-13":"부처님오신날",
+      "2027-06-06":"현충일","2027-08-15":"광복절","2027-08-16":"대체공휴일","2027-09-14":"추석 연휴",
+      "2027-09-15":"추석","2027-09-16":"추석 연휴","2027-10-03":"개천절","2027-10-04":"대체공휴일",
+      "2027-10-09":"한글날","2027-10-11":"대체공휴일","2027-12-25":"성탄절","2027-12-27":"대체공휴일"
+    };
+    var URGENT_DATES = {"2027-01-12":"일반 예약 마감","2027-01-25":"일반 예약 마감","2027-02-05":"일반 예약 마감","2027-03-04":"일반 예약 마감","2027-04-06":"일반 예약 마감"};
+    function isBookedOut(k){ return Boolean(URGENT_DATES[k]) || (k >= "2027-01-06" && k <= "2027-01-25"); }
+    var WDAYS = ["일","월","화","수","목","금","토"];
+    function pad(n){ return n < 10 ? "0"+n : String(n); }
+    function ymd(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+    function fmtKo(d){ return d.getFullYear()+"년 "+(d.getMonth()+1)+"월 "+d.getDate()+"일 ("+WDAYS[d.getDay()]+")"; }
+    function isClosed(d){ var w=d.getDay(); return w===0||w===6||w===3||Boolean(HOLIDAYS[ymd(d)]); }
+    function prevOpenDay(d){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); while(isClosed(x)) x.setDate(x.getDate()-1); return x; }
+    function addDays(d,n){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()); x.setDate(x.getDate()+n); return x; }
+    function subBizDays(d,n){ var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()), left=n; while(left>0){ x.setDate(x.getDate()-1); if(!isClosed(x)) left--; } return x; }
+    var now=new Date(), today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+    var minBookDay=addDays(today,3), minOpenDay=new Date(2027,0,6);
+    if(minBookDay<minOpenDay) minBookDay=minOpenDay;
+    var viewY=2027, viewM=0, selected=null;
+    var calTitle=document.getElementById("faqCalTitle"), calGrid=document.getElementById("faqCalGrid"), calResult=document.getElementById("faqCalResult");
+    function renderCal(){
+      calTitle.textContent = viewY+"년 "+(viewM+1)+"월";
+      var firstDow=new Date(viewY,viewM,1).getDay(), lastDate=new Date(viewY,viewM+1,0).getDate(), html="";
+      for(var i=0;i<firstDow;i++) html+='<button class="cal-day is-empty" type="button" disabled tabindex="-1" aria-hidden="true"></button>';
+      for(var day=1;day<=lastDate;day++){
+        var d=new Date(viewY,viewM,day), key=ymd(d), closed=isClosed(d), disabled=closed||(d<minBookDay), bookedOut=isBookedOut(key);
+        var urgent=!disabled&&(bookedOut||prevOpenDay(addDays(d,-14))<today);
+        var cls="cal-day"+(closed?" is-closed":"")+(urgent?" is-urgent":"")+(key===ymd(today)?" is-today":"")+(selected&&key===ymd(selected)?" is-selected":"");
+        html+='<button class="'+cls+'" type="button" data-date="'+key+'"'+(disabled?' disabled':'')+'>'+day+'</button>';
+      }
+      calGrid.innerHTML=html;
+    }
+    function renderResult(){
+      if(!selected) return;
+      var raw2w=addDays(selected,-14), end2w=prevOpenDay(raw2w), bookedOut=isBookedOut(ymd(selected)), expired=end2w<today, isUrg=bookedOut||expired;
+      var dispDead=isUrg?subBizDays(selected,3):end2w;
+      var html='<div class="cal-res-row"><span>1차 편집본 수령 희망일</span><strong>'+fmtKo(selected)+'</strong></div>'
+        +'<div class="cal-res-row"><span>'+(isUrg?'최종 자료 전달 마감 (긴급 제작)':'최종 자료 전달 마감')+'</span><strong class="accent">'+fmtKo(dispDead)+' 오전 9시까지</strong></div>';
+      if(isUrg) html='<div class="cal-res-warn" style="margin-top:0;margin-bottom:8px"><b>⚡ 긴급 제작만 가능한 일정이에요</b><br>선택하신 날짜는 일반 예약이 마감되어 긴급 제작으로만 진행 가능합니다.</div>'+html;
+      calResult.innerHTML=html;
+    }
+    calGrid.addEventListener("click",function(e){ var b=e.target.closest("button[data-date]"); if(!b||b.disabled) return; var p=b.getAttribute("data-date").split("-"); selected=new Date(Number(p[0]),Number(p[1])-1,Number(p[2])); renderCal(); renderResult(); });
+    document.getElementById("faqCalPrev").addEventListener("click",function(){ viewM--; if(viewM<0){viewM=11;viewY--;} renderCal(); });
+    document.getElementById("faqCalNext").addEventListener("click",function(){ viewM++; if(viewM>11){viewM=0;viewY++;} renderCal(); });
+    renderCal();
+  })();
 
   /* ── FAQ category filter ── */
   var faqTabs = document.getElementById("faqTabs");
