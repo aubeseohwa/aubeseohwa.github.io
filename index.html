@@ -15,6 +15,7 @@
 <link rel="icon" href="assets/logo.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -154,32 +155,90 @@ button.drawer-group-head{width:100%;padding:0 12px 0 24px;border:0;background:tr
 html.drawer-open .drawer-close{display:inline-flex}
 html.drawer-open,html.drawer-open body{overflow:hidden}
 
-/* ── Hero: pure white minimal paper · embossed script PNG ── */
+/* ── Hero: editorial pure white · AUBE SEOHWA · flower asterisk · SHOP ── */
 .hero{
   position:relative;overflow:hidden;isolation:isolate;flex:0 0 auto;
-  display:flex;align-items:center;justify-content:center;
+  display:flex;align-items:stretch;justify-content:center;
   padding-top:var(--hd-h);
-  min-height:clamp(340px,52svh,480px);
+  min-height:clamp(540px,82svh,820px);
   background:#FFFFFF;
 }
-.hero-grain{display:none}
-.hero::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:72px;z-index:1;pointer-events:none;
-  background:linear-gradient(to bottom,rgba(255,255,255,0) 0%,rgba(255,255,255,.42) 58%,#FFFFFF 100%);
+.hero-photo{
+  position:absolute;right:0;bottom:0;top:var(--hd-h);
+  width:100%;height:calc(100% - var(--hd-h));
+  object-fit:cover;object-position:right bottom;
+  pointer-events:none;user-select:none;-webkit-user-drag:none;
+  z-index:0;
 }
 .hero-in{
-  position:relative;z-index:2;display:flex;align-items:center;justify-content:center;
-  width:min(1320px,100% - var(--pad-x)*2);margin-inline:auto;
-  padding:20px 0 24px;
+  position:relative;z-index:2;width:min(1360px,100% - var(--pad-x)*2);margin-inline:auto;
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  padding:clamp(42px,8vh,92px) 0 clamp(44px,7vh,76px);
 }
-/* embossed calligraphy script PNG (Monsieur La Doulaise · inner bevel & emboss · one line Aube Seohwa) */
-.hero-script{
-  display:block;width:clamp(340px,42vw,520px);height:auto;max-width:100%;
-  filter:brightness(.82) contrast(1.22) drop-shadow(0 2px 5px rgba(30,27,28,.16));
-  pointer-events:none;user-select:none;-webkit-user-drag:none;
+.hero-title-wrap{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;line-height:.88}
+.hero-line-top{display:flex;align-items:center;gap:clamp(14px,2.2vw,34px)}
+.hero-word{
+  font-family:"Inter","Helvetica Neue",Arial,sans-serif;
+  font-weight:800;font-size:clamp(54px,10.2vw,148px);
+  line-height:.88;letter-spacing:-.055em;color:#0F0F0F;
+  display:block;
 }
+.hero-star{
+  width:clamp(22px,3.1vw,46px);height:auto;display:block;flex:none;
+  margin-top:clamp(2px,0.5vw,8px);
+  pointer-events:none;user-select:none;
+}
+.hero-line-bot{position:relative;display:inline-block}
+.hero-star-w{
+  position:absolute;left:71%;bottom:108%;transform:translateX(-50%);
+  width:clamp(22px,3.1vw,44px);height:auto;display:block;
+  pointer-events:none;user-select:none;
+}
+.hero-copy{
+  margin-top:clamp(16px,2vw,26px);
+  font-family:"Inter","Helvetica Neue",Arial,sans-serif;
+  font-weight:400;font-size:clamp(11px,0.95vw,13.5px);line-height:1.4;
+  letter-spacing:.01em;color:#414141;
+}
+.hero-desc{margin-top:clamp(28px,4.5vw,58px);max-width:460px}
+.hero-desc-bold{
+  font-family:"Inter","Helvetica Neue",Arial,sans-serif;
+  font-weight:700;font-size:clamp(13px,1.35vw,19px);line-height:1.28;
+  letter-spacing:-.015em;color:#0F0F0F;
+}
+.hero-desc-sub{
+  margin-top:10px;
+  font-family:"Inter","Helvetica Neue",Arial,sans-serif;
+  font-weight:400;font-size:clamp(11px,1vw,14px);line-height:1.5;
+  letter-spacing:.01em;color:#2D2D2D;
+}
+.hero-shop-btn{
+  margin-top:clamp(22px,3vw,36px);
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:clamp(94px,8vw,116px);height:clamp(38px,3.3vw,46px);
+  padding:0 24px;border-radius:999px;
+  border:1.8px solid #0F0F0F;background:rgba(255,255,255,.88);
+  font-family:"Inter","Helvetica Neue",Arial,sans-serif;
+  font-weight:500;font-size:clamp(14px,1.4vw,20px);line-height:1;
+  letter-spacing:.01em;color:#0F0F0F;
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.hero-shop-btn:hover{background:#0F0F0F;color:#FFFFFF;transform:translateY(-1px)}
 @media(max-width:899px){
-  .hero-script{width:clamp(250px,78vw,340px)}
+  .hero{min-height:auto;flex-direction:column;justify-content:flex-start}
+  .hero-in{width:calc(100% - var(--pad-x)*2);padding:34px 0 18px}
+  .hero-word{font-size:clamp(46px,15.5vw,76px)}
+  .hero-star-w{width:clamp(20px,6.8vw,32px);bottom:109%;left:72%}
+  .hero-desc{margin-top:26px}
+  .hero-desc-bold{font-size:13.5px}
+  .hero-desc-sub{font-size:11.5px;margin-top:7px}
+  .hero-shop-btn{margin-top:20px;min-width:96px;height:38px;font-size:14px}
+  .hero-photo{
+    position:relative;top:auto;right:auto;bottom:auto;
+    width:100%;height:auto;max-height:460px;
+    object-fit:cover;object-position:76% top;
+    margin-top:4px;
+  }
 }
 main{flex:1 1 auto;display:flex;flex-direction:column}
 
@@ -365,13 +424,25 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
 <button class="drawer-close" id="drawerClose" type="button" aria-label="메뉴 닫기"><span></span><span></span></button>
 
 <main id="main">
-<!-- ══════════ HERO: seamless diagonal rose-mauve corner glows · embossed script PNG ══════════ -->
+<!-- ══════════ HERO: editorial pure white · AUBE SEOHWA · veil portrait ══════════ -->
 <section class="hero" id="top">
   <h1 class="sr-only">오브서화 Aube Seohwa — 1인 디자이너가 직접 제작하는 식전영상 · 웨딩포스터 스튜디오</h1>
-  <div class="hero-grain" aria-hidden="true"></div>
   <div class="hero-in">
-    <img class="hero-script" src="assets/hero-script-emboss.png" width="1600" height="389" alt="" aria-hidden="true" draggable="false">
+    <div class="hero-title-wrap" aria-hidden="true">
+      <span class="hero-word">AUBE</span>
+      <span class="hero-line-bot">
+        <span class="hero-word">SEOHWA</span>
+        <img class="hero-star-w" src="assets/hero-flower-star.png" width="256" height="256" alt="">
+      </span>
+    </div>
+    <p class="hero-copy">© 2024 Aube Seohwa. All rights reserved.</p>
+    <div class="hero-desc">
+      <p class="hero-desc-bold">AUBE SEOHWA IS A PRE-WEDDING<br>FILM &amp; POSTER STUDIO</p>
+      <p class="hero-desc-sub">CRAFTED 1:1 BY A SINGLE DESIGNER.<br>YOUR LOVE STORY, REIMAGINED AS CINEMA.</p>
+    </div>
+    <a class="hero-shop-btn" href="products.html">SHOP</a>
   </div>
+  <img class="hero-photo" src="assets/hero-editorial-2026.jpg?v=20261231n" width="1344" height="768" alt="" aria-hidden="true" draggable="false">
 </section>
 
 <!-- ══════════ NEW ARRIVALS: rendered by NEW_PRODUCTS ══════════ -->
