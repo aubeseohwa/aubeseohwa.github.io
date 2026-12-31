@@ -2104,7 +2104,7 @@ br.m-br-m{display:none}
   }
   function photoGuideBlock(pg){
     return '<div class="m-block"><h4>'+esc(pg.title)+'</h4>'
-      + '<p class="m-desc" style="margin-top:6px;">'+brText(pg.lead)+'</p>'
+      + '<p class="m-desc" style="margin-top:6px;">'+escLines(pg.lead)+'</p>'
       + '<figure class="m-open-example" style="margin-top:12px;"><div class="m-open-frame"><img src="'+pg.img+'" alt="'+esc(pg.alt)+'" decoding="async"></div></figure>'
       + '</div>';
   }
