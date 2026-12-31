@@ -512,7 +512,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
       img:"assets/serenade-thumb.jpg", w:1600, h:900,
       badges:[{t:"NEW",c:"new"},{t:"출시 기념",c:"sale"}], badgeAlign:"right",
       summary:"축가 시간, 식장 스크린에 띄워 함께 가사를 보며 즐기는 영상입니다.",
-      price:"₩55,000", salePrice:"₩39,000", saleLabel:"출시 기념 2027.01.04 - 02.04", deposit:"₩30,000"
+      price:"₩55,000", salePrice:(function(){var t=Date.now();return t>=Date.parse("2027-01-04T00:00:00+09:00")&&t<=Date.parse("2027-02-04T23:59:59+09:00")?"₩39,000":"";})(), saleLabel:"출시 기념 2027.01.04 - 02.04", deposit:"₩30,000"
     },
     {
       id:"composite-work", cat:"Photo", name:"합성 작업",
@@ -575,7 +575,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
   function openHomeModal(id){
     var frame = getFrame();
     if(!frame){ location.href = "products.html?product=" + encodeURIComponent(id); return; }
-    var targetUrl = "products.html?product=" + encodeURIComponent(id) + "&embed=1&v=20261231a";
+    var targetUrl = "products.html?product=" + encodeURIComponent(id) + "&embed=1&v=20261231d";
     try {
       if(frame.contentWindow && frame.contentWindow.location){
         frame.contentWindow.location.replace(targetUrl);

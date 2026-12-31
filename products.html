@@ -471,7 +471,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 .m-price-row.is-sale .m-sale-was{font-family:var(--en);font-weight:500;font-size:15px;line-height:1.2;letter-spacing:.02em;color:var(--sub);text-decoration:line-through;text-decoration-thickness:1px;text-decoration-color:#A9A39D;white-space:nowrap}
 .m-desc{margin-top:14px;font-size:13px;line-height:1.95;color:var(--ink-2);white-space:pre-line}
 .m-block{margin-top:24px}
-.m-block h4{padding-bottom:10px;border-bottom:1px solid var(--line);font-family:var(--en);font-weight:600;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sub)}
+.m-block h4{display:inline-block;background:var(--ink);color:#fff;padding:5px 11px;border-radius:5px;border-bottom:0;margin-bottom:10px;font-family:var(--ko);font-weight:700;font-size:12px;letter-spacing:.02em}
 .m-table{width:100%;border-collapse:collapse}
 .m-table th{width:38%;padding:10px 12px 10px 0;text-align:left;vertical-align:top;border-bottom:1px dashed var(--line);font-weight:400;font-size:12.5px;line-height:1.8;color:var(--sub);word-break:keep-all}
 .m-table td{padding:10px 0;border-bottom:1px dashed var(--line);font-size:12.5px;line-height:1.8;color:var(--ink-2)}
@@ -1549,7 +1549,7 @@ br.m-br-m{display:none}
     {
       id:"cheering-video", cat:"Wedding", name:"축가영상 (Serenade)",
       badges:[{t:"NEW",c:"new"},{t:"출시 기념",c:"sale"}], badgeAlign:"right",
-      price:"₩55,000", salePrice:"₩39,000", saleLabel:"출시 기념 2027.01.04 - 02.04", deposit:"₩30,000",
+      price:"₩55,000", salePrice:(function(){var t=Date.now();return t>=Date.parse("2027-01-04T00:00:00+09:00")&&t<=Date.parse("2027-02-04T23:59:59+09:00")?"₩39,000":"";})(), saleLabel:"출시 기념 2027.01.04 - 02.04", deposit:"₩30,000",
       composition:"MP4 (최종본 파일 1개)", img:"assets/serenade-thumb.jpg", w:1600, h:900,
       summary:"축가 시간, 식장 스크린에 띄워[br-m] 함께 가사를 보며 즐기는 영상입니다.\n\n노래 분위기에 맞춘 화면으로[br-m] 무대를 더 풍성하게 살려 드립니다.",
       sampleVideo:{
@@ -2176,9 +2176,10 @@ br.m-br-m{display:none}
       { label:"3레벨", price:205000, deposit:100000 }
     ],
     "cheering-video": (function(){
-      var now = new Date();
-      var end = new Date(2027, 1, 4, 23, 59, 59);
-      var isSale = now <= end;
+      var now = Date.now();
+      var start = Date.parse("2027-01-04T00:00:00+09:00");
+      var end = Date.parse("2027-02-04T23:59:59+09:00");
+      var isSale = now >= start && now <= end;
       var base = isSale ? 39000 : 55000;
       var tag = isSale ? " (출시 특가)" : "";
       return [
@@ -2689,14 +2690,13 @@ br.m-br-m{display:none}
     lines.push("■ 상품 (" + items.length + "건)");
     items.forEach(function(it, idx){
       lines.push((idx + 1) + ". " + it.name);
-      lines.push("   - " + cleanOptForOrder(it.optLabel).replace(/ · /g, " / "));
+      lines.push("   - " + cleanOptForOrder(it.optLabel).replace(/\s*\([^)]*\)/g, "").replace(/ · /g, " / "));
     });
     lines.push("");
     var urgFee = (ev && !ev.invalid && !ev.closed && ev.urgent) ? (ev.urgentFee || 0) : 0;
     var finalTotal = t.total + urgFee;
     var finalBal = Math.max(0, finalTotal - t.deposit);
-    lines.push("■ 금액" + (t.discount > 0 ? " (할인 -" + t.discount.toLocaleString("ko-KR") + "원 적용)" : ""));
-    if(urgFee > 0) lines.push("- 긴급 제작 추가 : +" + urgFee.toLocaleString("ko-KR") + "원" + (ev.hasCompUrg ? "~" : ""));
+    lines.push("■ 금액");
     lines.push("- 최종 금액 : " + finalTotal.toLocaleString("ko-KR") + "원");
     var onlyComp = items.length > 0 && items.every(function(it){ return it.id==="composite-work"; });
     if(onlyComp){
@@ -2705,6 +2705,8 @@ br.m-br-m{display:none}
       lines.push("- 예약금 : " + t.deposit.toLocaleString("ko-KR") + "원");
       lines.push("- 잔금 : " + finalBal.toLocaleString("ko-KR") + "원");
     }
+    lines.push("");
+    lines.push("※ 추가 요청 사항이나 초과 작업 사항이 발생할 경우 추가 비용이 발생할 수 있습니다.");
     return lines.join("\n");
   }
   function updateCartDateStatus(){
