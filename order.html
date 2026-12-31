@@ -780,6 +780,14 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
           <input type="text" class="order-inp" id="ordWishDate" inputmode="numeric" maxlength="8" placeholder="예: 270215">
         </div>
         <div class="order-status" id="ordDateStatus" hidden style="grid-column:1/-1;margin-top:0"></div>
+        <div class="order-field" id="ordCompCountField" hidden>
+          <label class="order-lbl" for="ordCompCount">합성할 파일 장수 <span class="req">*</span></label>
+          <input type="text" class="order-inp" id="ordCompCount" placeholder="예: 2장">
+        </div>
+        <div class="order-field" id="ordCompSizeField" hidden>
+          <label class="order-lbl" for="ordCompSize">희망 사이즈 (px)</label>
+          <input type="text" class="order-inp" id="ordCompSize" placeholder="예: 1920*1080 / 원본 비율">
+        </div>
                 <div class="order-field" id="ordVenueField" hidden style="grid-column:1/-1">
           <label class="order-label" for="ordVenue">예식장 · 영문 표기 (베이직 필수)</label>
           <input type="text" class="order-inp" id="ordVenue" placeholder="예: THE SHILLA SEOUL / GRAND HYATT">
@@ -891,7 +899,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     { id:"video-poster", name:"영상 포스터", res:true, opts:[{label:"1레벨 (기본)",price:30000,deposit:10000}] },
     { id:"wedding-poster", name:"웨딩 포스터", res:false, opts:[{label:"메인 단품",price:20000,deposit:10000},{label:"메인+단색",price:25000,deposit:10000},{label:"메인+메인",price:30000,deposit:10000},{label:"메인+메인+단색",price:35000,deposit:10000}] },
     { id:"thankyou-card", name:"땡큐 카드", res:false, opts:[{label:"기본",price:7000,deposit:0}] },
-    { id:"composite-work", name:"합성 작업", res:false, opts:[{label:"1단계 (상담 확정)",price:5000,deposit:0},{label:"2단계 (상담 확정)",price:10000,deposit:0},{label:"3단계 (상담 확정)",price:15000,deposit:0}] }
+    { id:"composite-work", name:"합성 작업", res:false, opts:[{label:"1단계 (상담 확정)",price:5000,deposit:0},{label:"2단계 (상담 확정)",price:10000,deposit:0},{label:"3단계 (상담 확정)",price:30000,deposit:0}] }
   ];
   var RES_OPTS = [{label:"기본 해상도 (1920×1080)",add:0},{label:"그 외 해상도 (+20,000원)",add:20000}];
   var HOLIDAYS = {
@@ -1055,11 +1063,22 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
           : '<div class="order-sum-row"><span>예약금 (선입금)</span><span>'+t.deposit.toLocaleString('ko-KR')+'원</span></div>'
             +'<div class="order-sum-row"><span>잔금 (최종본 수령 전)</span><span>'+fb.toLocaleString('ko-KR')+'원</span></div>')
       +'<div class="order-sum-row is-total"><span>최종 금액</span><span>'+ft.toLocaleString('ko-KR')+'원</span></div>';
+    var onlyComp=items.length>0&&items.every(function(it){ return it.id==="composite-work"; });
+    var groomLbl=document.querySelector('label[for="ordGroom"]');
+    var groomInp=document.getElementById("ordGroom");
+    if(groomLbl && groomInp){
+      groomLbl.innerHTML=onlyComp?'주문자 성함 <span class="req">*</span>':'신랑님 성함 (한글 · 영문) <span class="req">*</span>';
+      groomInp.placeholder=onlyComp?'예: 조수경':'예: 김철수 / Kim Chul Soo';
+    }
+    var brideF=document.getElementById("ordBride"); if(brideF&&brideF.parentElement) brideF.parentElement.hidden=onlyComp;
+    if(wedEl&&wedEl.parentElement) wedEl.parentElement.hidden=onlyComp;
+    var ccF=document.getElementById("ordCompCountField"); if(ccF) ccF.hidden=!onlyComp;
+    var csF=document.getElementById("ordCompSizeField"); if(csF) csF.hidden=!onlyComp;
     var vf=document.getElementById("ordVenueField");
-    if(vf) vf.hidden=!items.some(function(it){ return it.id==="prewedding-film-베이직"; });
-    var sf=document.getElementById("ordSubtitleField"); if(sf) sf.hidden=!hasFilmProd(items);
-    var af=document.getElementById("ordAudioField"); if(af) af.hidden=!hasFilmProd(items);
-    var rf=document.getElementById("ordResField"); if(rf) rf.hidden=!hasResProd(items);
+    if(vf) vf.hidden=onlyComp||!items.some(function(it){ return it.id==="prewedding-film-베이직"; });
+    var sf=document.getElementById("ordSubtitleField"); if(sf) sf.hidden=onlyComp||!hasFilmProd(items);
+    var af=document.getElementById("ordAudioField"); if(af) af.hidden=onlyComp||!hasFilmProd(items);
+    var rf=document.getElementById("ordResField"); if(rf) rf.hidden=onlyComp||!hasResProd(items);
     updateStatus();
   }
 
@@ -1164,11 +1183,19 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     var cash=cashNone.checked?"미신청":cashEl.value.trim();
     var agree=document.getElementById("ordAgree").checked;
     if(!items.length){ msg.textContent="⚠️ 주문할 상품을 1개 이상 추가해 주세요."; msg.hidden=false; return null; }
-    if(!groom||!bride){ msg.textContent="⚠️ 신랑님과 신부님 성함(한글·영문)을 모두 입력해 주세요."; msg.hidden=false; return null; }
-    var hasBasic=items.some(function(it){ return it.id==="prewedding-film-베이직"; });
+    var isOnlyComp=items.every(function(it){ return it.id==="composite-work"; });
+    var compCount=document.getElementById("ordCompCount")?document.getElementById("ordCompCount").value.trim():"";
+    var compSize=document.getElementById("ordCompSize")?document.getElementById("ordCompSize").value.trim():"";
+    if(isOnlyComp){
+      if(!groom){ msg.textContent="⚠️ 주문자 성함을 입력해 주세요."; msg.hidden=false; return null; }
+      if(!compCount){ msg.textContent="⚠️ 합성할 파일 장수를 입력해 주세요."; msg.hidden=false; document.getElementById("ordCompCount").focus(); return null; }
+    } else {
+      if(!groom||!bride){ msg.textContent="⚠️ 신랑님과 신부님 성함(한글·영문)을 모두 입력해 주세요."; msg.hidden=false; return null; }
+    }
+    var hasBasic=!isOnlyComp&&items.some(function(it){ return it.id==="prewedding-film-베이직"; });
     var venue=document.getElementById("ordVenue").value.trim();
     if(hasBasic&&!venue){ msg.textContent="⚠️ 식전영상 – 베이직 포함 시 예식장(영문)을 입력해 주세요."; msg.hidden=false; document.getElementById("ordVenue").focus(); return null; }
-    if(wed.replace(/\D/g,"").length!==6){ msg.textContent="⚠️ 예식일 6자리(예: 270515)를 입력해 주세요."; msg.hidden=false; wedEl.focus(); return null; }
+    if(!isOnlyComp&&wed.replace(/\D/g,"").length!==6){ msg.textContent="⚠️ 예식일 6자리(예: 270515)를 입력해 주세요."; msg.hidden=false; wedEl.focus(); return null; }
     if(wish.replace(/\D/g,"").length!==6){ msg.textContent="⚠️ 1차 수령 희망일 6자리(예: 270215)를 입력해 주세요."; msg.hidden=false; wishEl.focus(); return null; }
     var evCheck=evalWish(wish, items);
     if(!evCheck||evCheck.invalid){ msg.textContent="⚠️ 올바른 1차 편집본 수령일(예: 270215)을 입력해 주세요."; msg.hidden=false; wishEl.focus(); return null; }
@@ -1179,9 +1206,15 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 
     var t=calcTotals(items), ev=evalWish(wish, items), lines=[];
     lines.push("[주문서]");
-    lines.push("신랑 : "+groom);
-    lines.push("신부 : "+bride);
-    lines.push("예식일 : "+wed);
+    if(isOnlyComp){
+      lines.push("주문자 : "+groom);
+      lines.push("합성할 파일 장수 : "+compCount);
+      if(compSize) lines.push("희망 사이즈(px) : "+compSize);
+    } else {
+      lines.push("신랑 : "+groom);
+      lines.push("신부 : "+bride);
+      lines.push("예식일 : "+wed);
+    }
     if(hasBasic&&venue) lines.push("예식장(영문) : "+venue);
     var subPos=hasFilmProd(items)?document.getElementById("ordSubtitle").value:"";
     if(subPos) lines.push("가사 자막 위치(식전영상) : "+subPos);

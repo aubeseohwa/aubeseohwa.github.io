@@ -549,6 +549,25 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 .cart-fab[hidden]{display:none}
 .cart-fab:hover{transform:translateY(-2px)}
 .cart-fab-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#E8B3BF;color:#1E1B1C;font-size:11px;font-weight:700}
+
+/* ── FAQ 수정본 수령 예정일 캘린더 ── */
+.rev-cal-box{margin:14px 0 6px;padding:16px;border:1px solid #EAEAEA;border-radius:14px;background:#FAFAFA}
+.rev-cal-title{font-size:13.5px;font-weight:700;color:#111;margin-bottom:4px}
+.rev-cal-sub{font-size:12px;color:#666;margin-bottom:12px;line-height:1.55}
+.rev-cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.rev-cal-head button{border:1px solid #E2E2E2;background:#fff;border-radius:8px;padding:4px 10px;font-size:12px;cursor:pointer;color:#111}
+.rev-cal-month{font-size:13.5px;font-weight:700;color:#111}
+.rev-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.rev-cal-dow{font-size:11px;font-weight:600;color:#777;padding:4px 0}
+.rev-cal-dow.sun{color:#C94A5A}
+.rev-cal-day{border:1px solid transparent;background:#fff;border-radius:8px;padding:7px 0;font-size:12.5px;cursor:pointer;color:#111;font-family:inherit}
+.rev-cal-day:hover:not(:disabled){border-color:#F3C6D4;background:#FFF5F8}
+.rev-cal-day.is-off{color:#C8C8C8;background:#F4F4F4;cursor:not-allowed}
+.rev-cal-day.is-sel{background:#E05D84;color:#fff;font-weight:700;border-color:#E05D84}
+.rev-cal-day.is-empty{background:transparent;cursor:default}
+.rev-cal-res{margin-top:12px;padding:12px 14px;border-radius:10px;background:#fff;border:1px solid #F3C6D4;font-size:12.5px;line-height:1.65;color:#111}
+.rev-cal-res .res-date{color:#D44B73;font-weight:700}
+.rev-cal-res .res-delay{display:block;margin-top:6px;font-size:11.8px;color:#777}
 </style>
 </head>
 <body>
@@ -731,7 +750,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     ["샘플이랑 같은 음원을 사용했는데, 왜 결과물이 다르게 느껴지나요?", "오브서화는 정해진 틀에 사진만 넣는 공장형 제작 방식이 아닌, 보내주신 신랑·신부님의 자료에 맞춰 1:1 커스텀 제작을 진행하고 있습니다. 동일한 음원을 사용하더라도, 사진의 분위기, 구도, 해상도, 타이밍 등이 모두 달라지기 때문에 최종 결과물은 샘플과 다르게 느껴질 수 있어요.\n영상 퀄리티는 보내주신 자료의 완성도와 정리 상태에 크게 좌우되기 때문에, 조금 번거로우시더라도 자료 정리에 특히 신경 써주시면 더욱 만족스러운 결과물을 받아보실 수 있습니다."],
     ["최종본 파일에서는 워터마크 제거되나요 ?", "네, 작업이 완료되기 전까지는 모든 파일에 워터마크가 삽입된 상태로 전달드립니다. 잔금 입금이 확인된 후에는 워터마크가 제거된 최종 파일을 전달드리니 안심하셔도 됩니다!"],
     ["1차 편집본을 확인한 후, 최종본 파일은 언제 받을 수 있나요 ?", "보통 고객님께서 수정 사항을 전달해주신 날로부터 2~3일 이내(수요일 · 주말 · 공휴일 제외)에 최종본 파일을 전달해 드리고 있습니다. 상황에 따라 약간의 변동이 있을 수 있으며, 이런 경우 미리 안내드리고 있습니다."],
-    ["수정 사항은 언제까지 전달해드려야 하나요 ?", "1차 편집본을 받으신 날로부터 2~3일 이내에 피드백을 주시길 권장드립니다.\n수정 작업은 피드백을 확인한 다음 추가 상담을 거쳐 진행되며, 요청하신 수정사항을 전달받은 날로부터 2~3일 정도 (수요일 · 주말 · 공휴일 제외) 소요됩니다.\n수정안 접수는 평일 오후 3시 마감이며, 오후 3시 이후에 전달해 주시는 경우 다음 영업일 기준으로 2~3일 이내 소요됩니다."],
+    ["수정 사항은 언제까지 전달해드려야 하나요 ?", "1차 편집본을 받으신 날로부터 2~3일 이내에 피드백을 주시길 권장드립니다.\n수정 작업은 피드백을 확인한 다음 추가 상담을 거쳐 진행되며, 요청하신 수정사항을 전달받은 날로부터 2~3일 정도 (수요일 · 주말 · 공휴일 제외) 소요됩니다.\n수정안 접수는 평일 오후 3시 마감이며, 오후 3시 이후에 전달해 주시는 경우 다음 영업일 기준으로 2~3일 이내 소요됩니다.", "revcal"],
     ["제작이 시작된 후에 오프닝 디자인 변경 가능한가요 ?", "변경 가능합니다. 다만 제작이 시작된 후 오프닝 디자인을 변경하실 경우 추가 비용이 발생할 수 있습니다. 제작 전에 미리 말씀해주시면, 추가 비용 없이 변경해드릴 수 있습니다."],
     ["제작이 시작된 후에 자막 위치 변경 가능한가요 ?", "변경 가능합니다. 다만 제작이 시작된 후에 자막 위치를 변경하실 경우 추가비용 발생하십니다."],
     ["수정 1회를 다 사용했는데 추가로 수정작업을 더 진행하고 싶어요", "추가적으로 수정하실 구간이 있을 경우, 구간당 ₩5,000의 추가 비용이 발생합니다."],
@@ -753,12 +772,67 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
       + '<h3 class="faq-cat" id="'+catId+'">'+esc(cat.name)+'</h3>'
       + '<div class="panel">'
       + items.map(function(item){
-          var extra = item[2] === "cal" ? '<div id="faqCalMount"></div>' : '';
+          var extra = item[2] === "cal" ? '<div id="faqCalMount"></div>' : (item[2] === "revcal" ? '<div id="revCalMount"></div>' : '');
           return '<details class="acc faq"><summary><span class="faq-q" aria-hidden="true">Q</span><span class="faq-t">'+esc(item[0])+'</span></summary>'
             + '<div class="acc-body faq-a">'+esc(item[1])+extra+'</div></details>';
         }).join("")
       + '</div></section>';
   }).join("");
+
+  
+  /* ── FAQ 수정 단계 수령 예정일 캘린더 ── */
+  (function initFaqRevCal(){
+    var mount = document.getElementById("revCalMount");
+    if(!mount) return;
+    var REV_HOLIDAYS = new Set([
+      "2026-01-01","2026-02-16","2026-02-17","2026-02-18","2026-03-01","2026-03-02",
+      "2026-05-05","2026-05-24","2026-05-25","2026-06-06","2026-08-15","2026-08-17",
+      "2026-09-24","2026-09-25","2026-09-26","2026-10-03","2026-10-05","2026-10-09","2026-12-25",
+      "2027-01-01","2027-02-06","2027-02-07","2027-02-08","2027-02-09","2027-03-01",
+      "2027-05-05","2027-05-13","2027-06-06","2027-08-15","2027-08-16",
+      "2027-09-14","2027-09-15","2027-09-16","2027-10-03","2027-10-04","2027-10-09","2027-12-25"
+    ]);
+    function ymd(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+    function isOffDay(d){ var w=d.getDay(); if(w===0||w===3||w===6) return true; return REV_HOLIDAYS.has(ymd(d)); }
+    function addBizDays(startDate, n){ var d=new Date(startDate.getFullYear(),startDate.getMonth(),startDate.getDate()); var left=n; while(left>0){ d.setDate(d.getDate()+1); if(!isOffDay(d)) left--; } return d; }
+    function fmtKor(d){ var dow=["일","월","화","수","목","금","토"][d.getDay()]; return (d.getMonth()+1)+"월 "+d.getDate()+"일("+dow+")"; }
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var viewY = today.getFullYear(), viewM = today.getMonth();
+    var sel = new Date(today.getTime());
+    function render(){
+      var first = new Date(viewY, viewM, 1);
+      var last = new Date(viewY, viewM + 1, 0);
+      var startDow = first.getDay();
+      var html = '<div class="rev-cal-box">'
+        + '<div class="rev-cal-title">📅 수정본 수령 예정일 미리 확인하기</div>'
+        + '<div class="rev-cal-sub">날짜를 선택하시면 <b>당일 오후 3시까지 수정사항 전달 기준</b> 예상 수령일을 안내해 드려요.</div>'
+        + '<div class="rev-cal-head"><button type="button" id="rcPrev">‹ 이전</button><span class="rev-cal-month">'+viewY+'년 '+(viewM+1)+'월</span><button type="button" id="rcNext">다음 ›</button></div>'
+        + '<div class="rev-cal-grid">';
+      ["일","월","화","수","목","금","토"].forEach(function(w, idx){ html += '<div class="rev-cal-dow'+(idx===0?' sun':'')+'">'+w+'</div>'; });
+      for(var i=0;i<startDow;i++) html += '<button type="button" class="rev-cal-day is-empty" disabled></button>';
+      for(var day=1; day<=last.getDate(); day++){
+        var d = new Date(viewY, viewM, day);
+        var past = d < today;
+        var off = past || isOffDay(d);
+        var isSel = sel && ymd(d)===ymd(sel);
+        html += '<button type="button" class="rev-cal-day'+(off?' is-off':'')+(isSel?' is-sel':'')+'" data-ymd="'+ymd(d)+'"'+(past?' disabled':'')+'>'+day+'</button>';
+      }
+      var target = addBizDays(sel, 3);
+      var offMsg = isOffDay(sel)
+        ? '선택하신 날(<b>'+fmtKor(sel)+'</b>)은 휴무일(수요일·주말·공휴일)이므로 다음 영업일 접수 기준 <span class="res-date">'+fmtKor(target)+'</span>에 수정본 수령 예정입니다.'
+        : '<b>'+fmtKor(sel)+' 오후 3시까지</b> 수정사항을 전달해 주시면, 주말·공휴일·수요일 휴무를 제외한 3영업일 뒤인 <span class="res-date">'+fmtKor(target)+'</span>에 수정본을 받아보실 수 있습니다.';
+      html += '</div><div class="rev-cal-res">'+offMsg
+        + '<span class="res-delay">※ 작업이 몰려 다소 지연될 경우에는 수정사항 확인 후 별도로 안내드리겠습니다.</span></div></div>';
+      mount.innerHTML = html;
+      mount.querySelector("#rcPrev").onclick = function(){ viewM--; if(viewM<0){viewM=11;viewY--;} render(); };
+      mount.querySelector("#rcNext").onclick = function(){ viewM++; if(viewM>11){viewM=0;viewY++;} render(); };
+      mount.querySelectorAll(".rev-cal-day[data-ymd]").forEach(function(btn){
+        btn.onclick = function(){ var pts=btn.getAttribute("data-ymd").split("-"); sel=new Date(Number(pts[0]),Number(pts[1])-1,Number(pts[2])); render(); };
+      });
+    }
+    render();
+  })();
 
   /* ── FAQ 1번 내부 예약 캘린더 ── */
   (function initFaqCal(){
