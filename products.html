@@ -442,7 +442,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 .footer-links a{display:inline-flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid transparent;color:var(--ink);font-size:11.5px;transition:border-color .2s ease}
 .footer-links a:hover{border-color:var(--ink)}
 .footer-links svg{width:15px;height:15px}
-.footer-copy{padding-top:12px;text-align:center;font-family:var(--ko);font-weight:400;font-size:clamp(9px,2.45vw,11px);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:var(--accent)}
+.footer-copy{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-family:var(--ko);font-weight:400;font-size:clamp(9.5px,2.6vw,11px);line-height:1.6;letter-spacing:.04em;text-transform:uppercase;white-space:normal;word-break:break-word;color:var(--accent)}
 
 /* ── Product modal ────────────────── */
 dialog.modal{border:0;padding:0;margin:auto;width:min(700px,calc(100vw - 32px));max-height:min(88vh,920px);background:#fff;color:var(--ink);border-radius:24px;box-shadow:0 40px 100px -40px rgba(120,80,95,.45);overflow:hidden}
@@ -1549,7 +1549,7 @@ br.m-br-m{display:none}
     {
       id:"cheering-video", cat:"Wedding", name:"축가영상 (Serenade)",
       badges:[{t:"NEW",c:"new"},{t:"출시 기념",c:"sale"}], badgeAlign:"right",
-      price:"₩55,000", salePrice:(function(){var t=Date.now();return t>=Date.parse("2027-01-04T00:00:00+09:00")&&t<=Date.parse("2027-02-04T23:59:59+09:00")?"₩39,000":"";})(), saleLabel:"출시 기념 2027.01.04 - 02.04", deposit:"₩30,000",
+      price:"₩55,000", salePrice:(function(){var t=Date.now();return t>=Date.parse("2027-01-01T00:00:00+09:00")&&t<=Date.parse("2027-02-04T23:59:59+09:00")?"₩39,000":"";})(), saleLabel:"출시 기념 2027.01.01 - 02.04", deposit:"₩30,000",
       composition:"MP4 (최종본 파일 1개)", img:"assets/serenade-thumb.jpg", w:1600, h:900,
       summary:"축가 시간, 식장 스크린에 띄워[br-m] 함께 가사를 보며 즐기는 영상입니다.\n\n노래 분위기에 맞춘 화면으로[br-m] 무대를 더 풍성하게 살려 드립니다.",
       sampleVideo:{
@@ -1594,7 +1594,7 @@ br.m-br-m{display:none}
         title:"오픈 기념 & 추가 할인 이벤트",
         lead:"모든 할인은 중복 적용 가능합니다.",
         items:[
-          {tag:"출시 기념 · 2027.01.04 - 02.04", value:"-16,000", unit:"원 할인", desc:"기본 디자인 55,000원 → 39,000원\n(2027.01.04 - 02.04)", main:true},
+          {tag:"출시 기념 · 2027.01.01 - 02.04", value:"-16,000", unit:"원 할인", desc:"기본 디자인 55,000원 → 39,000원\n(2027.01.01 - 02.04)", main:true},
           {tag:"식전영상 함께 제작 시", value:"-3,000", unit:"원 할인", desc:"식전영상과 함께 예약 시\n추가 할인"}
         ]
       },
@@ -2177,7 +2177,7 @@ br.m-br-m{display:none}
     ],
     "cheering-video": (function(){
       var now = Date.now();
-      var start = Date.parse("2027-01-04T00:00:00+09:00");
+      var start = Date.parse("2027-01-01T00:00:00+09:00");
       var end = Date.parse("2027-02-04T23:59:59+09:00");
       var isSale = now >= start && now <= end;
       var base = isSale ? 39000 : 55000;
@@ -2634,7 +2634,8 @@ br.m-br-m{display:none}
     var hasVideoPoster = items.some(function(it){ return it.id==="video-poster"; });
     var hasPoster3 = items.some(function(it){ return it.id==="wedding-poster" || it.id==="composite-work"; });
     var hasThankyou = items.some(function(it){ return it.id==="thankyou-card"; });
-    var bookedOut = Boolean(CART_URGENT_DATES[key]) || (key >= "2027-01-06" && key <= "2027-01-25");
+    var onlyCompItem = items.length > 0 && items.every(function(it){ return it.id==="composite-work"; });
+    var bookedOut = !onlyCompItem && (Boolean(CART_URGENT_DATES[key]) || (key >= "2027-01-06" && key <= "2027-01-25"));
     var filmDead = null, shortDead = null, posterDead = null, urgent = false;
     if(hasFilm){
       var raw2w = new Date(d.getTime()); raw2w.setDate(raw2w.getDate()-14);
@@ -2734,7 +2735,8 @@ br.m-br-m{display:none}
     }
     var parts = [];
     if(ev.urgent){
-      parts.push("• 제작 방식: <b style=\"color:#9A2B1B\">⚡ 긴급 제작 (+" + ev.urgentFee.toLocaleString("ko-KR") + "원" + (ev.hasCompUrg ? "~" : "") + ")</b><br>진행 가능 여부를 카카오톡 채널로 먼저 문의해 주세요.<br><span style=\"font-size:11.5px;color:#6E6266\">※ 여러 상품을 함께 긴급 제작하실 경우, 가장 높은 기준의 긴급 제작비 1회만 적용됩니다.</span>");
+      var multiNote = loadCart().length > 1 ? "<br><span style=\"font-size:11.5px;color:#6E6266\">※ 여러 상품을 함께 긴급 제작하실 경우, 가장 높은 기준의 긴급 제작비 1회만 적용됩니다.</span>" : "";
+      parts.push("• 제작 방식: <b style=\"color:#9A2B1B\">⚡ 긴급 제작 (+" + ev.urgentFee.toLocaleString("ko-KR") + "원" + (ev.hasCompUrg ? "~" : "") + ")</b><br>진행 가능 여부를 카카오톡 채널로 먼저 문의해 주세요." + multiNote);
     } else {
       parts.push("• 제작 방식: <b>일반 제작</b>");
     }
