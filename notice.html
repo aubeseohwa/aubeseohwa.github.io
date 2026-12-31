@@ -586,6 +586,17 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 .cart-fab[hidden]{display:none}
 .cart-fab:hover{transform:translateY(-2px)}
 .cart-fab-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#E8B3BF;color:#1E1B1C;font-size:11px;font-weight:700}
+
+/* Open accordion title half-height pink highlighter */
+details.post-item[open] > summary .post-title,
+details.faq-item[open] > summary .faq-q,
+details[open] > summary .post-title{
+  display:inline;
+  background:linear-gradient(transparent 56%,#FBE3EA 56%,#FBE3EA 94%,transparent 94%);
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+  padding:0 2px;
+}
 </style>
 </head>
 <body>

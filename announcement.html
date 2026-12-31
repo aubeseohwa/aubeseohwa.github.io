@@ -386,6 +386,17 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   .cal-res-row strong{text-align:left}
 }
 
+
+/* Open accordion title half-height pink highlighter */
+details.post-item[open] > summary .post-title,
+details.faq-item[open] > summary .faq-q,
+details[open] > summary .post-title{
+  display:inline;
+  background:linear-gradient(transparent 56%,#FBE3EA 56%,#FBE3EA 94%,transparent 94%);
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+  padding:0 2px;
+}
 </style>
 </head>
 <body>
