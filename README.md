@@ -62,6 +62,6 @@
 - 새 상품을 첫 화면에 올리려면 `index.html`의 `NEW_PRODUCTS` 배열에 상세 모달의 `id`(예: `cheering-video`)를 포함한 항목을 추가하면 됩니다. 쇼케이스 카드가 연결하는 `products.html?product=<id>` 주소를 열면 해당 상품의 상세 모달이 자동으로 열립니다.
 - 헤더·드로어·플로팅 카톡 버튼·문의 섹션·푸터 마크업과 스타일은 7개 파일에 각각 들어 있으므로, 한 곳을 고치면 나머지 6개 파일도 같은 내용으로 맞춰 주세요.
 - 페이지 간 이동은 상대 경로(`index.html`, `announcement.html`, `notice.html`, `products.html`, `portfolio.html`, `reviews.html`, `faq.html`)입니다. 파일 이름을 바꾸면 7개 파일의 드로어 메뉴와 `index.html` 허브 링크를 함께 고쳐 주세요.
-- 카카오톡 채널 링크는 `http://pf.kakao.com/_LxoGxiG`, 인스타그램 링크는 `https://www.instagram.com/aube.seohwa?fqnt=NHQ4M3g4MDcxcjZr&utm_source=qr` 입니다.
+- 카카오톡 채널 링크는 `http://pf.kakao.com/_LxoGxiG/chat`, 인스타그램 링크는 `https://www.instagram.com/aube.seohwa?fqnt=NHQ4M3g4MDcxcjZr&utm_source=qr` 입니다.
 - 샘플 영상 전체는 노션에 업로드된 파일(서명 URL이 만료됨)이라 원본 전체를 직접 임베드하지 않습니다. `portfolio.html`은 등록된 샘플 63개의 저용량 압축 미리보기(`assets/samples/*.mp4`)를 모달 안에서 바로 재생하고 인스타그램 릴스 카드를 함께 보여줍니다. 모달에 노션 원본 페이지 버튼은 두지 않습니다. (`products.html`에는 샘플·노션 원문 링크 버튼을 두지 않으며, `PRODUCTS` 배열의 `sample`·`notion`·`link` 값은 현재 화면에 쓰이지 않습니다.) 다만 식전영상 상세 모달의 ‘동영상 파일 구성’에는 노션 No.07 영상의 02:39–03:38 구간을 잘라 만든 `assets/video-horizontal-no07.mp4`, 노션 No.124 영상의 00:00–01:35 구간을 잘라 만든 `assets/video-horizontal-sample.mp4`(둘 다 캡션 `가로 동영상 확대 예시` 공통), 노션 No.126 영상의 02:36–02:50 구간만 잘라 만든 `assets/video-4x3-sample.mp4` 클립을 직접 재생하도록 넣어 두었습니다.
 - 내용을 바꾼 뒤에는 브라우저의 모바일 화면(390px 전후)과 데스크톱 화면에서 가로 스크롤이 생기지 않는지 확인해 주세요.
