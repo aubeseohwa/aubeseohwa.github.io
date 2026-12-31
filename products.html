@@ -1548,7 +1548,7 @@ br.m-br-m{display:none}
     },
     {
       id:"cheering-video", cat:"Wedding", name:"축가영상 (Serenade)",
-      badges:[{t:"NEW",c:"new"},{t:"출시 기념",c:"sale"}], badgeAlign:"right",
+      badges:(function(){var t=Date.now(),on=t>=Date.parse("2027-01-01T00:00:00+09:00")&&t<=Date.parse("2027-02-04T23:59:59+09:00");return on?[{t:"NEW",c:"new"},{t:"출시 기념",c:"sale"}]:[{t:"NEW",c:"new"}];})(), badgeAlign:"right",
       price:"₩55,000", salePrice:(function(){var t=Date.now();return t>=Date.parse("2027-01-01T00:00:00+09:00")&&t<=Date.parse("2027-02-04T23:59:59+09:00")?"₩39,000":"";})(), saleLabel:"출시 기념 2027.01.01 - 02.04", deposit:"₩30,000",
       composition:"MP4 (최종본 파일 1개)", img:"assets/serenade-thumb.jpg", w:1600, h:900,
       summary:"축가 시간, 식장 스크린에 띄워[br-m] 함께 가사를 보며 즐기는 영상입니다.\n\n노래 분위기에 맞춘 화면으로[br-m] 무대를 더 풍성하게 살려 드립니다.",
@@ -2188,7 +2188,7 @@ br.m-br-m{display:none}
       ];
     })(),
     "video-poster": [
-      { label:"1레벨 (기본)", price:30000, deposit:10000 }
+      { label:"기본", price:30000, deposit:10000 }
     ],
     "wedding-poster": [
       { label:"메인 단품", price:20000, deposit:10000 },
@@ -2363,15 +2363,17 @@ br.m-br-m{display:none}
     if(p.levels && p.levels.length){ html += '<div class="m-block"><h4>작업 레벨별 제공 범위 (1·2·3레벨)</h4>'+levelTable(p)+'</div>'; }
     /* 디자인 카피 경고 박스는 자체 창작 안내(craftGuide) 유무와 관계없이 모든 판매 상품에서 가이드 뒤 · 꼭 확인해 주세요 앞에 동일하게 표시 (축가영상은 craftGuide의 경고 문구를 그대로 사용) */
     if(!p.soon && !p.hidden && !p.noCopyNotice){ html += craftWarnBox((p.craftGuide && (p.craftGuide.warn || p.craftGuide.warnTitle)) ? p.craftGuide : CRAFT_WARN, true); }
-    if(p.id.indexOf("prewedding-film-") === 0 || p.id === "premium-film" || p.id === "cheering-video" || p.id === "video-poster"){
-      var calKind = p.id === "cheering-video" ? "serenade" : (p.id === "video-poster" ? "videoposter" : "film");
-      var calLabel = calKind === "serenade" ? "축가영상" : (calKind === "videoposter" ? "영상 포스터" : "식전영상");
+    if(p.id.indexOf("prewedding-film-") === 0 || p.id === "premium-film" || p.id === "cheering-video" || p.id === "video-poster" || p.id === "composite-work"){
+      var calKind = p.id === "cheering-video" ? "serenade" : (p.id === "video-poster" ? "videoposter" : (p.id === "composite-work" ? "composite" : "film"));
+      var calLabel = calKind === "serenade" ? "축가영상" : (calKind === "videoposter" ? "영상 포스터" : (calKind === "composite" ? "합성 작업" : "식전영상"));
       var isShortCal = (calKind === "serenade" || calKind === "videoposter");
-      var calEmpty = isShortCal
-        ? '달력에서 원하시는 <b>'+calLabel+' 1차 편집본 수령 날짜</b>를 눌러 보세요.<br>영업일 기준 <b>5일 전 평일 오전 9시</b>까지 자료 전달 기한을 계산해 드립니다.'
-        : '달력에서 원하시는 <b>식전영상 1차 편집본 수령 날짜</b>를 눌러 보세요.<br>영업일 기준 <b>2~3주 전 평일 오전 9시</b>까지 자료 전달 기한을 계산해 드립니다.';
+      var calEmpty = calKind === "composite"
+        ? '달력에서 원하시는 <b>합성 작업 수령 날짜</b>를 눌러 보세요.<br>파일 전달은 <b>평일 오후 3시 30분까지</b> 접수되며, 이후 전달 시 다음 영업일 기준 <b>2~3영업일 이내</b> 전달됩니다.'
+        : (isShortCal
+          ? '달력에서 원하시는 <b>'+calLabel+' 1차 편집본 수령 날짜</b>를 눌러 보세요.<br>영업일 기준 <b>5일 전 평일 오전 9시</b>까지 자료 전달 기한을 계산해 드립니다.'
+          : '달력에서 원하시는 <b>식전영상 1차 편집본 수령 날짜</b>를 눌러 보세요.<br>영업일 기준 <b>2~3주 전 평일 오전 9시</b>까지 자료 전달 기한을 계산해 드립니다.');
       html += '<div class="m-block"><h4>예약일별 자료 전달 기한 확인</h4>'
-        + '<p class="m-gallery-lead">1차 편집본 수령 희망일을 선택하면 자료('+(calKind==="serenade"?'MR 음원·사진':(calKind==="videoposter"?'사진 1장·음원':'사진·음원'))+') 전달 마감 기한을 바로 확인할 수 있어요.</p>'
+        + '<p class="m-gallery-lead">1차 편집본 수령 희망일을 선택하면 자료('+(calKind==="serenade"?'MR 음원·사진':(calKind==="videoposter"?'사진 1장·음원':(calKind==="composite"?'합성할 사진 파일 · 평일 오후 3시 30분 마감':'사진·음원')))+') 전달 마감 기한을 바로 확인할 수 있어요.</p>'
         + '<div class="calc-card" data-deadline-calc="'+calKind+'">'
         +   '<div class="cal-head"><span class="cal-title" data-cal-title></span><div class="cal-nav"><button class="cal-btn" type="button" data-cal-prev aria-label="이전 달">‹</button><button class="cal-btn" type="button" data-cal-next aria-label="다음 달">›</button></div></div>'
         +   '<div class="cal-week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>'
@@ -2447,8 +2449,9 @@ br.m-br-m{display:none}
       for(var i = 0; i < firstDow; i++) h += '<button class="cal-day is-empty" type="button" disabled tabindex="-1" aria-hidden="true"></button>';
       for(var day = 1; day <= lastDate; day++){
         var d = new Date(viewY, viewM, day), key = ymd(d), closed = isClosed(d), disabled = closed || (d < minBookDay) || (key > "2027-06-30");
-        var bookedOut = isBookedOut(key);
-        var urgent = !noUrgentMark && !disabled && (bookedOut || (isShort ? (subBizDays(d, 5) < today) : (prevOpenDay(addDays(d, -14)) < today)));
+        var isComp = (calKind === "composite");
+        var bookedOut = isComp ? false : isBookedOut(key);
+        var urgent = !noUrgentMark && !disabled && (bookedOut || (isComp ? (subBizDays(d, 3) < today) : (isShort ? (subBizDays(d, 5) < today) : (prevOpenDay(addDays(d, -14)) < today))));
         var cls = "cal-day" + (closed ? " is-closed" : "") + (urgent ? " is-urgent" : "") + (key === ymd(today) ? " is-today" : "") + (selected && key === ymd(selected) ? " is-selected" : "");
         var hName = HOLIDAYS[key] ? " (" + HOLIDAYS[key] + ")" : (d.getDay() === 3 ? " (수요일 휴무)" : (urgent ? (bookedOut ? " (일반 예약 마감 · 긴급 제작 문의)" : " (긴급 제작 문의)") : ""));
         h += '<button class="' + cls + '" type="button" data-date="' + key + '"' + (disabled ? ' disabled' : '') + ' title="' + key + hName + '">' + day + '</button>';
@@ -2457,7 +2460,22 @@ br.m-br-m{display:none}
     }
     function renderResult(){
       if(!selected) return;
-      var bookedOut = isBookedOut(ymd(selected));
+      var bookedOut = (calKind === "composite") ? false : isBookedOut(ymd(selected));
+      if(calKind === "composite"){
+        var cDead = subBizDays(selected, 3), cUrg = subBizDays(selected, 1);
+        var cExpired = cDead < today;
+        var cDisp = cExpired ? cUrg : cDead;
+        var cLbl = cExpired ? '최종 자료 전달 마감 (긴급 제작)' : '최종 자료 전달 마감';
+        var ch = ''
+          + '<div class="cal-res-row"><span>수령 희망일</span><strong>' + fmtKo(selected) + '</strong></div>'
+          + '<div class="cal-res-row"><span>' + cLbl + '</span><strong class="accent">' + fmtKo(cDisp) + ' 오후 3시 30분까지</strong></div>'
+          + '<p class="cal-res-note">• 본 계산기는 <b>합성 작업(평균 2~3영업일 이내 · 수요일·주말·공휴일 제외)</b> 기준입니다.<br>• 파일 전달은 <b>평일 오후 3시 30분까지</b> 당일 접수로 확인되며, <b>오후 3시 30분 이후</b> 전달 시 다음 영업일 접수로 처리되어 그로부터 2~3영업일 이내에 전달됩니다.<br>• 일반 일정이 촉박한 경우 <b>긴급 제작(+5,000원~ · 난이도별 상이)</b> 가능 여부를 카카오톡 채널로 먼저 문의해 주세요.</p>';
+        if(cExpired){
+          ch = '<div class="cal-res-warn"><b>⚡ 긴급 제작(+5,000원~) 문의가 필요한 일정이에요</b><br>기본 작업 소요 기간(3영업일)이 촉박한 날짜입니다.<br>긴급 제작 가능 여부를 카카오톡 채널로 먼저 문의해 주세요.</div>' + ch;
+        }
+        calResult.innerHTML = ch;
+        return;
+      }
       if(isShort){
         var sDead = subBizDays(selected, 5), sUrg = subBizDays(selected, 2);
         var sExpired = sDead < today;

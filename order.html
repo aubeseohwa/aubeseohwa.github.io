@@ -784,6 +784,14 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
           <label class="order-lbl" for="ordCompCount">합성할 파일 장수 <span class="req">*</span></label>
           <input type="text" class="order-inp" id="ordCompCount" placeholder="예: 2장">
         </div>
+        <div class="order-field" id="ordWpSizeField" hidden style="grid-column:1/-1">
+          <label class="order-lbl" for="ordWpSize">웨딩 포스터 사이즈</label>
+          <select class="order-inp" id="ordWpSize">
+            <option value="A2 (기본)">A2 (기본)</option>
+            <option value="그 외 사이즈">그 외 사이즈 (직접 입력)</option>
+          </select>
+          <input type="text" class="order-inp" id="ordWpSizeCustom" hidden style="margin-top:6px" placeholder="원하시는 사이즈를 적어주세요 (예: A3, 40×60cm)">
+        </div>
         <div class="order-field" id="ordCompSizeField" hidden>
           <label class="order-lbl" for="ordCompSize">희망 사이즈 (px)</label>
           <input type="text" class="order-inp" id="ordCompSize" placeholder="예: 1920*1080 / 원본 비율">
@@ -896,7 +904,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     { id:"prewedding-film-베이직", name:"식전영상 – 베이직", res:true, opts:[{label:"1레벨 (기본)",price:150000,deposit:100000},{label:"2레벨",price:180000,deposit:100000},{label:"3레벨",price:200000,deposit:100000}] },
     { id:"premium-film", name:"식전영상 – 프리미엄", res:true, opts:[{label:"1레벨 (기본)",price:175000,deposit:100000},{label:"2레벨",price:205000,deposit:100000},{label:"3레벨",price:225000,deposit:100000}] },
     (function(){var t=Date.now(),s=t>=Date.parse("2027-01-01T00:00:00+09:00")&&t<=Date.parse("2027-02-04T23:59:59+09:00"),b=s?39000:55000,tg=s?" (출시 특가)":"";return { id:"cheering-video", name:"축가영상 (Serenade)", res:true, opts:[{label:"기본"+tg,price:b,origPrice:55000,deposit:30000},{label:"기본 + CD 케이스·배경 이미지 변경"+tg,price:b+10000,origPrice:65000,deposit:30000}] };})(),
-    { id:"video-poster", name:"영상 포스터", res:true, opts:[{label:"1레벨 (기본)",price:30000,deposit:10000}] },
+    { id:"video-poster", name:"영상 포스터", res:true, opts:[{label:"기본",price:30000,deposit:10000}] },
     { id:"wedding-poster", name:"웨딩 포스터", res:false, opts:[{label:"메인 단품",price:20000,deposit:10000},{label:"메인+단색",price:25000,deposit:10000},{label:"메인+메인",price:30000,deposit:10000},{label:"메인+메인+단색",price:35000,deposit:10000}] },
     { id:"thankyou-card", name:"땡큐 카드", res:false, opts:[{label:"기본",price:7000,deposit:0}] },
     { id:"composite-work", name:"합성 작업", res:false, opts:[{label:"1단계 (상담 확정)",price:5000,deposit:0},{label:"2단계 (상담 확정)",price:10000,deposit:0},{label:"3단계 (상담 확정)",price:30000,deposit:0}] }
@@ -1080,6 +1088,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     var sf=document.getElementById("ordSubtitleField"); if(sf) sf.hidden=onlyComp||!hasFilmProd(items);
     var af=document.getElementById("ordAudioField"); if(af) af.hidden=onlyComp||!hasFilmProd(items);
     var rf=document.getElementById("ordResField"); if(rf) rf.hidden=onlyComp||!hasResProd(items);
+    var wpf=document.getElementById("ordWpSizeField"); if(wpf) wpf.hidden=onlyComp||!items.some(function(it){ return it.id==="wedding-poster"; });
     updateStatus();
   }
 
@@ -1146,6 +1155,12 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     ordResEl.addEventListener("change", function(){
       if(ordResCustomEl) ordResCustomEl.hidden = (ordResEl.value !== "그 외 해상도");
       renderOrder();
+    });
+  }
+  var ordWpSizeEl=document.getElementById("ordWpSize"), ordWpSizeCustomEl=document.getElementById("ordWpSizeCustom");
+  if(ordWpSizeEl&&ordWpSizeCustomEl){
+    ordWpSizeEl.addEventListener("change", function(){
+      ordWpSizeCustomEl.hidden = (ordWpSizeEl.value !== "그 외 사이즈");
     });
   }
   var ordAudioEl=document.getElementById("ordAudio");
@@ -1227,6 +1242,13 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
       resTxt=(rV==="그 외 해상도"&&rC)?(rV+" ("+rC+")"):rV;
       lines.push("영상 해상도 : "+resTxt);
     }
+    var hasWP=items.some(function(it){ return it.id==="wedding-poster"; });
+    var wpSizeTxt="";
+    if(hasWP&&ordWpSizeEl){
+      var wv=ordWpSizeEl.value, wc=ordWpSizeCustomEl?ordWpSizeCustomEl.value.trim():"";
+      wpSizeTxt=(wv==="그 외 사이즈"&&wc)?(wv+" ("+wc+")"):wv;
+      lines.push("웨딩 포스터 사이즈 : "+wpSizeTxt);
+    }
     var modeTxt=ev.urgent?("⚡ 긴급 제작 (+"+ev.urgentFee.toLocaleString("ko-KR")+"원"+(ev.hasCompUrg?"~":"")+")"):"일반 제작";
     lines.push("제작 방식 : "+modeTxt);
     lines.push("1차 편집본 수령일(예약일) : "+wish);
@@ -1275,7 +1297,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     }
     lines.push("");
     lines.push("■ 유의사항 동의 : 확인 및 동의함 ✓");
-    return { groom:groom, bride:bride, wed:wed, wish:wish, modeTxt:modeTxt, finalTotal:finalTotal, finalBal:finalBal, venue:venue, subPos:subPos, audioTxt:audioTxt, resTxt:resTxt, coupon:appliedCoupon.code?appliedCoupon.code+" (-"+cDisc.toLocaleString("ko-KR")+"원)":"-", dep:dep, cash:cash, memo:memo, items:items, totals:t, onlyComp:onlyComp, submittedAt:submittedAt, text:lines.join("\n") };
+    return { groom:groom, bride:bride, wed:wed, wish:wish, modeTxt:modeTxt, finalTotal:finalTotal, finalBal:finalBal, venue:venue, subPos:subPos, audioTxt:audioTxt, resTxt:resTxt, wpSizeTxt:wpSizeTxt, coupon:appliedCoupon.code?appliedCoupon.code+" (-"+cDisc.toLocaleString("ko-KR")+"원)":"-", dep:dep, cash:cash, memo:memo, items:items, totals:t, onlyComp:onlyComp, submittedAt:submittedAt, text:lines.join("\n") };
   }
 
   document.getElementById("ordSubmitBtn").addEventListener("click", function(){
@@ -1300,6 +1322,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
         가사자막위치:data.subPos||"-",
         음원기준:data.audioTxt||"-",
         영상해상도:data.resTxt||"-",
+        웨딩포스터사이즈:data.wpSizeTxt||"-",
         할인쿠폰:data.coupon,
         제작방식:data.modeTxt,
         "1차편집본수령일":data.wish,
