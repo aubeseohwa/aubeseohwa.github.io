@@ -1708,7 +1708,7 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
 (function(){
   "use strict";
   function readCartSafe(){
-    try { return JSON.parse(localStorage.getItem("aube_cart_v1") || "[]") || []; }
+    try { return JSON.parse(localStorage.getItem("aube_estimate_cart_v1") || "[]") || []; }
     catch(e){ return []; }
   }
   function escHtml(x){
@@ -1721,7 +1721,7 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
     if(!txtEl) return;
     var items = readCartSafe();
     if(!items.length){ txtEl.textContent = "선택된 상품이 없습니다."; return; }
-    var total = items.reduce(function(a,it){ return a + (it.price||0); }, 0);
+    var total = items.reduce(function(a,it){ var q=(it.qty||1); var p=(it.unitPrice!=null?it.unitPrice:(it.price!=null?it.price:0)); return a + p*q; }, 0);
     var first = items[0].name;
     var rest = items.length > 1 ? (" 외 " + (items.length - 1) + "건") : "";
     txtEl.innerHTML = '<b>' + escHtml(first) + escHtml(rest) + '</b> · ' + total.toLocaleString('ko-KR') + '원';
@@ -1740,7 +1740,7 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
   var n1 = document.getElementById("ordNext1Btn");
   if(n1) n1.addEventListener("click", function(){
     var e1 = document.getElementById("ordStep1Err");
-    if(!readCartSafe().length){
+    if(!readCartSafe().length && !document.querySelectorAll("#orderList .order-item").length){
       if(e1){ e1.textContent = "먼저 상품을 1개 이상 선택하거나 추가해 주세요."; e1.hidden = false; }
       return;
     }
@@ -1762,7 +1762,7 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
   stepBtns.forEach(function(b){
     b.addEventListener("click", function(){
       var target = parseInt(b.getAttribute('data-goto'),10);
-      if(target > 1 && !readCartSafe().length){
+      if(target > 1 && !readCartSafe().length && !document.querySelectorAll("#orderList .order-item").length){
         var e1 = document.getElementById("ordStep1Err");
         if(e1){ e1.textContent = "먼저 상품을 1개 이상 선택하거나 추가해 주세요."; e1.hidden = false; }
         goStep(1);
