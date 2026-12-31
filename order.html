@@ -654,6 +654,34 @@ body, input, select, textarea, button, .order-inp, .order-sel, .order-card-sub, 
 h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-total, .btn-dark, .order-add-btn{
   font-family:"IBM Plex Sans KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
 }
+
+/* ── 3-Step Order Wizard ── */
+.ord-steps{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 18px;flex-wrap:nowrap}
+.ord-step{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-family:"IBM Plex Sans KR",sans-serif;font-size:12px;font-weight:600;color:#9A9295;background:#F7F5F6;border:1px solid #EAE6E8;cursor:pointer;white-space:nowrap;transition:all .18s ease}
+.ord-step b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#E4DFE1;color:#736B6E;font-size:11px;font-weight:700}
+.ord-step.is-active{color:#1E1B1C;background:#FFFFFF;border-color:#D97A94}
+.ord-step.is-active b{background:#1E1B1C;color:#FFFFFF}
+.ord-step.is-done{color:#5E575A;background:#FDF8F9;border-color:#F0D6DE}
+.ord-step.is-done b{background:#D97A94;color:#FFFFFF}
+.ord-step-line{flex:0 0 14px;height:1px;background:#E2DCDF}
+.order-card[data-step][hidden]{display:none!important}
+.ord-mini-cart{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;margin:0 0 16px;border:1px solid #EAE6E8;border-radius:10px;background:#FCFAFB;font-size:12.5px;color:#353133;line-height:1.45}
+.ord-mini-cart-txt{flex:1;min-width:0}
+.ord-mini-cart-txt b{font-family:"IBM Plex Sans KR",sans-serif;font-weight:600;color:#1E1B1C}
+.ord-mini-cart-btn{flex-shrink:0;background:none;border:1px solid #DCD5D8;border-radius:6px;padding:4px 9px;font-size:11.5px;color:#5E575A;cursor:pointer}
+.ord-step-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid #F1ECEE}
+.ord-step-nav.is-end{justify-content:flex-end}
+.ord-nav-prev{background:#FFFFFF;color:#353133;border:1px solid #DCD5D8;border-radius:8px;padding:11px 16px;font-family:"IBM Plex Sans KR",sans-serif;font-size:13px;font-weight:600;cursor:pointer}
+.ord-nav-next{background:#1E1B1C;color:#FFFFFF;border:0;border-radius:8px;padding:11px 22px;font-family:"IBM Plex Sans KR",sans-serif;font-size:13px;font-weight:600;cursor:pointer}
+.ord-nav-next:disabled{opacity:.45;cursor:not-allowed}
+.order-card-title{display:inline-block!important;font-size:17px!important;font-weight:700!important;line-height:1.45!important;color:#1E1B1C!important;margin:0 0 8px!important;background:linear-gradient(transparent 56%,#FBE3EA 56%,#FBE3EA 94%,transparent 94%)!important;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 3px!important}
+.order-card-sub{margin:0 0 14px!important;color:#736B6E!important;font-size:13px!important}
+.order-label{font-family:"Gowun Dodum",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif!important;font-size:12.5px!important;font-weight:400!important;color:#5E575A!important;letter-spacing:-.01em!important}
+.ord-step-err{margin:10px 0 0;font-size:12.5px;color:#B4322B;font-weight:600}
+@media (max-width:480px){
+  .ord-step{padding:6px 9px;font-size:11px;gap:4px}
+  .ord-step-line{flex:0 0 8px}
+}
 </style>
 
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap" rel="stylesheet">
@@ -760,8 +788,15 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
 </section>
 
 <section class="order-sec">
-  <div class="order-wrap">
-    <div class="order-card">
+  <div class="order-wrap" id="ordWrap">
+    <nav class="ord-steps" aria-label="주문 단계">
+      <button type="button" class="ord-step is-active" data-goto="1"><b>1</b>상품 확인</button>
+      <span class="ord-step-line" aria-hidden="true"></span>
+      <button type="button" class="ord-step" data-goto="2"><b>2</b>제작·입금 정보</button>
+      <span class="ord-step-line" aria-hidden="true"></span>
+      <button type="button" class="ord-step" data-goto="3"><b>3</b>유의사항 동의</button>
+    </nav>
+    <div class="order-card" data-step="1">
       <h2 class="order-card-title">1. 선택 상품 확인</h2>
       <p class="order-card-sub">견적함에 담아두신 상품이 자동으로 불러와집니다. 빠진 상품이 있다면 아래에서 바로 추가할 수 있어요.</p>
       <div class="order-list" id="orderList"></div>
@@ -772,18 +807,26 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
         <button type="button" class="order-add-btn" id="addProdBtn">+ 상품 추가</button>
       </div>
       <div class="order-sum" id="orderSum"></div>
+      <p class="ord-step-err" id="ordStep1Err" hidden></p>
+      <div class="ord-step-nav is-end">
+        <button type="button" class="ord-nav-next" id="ordNext1Btn">다음 단계 →</button>
+      </div>
     </div>
 
-    <div class="order-card">
+    <div class="order-card" data-step="2" hidden>
+      <div class="ord-mini-cart" id="ordMiniCart">
+        <div class="ord-mini-cart-txt" id="ordMiniCartTxt">선택한 상품을 불러오는 중…</div>
+        <button type="button" class="ord-mini-cart-btn" id="ordMiniCartEdit">상품 변경</button>
+      </div>
       <h2 class="order-card-title">2. 제작 · 입금 정보</h2>
       <p class="order-card-sub">영상 오프닝/자막 및 예약금 입금 확인을 위해 정확히 입력해 주세요.</p>
       <div class="order-grid">
         <div class="order-field">
-          <label class="order-label" for="ordGroom">신랑님 성함 · 한글/영문 (필수)</label>
+          <label class="order-label" for="ordGroom">신랑님 성함 (한글 · 영문) *</label>
           <input type="text" class="order-inp" id="ordGroom" placeholder="예: 김철수 / Kim Chul Soo">
         </div>
         <div class="order-field">
-          <label class="order-label" for="ordBride">신부님 성함 · 한글/영문 (필수)</label>
+          <label class="order-label" for="ordBride">신부님 성함 (한글 · 영문) *</label>
           <input type="text" class="order-inp" id="ordBride" placeholder="예: 이영희 / Lee Young Hee">
         </div>
         <div class="order-field">
@@ -882,9 +925,14 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
         <textarea class="order-inp" id="ordMemo" rows="3" placeholder="강조하고 싶은 내용이나 별도 전달사항이 있다면 적어주세요."></textarea>
         <span style="font-size:11.5px;color:var(--sub);line-height:1.5">※ 기본으로 제공해 드리는 작업 외 추가 요청 시 추가 비용이 발생할 수 있습니다.</span>
       </div>
+      <p class="ord-step-err" id="ordStep2Err" hidden></p>
+      <div class="ord-step-nav">
+        <button type="button" class="ord-nav-prev" id="ordPrev2Btn">← 이전</button>
+        <button type="button" class="ord-nav-next" id="ordNext2Btn">다음 단계 →</button>
+      </div>
     </div>
 
-    <div class="order-card">
+    <div class="order-card" data-step="3" hidden>
       <h2 class="order-card-title">3. 유의사항 확인 및 동의</h2>
       <p class="order-card-sub">제작 범위·자료 전달 기한(오전 9시 마감)·수정 횟수·환불 규정을 확인해 주세요.</p>
       <div class="order-agree">
@@ -899,6 +947,9 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
         <button type="button" id="ordCopyBtn" style="background:none;border:0;padding:2px 0;font-family:var(--ko);font-size:11.5px;color:var(--sub);text-decoration:underline;text-underline-offset:3px;cursor:pointer">주문서 텍스트만 복사하기</button>
       </div>
       <p class="order-msg" id="ordMsg" hidden></p>
+      <div class="ord-step-nav">
+        <button type="button" class="ord-nav-prev" id="ordPrev3Btn">← 이전</button>
+      </div>
     </div>
   </div>
 </section>
@@ -1653,6 +1704,75 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
 })();
 </script>
 
+<script>
+(function(){
+  "use strict";
+  function readCartSafe(){
+    try { return JSON.parse(localStorage.getItem("aube_cart_v1") || "[]") || []; }
+    catch(e){ return []; }
+  }
+  function escHtml(x){
+    return String(x||"").replace(/[&<>"']/g, function(m){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]; });
+  }
+  var stepCards = document.querySelectorAll('.order-card[data-step]');
+  var stepBtns = document.querySelectorAll('.ord-step[data-goto]');
+  function updateMiniCart(){
+    var txtEl = document.getElementById("ordMiniCartTxt");
+    if(!txtEl) return;
+    var items = readCartSafe();
+    if(!items.length){ txtEl.textContent = "선택된 상품이 없습니다."; return; }
+    var total = items.reduce(function(a,it){ return a + (it.price||0); }, 0);
+    var first = items[0].name;
+    var rest = items.length > 1 ? (" 외 " + (items.length - 1) + "건") : "";
+    txtEl.innerHTML = '<b>' + escHtml(first) + escHtml(rest) + '</b> · ' + total.toLocaleString('ko-KR') + '원';
+  }
+  function goStep(n){
+    stepCards.forEach(function(c){ c.hidden = (parseInt(c.getAttribute('data-step'),10) !== n); });
+    stepBtns.forEach(function(b){
+      var k = parseInt(b.getAttribute('data-goto'),10);
+      b.classList.toggle('is-active', k === n);
+      b.classList.toggle('is-done', k < n);
+    });
+    if(n === 2) updateMiniCart();
+    var wrap = document.getElementById("ordWrap");
+    if(wrap) wrap.scrollIntoView({ behavior:"smooth", block:"start" });
+  }
+  var n1 = document.getElementById("ordNext1Btn");
+  if(n1) n1.addEventListener("click", function(){
+    var e1 = document.getElementById("ordStep1Err");
+    if(!readCartSafe().length){
+      if(e1){ e1.textContent = "먼저 상품을 1개 이상 선택하거나 추가해 주세요."; e1.hidden = false; }
+      return;
+    }
+    if(e1) e1.hidden = true;
+    goStep(2);
+  });
+  var p2 = document.getElementById("ordPrev2Btn");
+  if(p2) p2.addEventListener("click", function(){ goStep(1); });
+  var mc = document.getElementById("ordMiniCartEdit");
+  if(mc) mc.addEventListener("click", function(){ goStep(1); });
+  var n2 = document.getElementById("ordNext2Btn");
+  if(n2) n2.addEventListener("click", function(){
+    var e2 = document.getElementById("ordStep2Err");
+    if(e2) e2.hidden = true;
+    goStep(3);
+  });
+  var p3 = document.getElementById("ordPrev3Btn");
+  if(p3) p3.addEventListener("click", function(){ goStep(2); });
+  stepBtns.forEach(function(b){
+    b.addEventListener("click", function(){
+      var target = parseInt(b.getAttribute('data-goto'),10);
+      if(target > 1 && !readCartSafe().length){
+        var e1 = document.getElementById("ordStep1Err");
+        if(e1){ e1.textContent = "먼저 상품을 1개 이상 선택하거나 추가해 주세요."; e1.hidden = false; }
+        goStep(1);
+        return;
+      }
+      goStep(target);
+    });
+  });
+})();
+</script>
 <script>
   /* Footer copyright year: "2024–<current year>" updates automatically each year. */
   (function(){
