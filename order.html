@@ -631,7 +631,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 @media(min-width:540px){.order-grid{grid-template-columns:1fr 1fr}}
 .ord-prod-box{grid-column:1/-1;border:1px solid #EAE6E8;border-radius:10px;padding:14px 16px;background:#FFFFFF;display:flex;flex-direction:column;gap:12px}
 .ord-prod-box[hidden]{display:none!important}
-.ord-prod-box-title{font-size:12.5px;font-weight:700;color:#1E1B1C;margin:0;padding-bottom:8px;border-bottom:1px solid #F1ECEE;letter-spacing:-.01em}
+.ord-prod-box-title{display:inline-flex;align-self:flex-start;background:#1E1B1C;color:#FFFFFF;font-size:12.5px;font-weight:700;margin:0;padding:5px 12px;border-radius:4px;letter-spacing:-.01em}
 .order-field{display:flex;flex-direction:column;gap:5px}
 .order-field[hidden]{display:none}
 @media(max-width:540px){.order-add-btn{width:100%}}
@@ -810,6 +810,10 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
         </div>
         <div class="ord-prod-box" id="ordBoxVideo" hidden>
           <p class="ord-prod-box-title" id="ordBoxVideoTitle">영상 상품 설정</p>
+          <div class="order-field" id="ordSongField" hidden>
+            <label class="order-label" for="ordSong">음원 곡명 · 가수명 (필수)</label>
+            <input type="text" class="order-inp" id="ordSong" placeholder="예: 아이유 - 밤편지 (MR/원곡 구분도 함께 적어주세요)">
+          </div>
           <div class="order-field" id="ordVenueField" hidden>
             <label class="order-label" for="ordVenue">예식장 · 영문 표기 (베이직 필수)</label>
             <input type="text" class="order-inp" id="ordVenue" placeholder="예: THE SHILLA SEOUL / GRAND HYATT">
@@ -1116,6 +1120,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     var bw=document.getElementById("ordBoxWp"); if(bw) bw.hidden=onlyComp||!hasWp;
     var bc=document.getElementById("ordBoxComp"); if(bc) bc.hidden=!onlyComp;
     var bv=document.getElementById("ordBoxVideo"); if(bv) bv.hidden=onlyComp||!hasV;
+    var sgf=document.getElementById("ordSongField"); if(sgf) sgf.hidden=onlyComp||!hasV;
     var bvt=document.getElementById("ordBoxVideoTitle");
     if(bvt){
       var vNames=[];
@@ -1204,6 +1209,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
       ordWpSizeCustomEl.hidden = (ordWpSizeEl.value !== "그 외 사이즈");
     });
   }
+  var ordSongEl=document.getElementById("ordSong");
   var ordAudioEl=document.getElementById("ordAudio");
   if(ordAudioEl){
     ordAudioEl.addEventListener("change", function(){ renderOrder(); });
@@ -1283,6 +1289,9 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
       resTxt=(rV==="그 외 해상도"&&rC)?(rV+" ("+rC+")"):rV;
       lines.push("영상 해상도 : "+resTxt);
     }
+    var hasSongProd=hasFilmProd(items)||items.some(function(it){ return it.id==="cheering-video"||it.id==="video-poster"; });
+    var songTxt=ordSongEl?ordSongEl.value.trim():"";
+    if(hasSongProd&&songTxt){ lines.push("음원 (곡명·가수) : "+songTxt); }
     var hasWP=items.some(function(it){ return it.id==="wedding-poster"; });
     var wpSizeTxt="";
     if(hasWP&&ordWpSizeEl){
@@ -1338,7 +1347,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
     }
     lines.push("");
     lines.push("■ 유의사항 동의 : 확인 및 동의함 ✓");
-    return { groom:groom, bride:bride, wed:wed, wish:wish, modeTxt:modeTxt, finalTotal:finalTotal, finalBal:finalBal, venue:venue, subPos:subPos, audioTxt:audioTxt, resTxt:resTxt, wpSizeTxt:wpSizeTxt, coupon:appliedCoupon.code?appliedCoupon.code+" (-"+cDisc.toLocaleString("ko-KR")+"원)":"-", dep:dep, cash:cash, memo:memo, items:items, totals:t, onlyComp:onlyComp, submittedAt:submittedAt, text:lines.join("\n") };
+    return { groom:groom, bride:bride, wed:wed, wish:wish, modeTxt:modeTxt, finalTotal:finalTotal, finalBal:finalBal, venue:venue, subPos:subPos, audioTxt:audioTxt, resTxt:resTxt, wpSizeTxt:wpSizeTxt, songTxt:songTxt, coupon:appliedCoupon.code?appliedCoupon.code+" (-"+cDisc.toLocaleString("ko-KR")+"원)":"-", dep:dep, cash:cash, memo:memo, items:items, totals:t, onlyComp:onlyComp, submittedAt:submittedAt, text:lines.join("\n") };
   }
 
   document.getElementById("ordSubmitBtn").addEventListener("click", function(){
@@ -1364,6 +1373,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
         음원기준:data.audioTxt||"-",
         영상해상도:data.resTxt||"-",
         웨딩포스터사이즈:data.wpSizeTxt||"-",
+        음원곡명:data.songTxt||"-",
         할인쿠폰:data.coupon,
         제작방식:data.modeTxt,
         "1차편집본수령일":data.wish,
