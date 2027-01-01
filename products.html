@@ -2886,6 +2886,14 @@ br.m-br-m{display:none}
   function closeCartModal(){
     if(typeof cartModal.close === "function" && cartModal.open){ cartModal.close(); }
     else { cartModal.removeAttribute("open"); }
+    try{
+      var sp = new URLSearchParams(location.search);
+      var from = sp.get("from") || "";
+      var allowed = {"index.html":1,"announcement.html":1,"faq.html":1,"portfolio.html":1,"reviews.html":1,"notice.html":1,"guide.html":1,"order.html":1,"consent.html":1};
+      if(sp.get("openCart") === "1" && allowed[from]){
+        location.href = from;
+      }
+    }catch(err){}
   }
 
   modal.addEventListener("change", function(e){

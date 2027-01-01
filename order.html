@@ -1003,7 +1003,7 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
   function loadCart(){ try{ return JSON.parse(localStorage.getItem(CART_KEY)||"[]")||[]; }catch(e){ return []; } }
   function saveCart(items){ try{ localStorage.setItem(CART_KEY, JSON.stringify(items)); }catch(e){} }
 
-  var VALID_COUPONS = (new Date().getFullYear() <= 2026) ? { "221005050005": 1000 } : {};
+  var VALID_COUPONS = { "52013145201314": 1000 };
   var appliedCoupon = { code:"", amount:0 };
   function hasResProd(items){
     return items.some(function(it){

@@ -1593,6 +1593,6 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 </script>
 <script>(function(){var c=new URLSearchParams(location.search).get("cat");if(!c)return;var b=document.querySelector('.chip[data-cat="'+c+'"]');if(b)b.click();})();</script>
 <button class="cart-fab" id="globalCartFab" type="button" hidden aria-label="견적함 열기">🛒 견적함 <span class="cart-fab-badge" id="globalCartCount">0</span></button>
-<script>(function(){var fab=document.getElementById("globalCartFab"),cnt=document.getElementById("globalCartCount");function sync(){try{var d=JSON.parse(localStorage.getItem("aube_estimate_cart_v1")||"[]");if(Array.isArray(d)&&d.length>0){cnt.textContent=d.length;fab.hidden=false;}else{fab.hidden=true;}}catch(e){fab.hidden=true;}}if(fab){fab.addEventListener("click",function(){location.href="products.html?openCart=1";});sync();window.addEventListener("pageshow",sync);window.addEventListener("storage",sync);window.addEventListener("focus",sync);}})();</script>
+<script>(function(){var fab=document.getElementById("globalCartFab"),cnt=document.getElementById("globalCartCount");function sync(){try{var d=JSON.parse(localStorage.getItem("aube_estimate_cart_v1")||"[]");if(Array.isArray(d)&&d.length>0){cnt.textContent=d.length;fab.hidden=false;}else{fab.hidden=true;}}catch(e){fab.hidden=true;}}if(fab){fab.addEventListener("click",function(){location.href="products.html?openCart=1&from=portfolio.html";});sync();window.addEventListener("pageshow",sync);window.addEventListener("storage",sync);window.addEventListener("focus",sync);}})();</script>
 </body>
 </html>
