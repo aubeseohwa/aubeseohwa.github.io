@@ -857,6 +857,7 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
           <label class="order-label" for="ordCompCount">합성할 파일 장수 <span class="req">*</span></label>
           <input type="text" class="order-inp" id="ordCompCount" placeholder="예: 2장">
         </div>
+      <div id="ordPerItemBoxes" style="grid-column:1/-1;display:flex;flex-direction:column;gap:12px;"></div>
         <div class="ord-prod-box" id="ordBoxWp" hidden>
           <p class="ord-prod-box-title">웨딩 포스터</p>
           <div class="order-field" id="ordWpSizeField">
@@ -957,9 +958,6 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
       <div class="order-actions">
         <button type="button" class="btn btn-dark" id="ordSubmitBtn">✉️ 주문서 제출하기</button>
         <a class="btn btn-line" href="http://pf.kakao.com/_LxoGxiG/chat" target="_blank" rel="noopener">카카오톡 채널 열기</a>
-      </div>
-      <div style="margin-top:8px;text-align:right">
-        <button type="button" id="ordCopyBtn" style="background:none;border:0;padding:2px 0;font-family:var(--ko);font-size:11.5px;color:var(--sub);text-decoration:underline;text-underline-offset:3px;cursor:pointer">주문서 텍스트만 복사하기</button>
       </div>
       <p class="order-msg" id="ordMsg" hidden></p>
       <div class="ord-step-nav">
@@ -1192,20 +1190,94 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
     var rf=document.getElementById("ordResField"); if(rf) rf.hidden=onlyComp||!hasResProd(items);
     var hasWp=items.some(function(it){ return it.id==="wedding-poster"; });
     var hasV=hasFilmProd(items)||hasResProd(items)||items.some(function(it){ return it.id==="prewedding-film-베이직"; });
-    var bw=document.getElementById("ordBoxWp"); if(bw) bw.hidden=onlyComp||!hasWp;
-    var bc=document.getElementById("ordBoxComp"); if(bc) bc.hidden=!onlyComp;
-    var bv=document.getElementById("ordBoxVideo"); if(bv) bv.hidden=onlyComp||!hasV;
-    var sgf=document.getElementById("ordSongField"); if(sgf) sgf.hidden=onlyComp||!hasV;
-    var bvt=document.getElementById("ordBoxVideoTitle");
-    if(bvt){
-      var vNames=[];
-      if(hasFilmProd(items)) vNames.push("식전영상");
-      if(items.some(function(it){ return it.id==="cheering-video"; })) vNames.push("축가영상");
-      if(items.some(function(it){ return it.id==="video-poster"; })) vNames.push("영상 포스터");
-      bvt.textContent=vNames.length?vNames.join(" · "):"영상 상품";
-    }
-    var wpf=document.getElementById("ordWpSizeField"); if(wpf) wpf.hidden=onlyComp||!hasWp;
+    var bw=document.getElementById("ordBoxWp"); if(bw) bw.hidden=true;
+    var bc=document.getElementById("ordBoxComp"); if(bc) bc.hidden=true;
+    var bv=document.getElementById("ordBoxVideo"); if(bv) bv.hidden=true;
+    renderPerItemBoxes(items);
     updateStatus();
+  }
+
+  var itemOptsState = {};
+  function isFilmId(id){ return id==="prewedding-film-포스터"||id==="prewedding-film-기본"||id==="prewedding-film-베이직"||id==="premium-film"; }
+  function isResId(id){ return isFilmId(id)||id==="cheering-video"||id==="video-poster"; }
+  function isSongId(id){ return isResId(id); }
+  function isSubId(id){ return isFilmId(id)||id==="cheering-video"; }
+  function itemKey(it, idx){ return idx+"__"+it.id+"__"+(it.optIdx||0); }
+  function renderPerItemBoxes(items){
+    var wrap=document.getElementById("ordPerItemBoxes");
+    if(!wrap) return;
+    if(!items.length){ wrap.innerHTML=""; return; }
+    var html="";
+    items.forEach(function(it, idx){
+      var k=itemKey(it, idx);
+      var st=itemOptsState[k]||{};
+      var fields="";
+      if(isSongId(it.id)){
+        fields+='<div class="order-field"><label class="order-label">음원 곡명 · 가수명 (필수)</label><input type="text" class="order-inp pi-song" data-k="'+esc(k)+'" value="'+esc(st.song||"")+'" placeholder="예: 아이유 - 밤편지 (MR/원곡 구분 포함)"></div>';
+      }
+      if(it.id==="prewedding-film-베이직"){
+        fields+='<div class="order-field"><label class="order-label">예식장 · 영문 표기 (필수)</label><input type="text" class="order-inp pi-venue" data-k="'+esc(k)+'" value="'+esc(st.venue||"")+'" placeholder="예: THE SHILLA SEOUL"></div>';
+      }
+      if(isSubId(it.id)){
+        var sv=st.subtitle||"하단 - 기본";
+        fields+='<div class="order-field"><label class="order-label">가사 자막 위치</label><select class="order-inp pi-sub" data-k="'+esc(k)+'">'
+          +'<option value="하단 - 기본"'+(sv==="하단 - 기본"?" selected":"")+'>하단 - 기본</option>'
+          +'<option value="상단"'+(sv==="상단"?" selected":"")+'>상단</option>'
+          +'<option value="자막 없이 제작"'+(sv==="자막 없이 제작"?" selected":"")+'>자막 없이 제작</option>'
+          +'</select></div>';
+      }
+      if(isFilmId(it.id)){
+        var av=st.audio||"기본 음원 (3분 30초 이하)";
+        fields+='<div class="order-field"><label class="order-label">음원 기준</label><select class="order-inp pi-audio" data-k="'+esc(k)+'">'
+          +'<option value="기본 음원 (3분 30초 이하)"'+(av==="기본 음원 (3분 30초 이하)"?" selected":"")+'>기본 음원 (3분 30초 이하 · +0원)</option>'
+          +'<option value="음원 편집 (3분 30초 초과)"'+(av==="음원 편집 (3분 30초 초과)"?" selected":"")+'>음원 편집 (3분 30초 초과 컷편집 · +10,000원)</option>'
+          +'<option value="풀버전 / 2곡 연결 (사전 별도 문의)"'+(av==="풀버전 / 2곡 연결 (사전 별도 문의)"?" selected":"")+'>풀버전 / 2곡 연결 (사전 별도 문의)</option>'
+          +'</select></div>';
+      }
+      if(isResId(it.id)){
+        var rv=st.res||"1920*1080 (16대 9 비율) - 기본";
+        fields+='<div class="order-field"><label class="order-label">영상 해상도</label><select class="order-inp pi-res" data-k="'+esc(k)+'">'
+          +'<option value="1920*1080 (16대 9 비율) - 기본"'+(rv==="1920*1080 (16대 9 비율) - 기본"?" selected":"")+'>1920*1080 (16대 9 비율) - 기본</option>'
+          +'<option value="1280*960 (4대 3 비율)"'+(rv==="1280*960 (4대 3 비율)"?" selected":"")+'>1280*960 (4대 3 비율) (+20,000원)</option>'
+          +'<option value="3840*2160 (4K)"'+(rv==="3840*2160 (4K)"?" selected":"")+'>3840*2160 (4K) (+20,000원)</option>'
+          +'<option value="그 외 해상도"'+(rv==="그 외 해상도"?" selected":"")+'>그 외 해상도 (+20,000원)</option>'
+          +'<option value="미정 (예식장 확인 필요)"'+(rv==="미정 (예식장 확인 필요)"?" selected":"")+'>미정 (예식장 확인 필요)</option>'
+          +'</select>'
+          +(rv==="그 외 해상도"?'<input type="text" class="order-inp pi-res-custom" data-k="'+esc(k)+'" style="margin-top:6px" value="'+esc(st.resCustom||"")+'" placeholder="예: 2560*1080">':'')
+          +'</div>';
+      }
+      if(it.id==="wedding-poster"){
+        var wv=st.wpSize||"A2 (기본)";
+        fields+='<div class="order-field"><label class="order-label">사이즈</label><select class="order-inp pi-wp" data-k="'+esc(k)+'">'
+          +'<option value="A2 (기본)"'+(wv==="A2 (기본)"?" selected":"")+'>A2 (기본)</option>'
+          +'<option value="그 외 사이즈"'+(wv==="그 외 사이즈"?" selected":"")+'>그 외 사이즈 (직접 입력)</option>'
+          +'</select>'
+          +(wv==="그 외 사이즈"?'<input type="text" class="order-inp pi-wp-custom" data-k="'+esc(k)+'" style="margin-top:6px" value="'+esc(st.wpCustom||"")+'" placeholder="예: A3, 40×60cm">':'')
+          +'</div>';
+      }
+      if(it.id==="composite-work"){
+        fields+='<div class="order-field"><label class="order-label">희망 사이즈 (px)</label><input type="text" class="order-inp pi-comp" data-k="'+esc(k)+'" value="'+esc(st.compSize||"")+'" placeholder="예: 1920*1080 / 원본 비율"></div>';
+      }
+      if(!fields) return;
+      html+='<div class="ord-prod-box"><p class="ord-prod-box-title">'+esc((items.length>1?(idx+1)+". ":"")+it.name)+'</p>'+fields+'</div>';
+    });
+    wrap.innerHTML=html;
+    wrap.querySelectorAll("input,select").forEach(function(el){
+      var evName = el.tagName==="SELECT"?"change":"input";
+      el.addEventListener(evName, function(){
+        var k=el.getAttribute("data-k");
+        if(!itemOptsState[k]) itemOptsState[k]={};
+        if(el.classList.contains("pi-song")) itemOptsState[k].song=el.value;
+        else if(el.classList.contains("pi-venue")) itemOptsState[k].venue=el.value;
+        else if(el.classList.contains("pi-sub")) itemOptsState[k].subtitle=el.value;
+        else if(el.classList.contains("pi-audio")) itemOptsState[k].audio=el.value;
+        else if(el.classList.contains("pi-res")){ itemOptsState[k].res=el.value; renderPerItemBoxes(loadCart()); }
+        else if(el.classList.contains("pi-res-custom")) itemOptsState[k].resCustom=el.value;
+        else if(el.classList.contains("pi-wp")){ itemOptsState[k].wpSize=el.value; renderPerItemBoxes(loadCart()); }
+        else if(el.classList.contains("pi-wp-custom")) itemOptsState[k].wpCustom=el.value;
+        else if(el.classList.contains("pi-comp")) itemOptsState[k].compSize=el.value;
+      });
+    });
   }
 
   document.getElementById("addProdBtn").addEventListener("click", function(){
@@ -1389,9 +1461,29 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
     if(memo) lines.push("요청사항 : "+memo);
     lines.push("");
     lines.push("■ 선택 상품 ("+items.length+"건)");
+    var perItemDetails = [];
     items.forEach(function(it,idx){
+      var k=itemKey(it, idx);
+      var st=itemOptsState[k]||{};
+      var det={ name:it.name, optLabel:String(it.optLabel||"").replace(/\s*\(1920×1080\)/g,"").replace(/ · /g," / ") };
       lines.push((idx+1)+". "+it.name+" | "+Number(it.price).toLocaleString("ko-KR")+"원");
-      lines.push("   - "+String(it.optLabel||"").replace(/\s*\(1920×1080\)/g,"").replace(/ · /g," / "));
+      lines.push("   - 옵션 : "+det.optLabel);
+      if(isSongId(it.id)&&st.song&&st.song.trim()){ det.song=st.song.trim(); lines.push("   - 음원 : "+det.song); }
+      if(it.id==="prewedding-film-베이직"&&st.venue&&st.venue.trim()){ det.venue=st.venue.trim(); lines.push("   - 예식장 영문 : "+det.venue); }
+      if(isSubId(it.id)){ det.subtitle=st.subtitle||"하단 - 기본"; lines.push("   - 가사 자막 : "+det.subtitle); }
+      if(isFilmId(it.id)){ det.audio=st.audio||"기본 음원 (3분 30초 이하)"; lines.push("   - 음원 기준 : "+det.audio); }
+      if(isResId(it.id)){
+        var rv=st.res||"1920*1080 (16대 9 비율) - 기본";
+        det.res=(rv==="그 외 해상도"&&st.resCustom)?(rv+" ("+st.resCustom.trim()+")"):rv;
+        lines.push("   - 해상도 : "+det.res);
+      }
+      if(it.id==="wedding-poster"){
+        var wv=st.wpSize||"A2 (기본)";
+        det.wpSize=(wv==="그 외 사이즈"&&st.wpCustom)?(wv+" ("+st.wpCustom.trim()+")"):wv;
+        lines.push("   - 사이즈 : "+det.wpSize);
+      }
+      if(it.id==="composite-work"&&st.compSize&&st.compSize.trim()){ det.compSize=st.compSize.trim(); lines.push("   - 희망 사이즈 : "+det.compSize); }
+      perItemDetails.push(det);
     });
     if(t.discount>0){
       lines.push("");
@@ -1482,7 +1574,8 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
     });
   });
 
-  document.getElementById("ordCopyBtn").addEventListener("click", function(){
+  var copyBtn=document.getElementById("ordCopyBtn");
+  if(copyBtn) copyBtn.addEventListener("click", function(){
     var data=collectOrder();
     if(!data) return;
     var msg=document.getElementById("ordMsg");
