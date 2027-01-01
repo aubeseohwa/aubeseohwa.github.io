@@ -552,9 +552,11 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 .page-title{
   font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif!important;
   font-weight:700!important;letter-spacing:-.02em!important;
-  display:inline!important;
-  background:linear-gradient(transparent 58%,#FBE3EA 58%)!important;
-  padding:0 3px!important;
+}
+.page-title .pt-ko{
+  display:inline;
+  background:linear-gradient(transparent 58%,#FBE3EA 58%);
+  padding:0 3px;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
 }
 .page-title small{background:none!important;font-weight:500!important}
@@ -656,7 +658,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 <main id="main">
 <section class="page-hero" id="top">
   <div class="wrap">
-    <h1 class="page-title">샘플 확인 <small>Portfolio</small></h1>
+    <h1 class="page-title"><span class=\"pt-ko\">샘플 확인</span> <small>Portfolio</small></h1>
     <p class="page-lead">오브서화의 샘플 영상을 카테고리별로 모아 두었습니다.<br>카드를 눌러 영상과 인스타그램 릴스를 함께 확인해 보세요.</p>
     <p class="page-note">※ 보내주시는 사진·음원 파일에 맞춰 1:1 커스텀 제작되므로 실제 완성본은 샘플과 다를 수 있습니다.<br>전체적인 편집 느낌과 흐름 위주로 참고해 주세요.</p>
   </div>

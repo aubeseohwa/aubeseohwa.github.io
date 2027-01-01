@@ -391,12 +391,16 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 details.post-item[open] > summary .post-title,
 details.faq-item[open] > summary .faq-q,
 details[open] > summary .post-title{
-  display:inline;
-  background:linear-gradient(transparent 56%,#FBE3EA 56%,#FBE3EA 94%,transparent 94%);
+  flex:0 1 auto!important;
+  display:inline!important;
+  width:auto!important;
+  max-width:100%!important;
+  background:linear-gradient(transparent 56%,#FBE3EA 56%,#FBE3EA 94%,transparent 94%)!important;
   box-decoration-break:clone;
   -webkit-box-decoration-break:clone;
-  padding:0 2px;
+  padding:0 3px!important;
 }
+.post-item > summary .post-title{flex:0 1 auto;max-width:100%;}
 
 /* ── Unified bold title font (IBM Plex Sans KR) + half-pink underline on page title ── */
 .dl-main{font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif!important;font-weight:600;letter-spacing:.04em!important}
@@ -404,9 +408,11 @@ details[open] > summary .post-title{
 .page-title{
   font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif!important;
   font-weight:700!important;letter-spacing:-.02em!important;
-  display:inline!important;
-  background:linear-gradient(transparent 58%,#FBE3EA 58%)!important;
-  padding:0 3px!important;
+}
+.page-title .pt-ko{
+  display:inline;
+  background:linear-gradient(transparent 58%,#FBE3EA 58%);
+  padding:0 3px;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
 }
 .page-title small{background:none!important;font-weight:500!important}
@@ -508,7 +514,7 @@ details[open] > summary .post-title{
 <main id="main">
 <section class="page-hero" id="top">
   <div class="wrap">
-    <h1 class="page-title">공지 <small>Announcement</small></h1>
+    <h1 class="page-title"><span class=\"pt-ko\">공지</span> <small>Announcement</small></h1>
     <p class="page-lead">오브서화의 브랜드 소개와 예약 안내,<br>진행 중인 이벤트 소식을 모았습니다.</p>
   </div>
 </section>
@@ -933,5 +939,6 @@ details[open] > summary .post-title{
 </script>
 <button class="cart-fab" id="globalCartFab" type="button" hidden aria-label="견적함 열기">🛒 견적함 <span class="cart-fab-badge" id="globalCartCount">0</span></button>
 <script>(function(){var fab=document.getElementById("globalCartFab"),cnt=document.getElementById("globalCartCount");function sync(){try{var d=JSON.parse(localStorage.getItem("aube_estimate_cart_v1")||"[]");if(Array.isArray(d)&&d.length>0){cnt.textContent=d.length;fab.hidden=false;}else{fab.hidden=true;}}catch(e){fab.hidden=true;}}if(fab){fab.addEventListener("click",function(){location.href="products.html?openCart=1&from=announcement.html";});sync();window.addEventListener("pageshow",sync);window.addEventListener("storage",sync);window.addEventListener("focus",sync);}})();</script>
+<script>(function(){var items=document.querySelectorAll(".board-list details.post-item");items.forEach(function(d){d.addEventListener("toggle",function(){if(!d.open)return;items.forEach(function(o){if(o!==d&&o.open)o.open=false;});});});})();</script>
 </body>
 </html>

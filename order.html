@@ -689,9 +689,11 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
 .page-title{
   font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif!important;
   font-weight:700!important;letter-spacing:-.02em!important;
-  display:inline!important;
-  background:linear-gradient(transparent 58%,#FBE3EA 58%)!important;
-  padding:0 3px!important;
+}
+.page-title .pt-ko{
+  display:inline;
+  background:linear-gradient(transparent 58%,#FBE3EA 58%);
+  padding:0 3px;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
 }
 .page-title small{background:none!important;font-weight:500!important}
@@ -795,7 +797,7 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
 <main id="main">
 <section class="page-hero" id="top">
   <div class="wrap">
-    <h1 class="page-title">주문서 작성 <small>Order Form</small></h1>
+    <h1 class="page-title"><span class=\"pt-ko\">주문서 작성</span> <small>Order Form</small></h1>
     <p class="page-lead">예약 확정 안내를 받으신 뒤, 아래 제작·입금 정보와<br>유의사항 동의를 작성해 카카오톡 채널로 보내주세요.</p>
   </div>
 </section>

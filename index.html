@@ -166,12 +166,12 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 .hero-photo-pic{
   position:absolute;right:0;bottom:0;top:var(--hd-h);
   width:100%;height:calc(100% - var(--hd-h));
-  display:flex;align-items:flex-end;justify-content:flex-end;
+  display:block;
   pointer-events:none;user-select:none;z-index:0;
 }
 .hero-photo{
-  width:auto;height:100%;max-width:100%;max-height:100%;
-  object-fit:contain;object-position:right bottom;
+  width:100%;height:100%;
+  object-fit:cover;object-position:right top;
   pointer-events:none;user-select:none;-webkit-user-drag:none;
 }
 .hero-in{
@@ -347,9 +347,11 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
 .page-title{
   font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif!important;
   font-weight:700!important;letter-spacing:-.02em!important;
-  display:inline!important;
-  background:linear-gradient(transparent 58%,#FBE3EA 58%)!important;
-  padding:0 3px!important;
+}
+.page-title .pt-ko{
+  display:inline;
+  background:linear-gradient(transparent 58%,#FBE3EA 58%);
+  padding:0 3px;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
 }
 .page-title small{background:none!important;font-weight:500!important}
@@ -455,16 +457,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
   <div class="hero-in">
     <div class="hero-title-wrap" aria-hidden="true">
       <span class="hero-line-top">
-        <svg class="hero-star-left" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
-          <g fill="#0F0F0F">
-            <rect x="38" y="8" width="24" height="44" rx="12" transform="rotate(0 50 50)"/>
-            <rect x="38" y="8" width="24" height="44" rx="12" transform="rotate(72 50 50)"/>
-            <rect x="38" y="8" width="24" height="44" rx="12" transform="rotate(144 50 50)"/>
-            <rect x="38" y="8" width="24" height="44" rx="12" transform="rotate(216 50 50)"/>
-            <rect x="38" y="8" width="24" height="44" rx="12" transform="rotate(288 50 50)"/>
-            <circle cx="50" cy="50" r="14"/>
-          </g>
-        </svg>
+        <img class="hero-star-left" src="assets/hero-flower-star-hd.png?v=20270101c" width="1024" height="1024" alt="">
         <span class="hero-word">AUBE</span>
       </span>
       <span class="hero-line-bot">
@@ -479,8 +472,8 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
     <a class="hero-shop-btn" href="products.html">SHOP</a>
   </div>
   <picture class="hero-photo-pic" aria-hidden="true">
-    <source media="(max-width: 899px)" srcset="assets/hero-editorial-2027-m.jpg?v=20270101b">
-    <img class="hero-photo" src="assets/hero-editorial-2027.jpg?v=20270101b" width="1344" height="756" alt="" draggable="false">
+    <source media="(max-width: 899px)" srcset="assets/hero-editorial-2027-m.jpg?v=20270101c">
+    <img class="hero-photo" src="assets/hero-editorial-2027.jpg?v=20270101c" width="1344" height="756" alt="" draggable="false">
   </picture>
 </section>
 

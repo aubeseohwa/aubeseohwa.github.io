@@ -508,9 +508,11 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 .page-title{
   font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif!important;
   font-weight:700!important;letter-spacing:-.02em!important;
-  display:inline!important;
-  background:linear-gradient(transparent 58%,#FBE3EA 58%)!important;
-  padding:0 3px!important;
+}
+.page-title .pt-ko{
+  display:inline;
+  background:linear-gradient(transparent 58%,#FBE3EA 58%);
+  padding:0 3px;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
 }
 .page-title small{background:none!important;font-weight:500!important}
@@ -612,7 +614,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 <main id="main">
 <section class="page-hero" id="top">
   <div class="wrap">
-    <h1 class="page-title">리뷰 확인 <small>Reviews</small></h1>
+    <h1 class="page-title"><span class=\"pt-ko\">리뷰 확인</span> <small>Reviews</small></h1>
     <p class="page-lead">오브서화와 함께하신<br>신랑 신부님들의 실제 후기 한마디를 모았습니다.</p>
   </div>
 </section>
