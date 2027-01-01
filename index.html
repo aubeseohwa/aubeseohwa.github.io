@@ -233,21 +233,22 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 .hero-shop-btn:hover{background:#0F0F0F;color:#FFFFFF;transform:translateY(-1px)}
 @media(max-width:899px){
   .hero{min-height:auto;flex-direction:column;justify-content:flex-start}
-  .hero-in{width:calc(100% - var(--pad-x)*2);padding:52px 0 8px}
-  .hero-word{font-size:clamp(46px,14.5vw,76px)}
+  .hero-in{width:calc(100% - var(--pad-x)*2);padding:26px 0 4px}
+  .hero-word{font-size:clamp(44px,14vw,72px)}
   .hero-line-top{gap:clamp(8px,2.2vw,14px)}
-  .hero-star-left{width:clamp(36px,11vw,58px)}
-  .hero-desc{margin-top:26px}
-  .hero-desc-bold{font-size:13.5px}
-  .hero-desc-sub{font-size:11.5px;margin-top:7px}
-  .hero-shop-btn{margin-top:20px;min-width:96px;height:38px;font-size:14px}
+  .hero-star-left{width:clamp(34px,10.6vw,54px)}
+  .hero-desc{margin-top:18px}
+  .hero-desc-bold{font-size:13px}
+  .hero-desc-sub{font-size:11px;margin-top:6px}
+  .hero-copy{margin-top:12px;font-size:10.5px}
+  .hero-shop-btn{margin-top:14px;min-width:92px;height:36px;font-size:13.5px}
   .hero-photo-pic{
     position:relative;top:auto;right:auto;bottom:auto;
     width:100%;height:auto;display:block;
-    margin-top:2px;
+    margin-top:0;
   }
   .hero-photo{
-    width:100%;height:auto;max-height:none;
+    width:100%;height:auto;max-height:310px;
     object-fit:contain;object-position:center bottom;
   }
 }
@@ -256,12 +257,12 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
 /* ── New arrivals showcase ────────── */
 .new-arrivals{flex:0 0 auto;background:var(--white);border-top:1px solid var(--line);padding:24px 0 calc(46px + env(safe-area-inset-bottom))}
 @media(min-width:900px){.new-arrivals{padding:32px 0 56px}}
-.np-head{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-bottom:16px}
+.np-head{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:4px;margin-bottom:16px}
 @media(min-width:900px){.np-head{margin-bottom:22px}}
 .np-kicker{font-family:var(--en);font-weight:600;font-size:10px;line-height:1;letter-spacing:.34em;text-transform:uppercase;color:var(--accent)}
 @media(min-width:900px){.np-kicker{font-size:10.5px;letter-spacing:.4em}}
-.np-title{font-family:var(--ko);font-weight:700;font-size:18px;line-height:1.4;letter-spacing:.12em;color:var(--ink)}
-@media(min-width:900px){.np-title{font-size:21px}}
+.np-title{font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:700;font-size:19px;line-height:1.35;letter-spacing:-.01em;color:var(--ink)}
+@media(min-width:900px){.np-title{font-size:22px}}
 .np-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .np-grid[data-cols="1"]{grid-template-columns:minmax(0,310px);justify-content:center}
 @media(max-width:719px){
@@ -457,7 +458,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
   <div class="hero-in">
     <div class="hero-title-wrap" aria-hidden="true">
       <span class="hero-line-top">
-        <img class="hero-star-left" src="assets/hero-flower-star-hd.png?v=20270101c" width="1024" height="1024" alt="">
+        <img class="hero-star-left" src="assets/hero-flower-star.svg?v=20270101d" width="256" height="256" alt="">
         <span class="hero-word">AUBE</span>
       </span>
       <span class="hero-line-bot">
@@ -472,8 +473,8 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
     <a class="hero-shop-btn" href="products.html">SHOP</a>
   </div>
   <picture class="hero-photo-pic" aria-hidden="true">
-    <source media="(max-width: 899px)" srcset="assets/hero-editorial-2027-m.jpg?v=20270101c">
-    <img class="hero-photo" src="assets/hero-editorial-2027.jpg?v=20270101c" width="1344" height="756" alt="" draggable="false">
+    <source media="(max-width: 899px)" srcset="assets/hero-editorial-2027-m.jpg?v=20270101d">
+    <img class="hero-photo" src="assets/hero-editorial-2027.jpg?v=20270101d" width="1344" height="756" alt="" draggable="false">
   </picture>
 </section>
 
@@ -616,9 +617,9 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
     {
       id:"cheering-video", cat:"Wedding", name:"축가영상 (Serenade)",
       img:"assets/serenade-thumb.jpg", w:1600, h:900,
-      badges:(function(){var t=Date.now(),on=t>=Date.parse("2027-01-01T00:00:00+09:00")&&t<=Date.parse("2027-02-04T23:59:59+09:00");return on?[{t:"NEW",c:"new"},{t:"출시 기념",c:"sale"}]:[{t:"NEW",c:"new"}];})(), badgeAlign:"right",
+      badges:(function(){var t=Date.now(),on=t>=Date.parse("2027-01-01T00:00:00+09:00")&&t<=Date.parse("2027-01-31T23:59:59+09:00");return on?[{t:"NEW",c:"new"},{t:"출시 기념",c:"sale"}]:[{t:"NEW",c:"new"}];})(), badgeAlign:"right",
       summary:"축가 시간, 식장 스크린에 띄워 함께 가사를 보며 즐기는 영상입니다.",
-      price:"₩55,000", salePrice:(function(){var t=Date.now();return t>=Date.parse("2027-01-01T00:00:00+09:00")&&t<=Date.parse("2027-02-04T23:59:59+09:00")?"₩39,000":"";})(), saleLabel:"출시 기념 2027.01.01 - 02.04", deposit:"₩30,000"
+      price:"₩55,000", salePrice:(function(){var t=Date.now();return t>=Date.parse("2027-01-01T00:00:00+09:00")&&t<=Date.parse("2027-01-31T23:59:59+09:00")?"₩39,000":"";})(), saleLabel:"출시 기념 2027.01.01 - 01.31", deposit:"₩30,000"
     },
     {
       id:"composite-work", cat:"Photo", name:"합성 작업",

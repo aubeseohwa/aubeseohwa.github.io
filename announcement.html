@@ -391,16 +391,22 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 details.post-item[open] > summary .post-title,
 details.faq-item[open] > summary .faq-q,
 details[open] > summary .post-title{
-  flex:0 1 auto!important;
-  display:inline!important;
-  width:auto!important;
-  max-width:100%!important;
-  background:linear-gradient(transparent 56%,#FBE3EA 56%,#FBE3EA 94%,transparent 94%)!important;
-  box-decoration-break:clone;
-  -webkit-box-decoration-break:clone;
-  padding:0 3px!important;
+  background:none!important;
+  padding:0!important;
+  text-decoration:none!important;
 }
-.post-item > summary .post-title{flex:0 1 auto;max-width:100%;}
+.post-item[open] > summary:hover .post-title,
+.post-item[open] > summary:hover .hl-txt{
+  text-decoration:none!important;
+}
+.post-item[open] > summary .hl-txt{
+  display:inline;
+  background:linear-gradient(transparent 56%,#FBE3EA 56%,#FBE3EA 94%,transparent 94%);
+  -webkit-box-decoration-break:clone;
+  box-decoration-break:clone;
+  padding:0 3px;
+}
+.post-item > summary .post-title{flex:1;min-width:0;}
 
 /* ── Unified bold title font (IBM Plex Sans KR) + half-pink underline on page title ── */
 .dl-main{font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif!important;font-weight:600;letter-spacing:.04em!important}
@@ -615,13 +621,13 @@ details[open] > summary .post-title{
         <details class="post-item" open>
           <summary>
             <span class="post-tag">할인</span>
-            <span class="post-title">축가영상 (세레나데) 출시 기념 할인</span>
+            <span class="post-title"><span class="hl-txt">축가영상 (세레나데) 출시 기념 할인</span></span>
           </summary>
           <div class="post-body">
             <p>신상품 <strong>축가영상 (세레나데)</strong> 출시를 기념해 기간 한정 할인 이벤트를 진행합니다.</p>
             <h4 class="post-sub">[이벤트 안내]</h4>
             <ul class="post-list">
-              <li><strong>이벤트 기간</strong> : 2027.01.01 (금) ~ 2027.02.04 (목)</li>
+              <li><strong>이벤트 기간</strong> : 2027.01.01 (금) ~ 2027.01.31 (일)</li>
               <li><strong>할인 혜택</strong> : 정가 55,000원 → <strong>39,000원 (-16,000원 할인)</strong></li>
               <li><strong>적용 방법</strong> : 이벤트 기간 내 견적함 · 주문서 접수 시 자동 적용</li>
             </ul>
@@ -636,7 +642,7 @@ details[open] > summary .post-title{
         <details class="post-item">
           <summary>
             <span class="post-tag">이벤트</span>
-            <span class="post-title">카카오톡 채널 친구 1,000원 쿠폰</span>
+            <span class="post-title"><span class="hl-txt">카카오톡 채널 친구 1,000원 쿠폰</span></span>
           </summary>
           <div class="post-body">
             <p>오브서화 카카오톡 채널을 추가해주시면 1,000원 할인 쿠폰을 전달드립니다.</p>
@@ -657,7 +663,7 @@ details[open] > summary .post-title{
         <details class="post-item">
           <summary>
             <span class="post-tag">이벤트</span>
-            <span class="post-title">네이버 블로그 · 웨딩 카페 후기 작성 이벤트</span>
+            <span class="post-title"><span class="hl-txt">네이버 블로그 · 웨딩 카페 후기 작성 이벤트</span></span>
           </summary>
           <div class="post-body">
             <p>오브서화에서 제작하신 후 네이버 블로그 혹은 웨딩카페에 후기를 작성해주신 분의 경우, 글을 작성하시고 해당 링크를 카카오톡 채널로 전달해주시면 확인 후 5,000원 페이백 해드립니다.</p>

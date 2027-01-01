@@ -1567,8 +1567,8 @@ br.m-br-m{display:none}
     },
     {
       id:"cheering-video", cat:"Wedding", name:"축가영상 (Serenade)",
-      badges:(function(){var t=Date.now(),on=t>=Date.parse("2027-01-01T00:00:00+09:00")&&t<=Date.parse("2027-02-04T23:59:59+09:00");return on?[{t:"NEW",c:"new"},{t:"출시 기념",c:"sale"}]:[{t:"NEW",c:"new"}];})(), badgeAlign:"right",
-      price:"₩55,000", salePrice:(function(){var t=Date.now();return t>=Date.parse("2027-01-01T00:00:00+09:00")&&t<=Date.parse("2027-02-04T23:59:59+09:00")?"₩39,000":"";})(), saleLabel:"출시 기념 2027.01.01 - 02.04", deposit:"₩30,000",
+      badges:(function(){var t=Date.now(),on=t>=Date.parse("2027-01-01T00:00:00+09:00")&&t<=Date.parse("2027-01-31T23:59:59+09:00");return on?[{t:"NEW",c:"new"},{t:"출시 기념",c:"sale"}]:[{t:"NEW",c:"new"}];})(), badgeAlign:"right",
+      price:"₩55,000", salePrice:(function(){var t=Date.now();return t>=Date.parse("2027-01-01T00:00:00+09:00")&&t<=Date.parse("2027-01-31T23:59:59+09:00")?"₩39,000":"";})(), saleLabel:"출시 기념 2027.01.01 - 01.31", deposit:"₩30,000",
       composition:"MP4 (최종본 파일 1개)", img:"assets/serenade-thumb.jpg", w:1600, h:900,
       summary:"축가 시간, 식장 스크린에 띄워[br-m] 함께 가사를 보며 즐기는 영상입니다.\n\n노래 분위기에 맞춘 화면으로[br-m] 무대를 더 풍성하게 살려 드립니다.",
       sampleVideo:{
@@ -1613,7 +1613,7 @@ br.m-br-m{display:none}
         title:"오픈 기념 & 추가 할인 이벤트",
         lead:"모든 할인은 중복 적용 가능합니다.",
         items:[
-          {tag:"출시 기념 · 2027.01.01 - 02.04", value:"-16,000", unit:"원 할인", desc:"기본 디자인 55,000원 → 39,000원\n(2027.01.01 - 02.04)", main:true},
+          {tag:"출시 기념 · 2027.01.01 - 01.31", value:"-16,000", unit:"원 할인", desc:"기본 디자인 55,000원 → 39,000원\n(2027.01.01 - 01.31)", main:true},
           {tag:"식전영상 함께 제작 시", value:"-3,000", unit:"원 할인", desc:"식전영상과 함께 예약 시\n추가 할인"}
         ]
       },
@@ -2197,7 +2197,7 @@ br.m-br-m{display:none}
     "cheering-video": (function(){
       var now = Date.now();
       var start = Date.parse("2027-01-01T00:00:00+09:00");
-      var end = Date.parse("2027-02-04T23:59:59+09:00");
+      var end = Date.parse("2027-01-31T23:59:59+09:00");
       var isSale = now >= start && now <= end;
       var base = isSale ? 39000 : 55000;
       var tag = isSale ? " (출시 특가)" : "";
