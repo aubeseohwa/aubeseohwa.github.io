@@ -25,7 +25,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--white);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:860px;margin:0 auto;padding:38px 20px 72px}
+.wrap{max-width:1120px;margin:0 auto;padding:48px 28px 84px}
 .brand{text-align:center;margin-bottom:28px}
 .brand-en{font-family:var(--en);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--sub)}
 .brand-ko{margin:6px 0 0;font-family:var(--ko);font-size:24px;font-weight:700;letter-spacing:.04em}
@@ -39,8 +39,8 @@ a{color:inherit}
 .btn{width:100%;margin-top:12px;padding:13px 16px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-family:var(--sans);font-size:14px;font-weight:700;cursor:pointer}
 .err{margin-top:10px;font-size:12px;color:var(--red);min-height:18px}
 
-.layout{display:grid;gap:22px}
-@media(min-width:760px){.layout{grid-template-columns:240px 1fr;align-items:start}}
+.layout{display:grid;gap:26px}
+@media(min-width:860px){.layout{grid-template-columns:280px 1fr;gap:34px;align-items:start}}
 .side-notice{border:1px solid var(--line);border-radius:14px;padding:18px 16px;background:#fff;font-size:13px;line-height:1.75;color:var(--ink-2)}
 .side-notice h3{margin:0 0 10px;font-family:var(--ko);font-size:13.5px;font-weight:700;letter-spacing:.08em}
 .side-btns{margin-top:12px;display:flex;flex-direction:column;gap:6px}
@@ -67,7 +67,7 @@ a{color:inherit}
 .prod-meta{margin-top:4px;font-size:12px;color:var(--sub);line-height:1.5}
 .prod-cta{margin-top:8px;font-size:11.5px;font-weight:700;color:var(--pink)}
 
-dialog.g-modal{border:0;padding:0;margin:auto;width:min(720px,calc(100vw - 24px));max-height:min(88vh,920px);border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 30px 90px -30px rgba(0,0,0,.35);overflow:hidden}
+dialog.g-modal{border:0;padding:0;margin:auto;width:min(860px,calc(100vw - 32px));max-height:min(88vh,920px);border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 30px 90px -30px rgba(0,0,0,.35);overflow:hidden}
 dialog.g-modal::backdrop{background:rgba(30,27,28,.55)}
 .gm-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 20px;background:#fff;border-bottom:1px solid var(--line)}
 .gm-title{margin:0;font-family:var(--ko);font-size:16px;font-weight:700}
@@ -238,7 +238,7 @@ h1, h2, h3, h4, .brand-ko, .sec-bar, .step-title, .prod-name, .summary-head, .mo
 
 <script>
 (function(){
-  var ACCESS_CODE = "0416";
+  var ACCESS_CODE = "1712";
   var KEY = "aube_guide_unlocked_v1";
   var lockWrap = document.getElementById("lockWrap");
   var guideWrap = document.getElementById("guideWrap");
