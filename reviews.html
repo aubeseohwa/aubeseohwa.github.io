@@ -501,7 +501,21 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 .cart-fab[hidden]{display:none}
 .cart-fab:hover{transform:translateY(-2px)}
 .cart-fab-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#E8B3BF;color:#1E1B1C;font-size:11px;font-weight:700}
+
+/* ── Unified bold title font (IBM Plex Sans KR) + half-pink underline on page title ── */
+.dl-main{font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif!important;font-weight:600;letter-spacing:.04em!important}
+.dl-tog[aria-expanded="true"] .dl-main,.drawer-link[aria-current="page"] .dl-main,.drawer-group.is-current .dl-main{font-weight:700!important}
+.page-title{
+  font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif!important;
+  font-weight:700!important;letter-spacing:-.02em!important;
+  display:inline!important;
+  background:linear-gradient(transparent 58%,#FBE3EA 58%)!important;
+  padding:0 3px!important;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone;
+}
+.page-title small{background:none!important;font-weight:500!important}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
