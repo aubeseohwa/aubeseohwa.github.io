@@ -25,10 +25,10 @@
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--white);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:48px 28px 84px}
-.brand{text-align:center;margin-bottom:28px}
+.wrap{max-width:1240px;margin:0 auto;padding:54px 28px 88px}
+.brand{text-align:center;margin-bottom:26px}
 .brand-en{font-family:var(--en);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--sub)}
-.brand-ko{margin:6px 0 0;font-family:var(--ko);font-size:24px;font-weight:700;letter-spacing:.04em}
+.brand-ko{margin:6px 0 0;font-family:var(--ko);font-size:26px;font-weight:700;letter-spacing:-.01em}
 .brand-sub{margin:8px 0 0;font-size:13px;color:var(--sub);line-height:1.7}
 
 .lock-card{max-width:400px;margin:28px auto 0;border:1px solid var(--line);border-radius:18px;padding:26px 22px;text-align:center;background:#fff}
@@ -39,33 +39,48 @@ a{color:inherit}
 .btn{width:100%;margin-top:12px;padding:13px 16px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-family:var(--sans);font-size:14px;font-weight:700;cursor:pointer}
 .err{margin-top:10px;font-size:12px;color:var(--red);min-height:18px}
 
-.layout{display:grid;gap:26px}
-@media(min-width:860px){.layout{grid-template-columns:280px 1fr;gap:34px;align-items:start}}
-.side-notice{border:1px solid var(--line);border-radius:14px;padding:18px 16px;background:#fff;font-size:13px;line-height:1.75;color:var(--ink-2)}
-.side-notice h3{margin:0 0 10px;font-family:var(--ko);font-size:13.5px;font-weight:700;letter-spacing:.08em}
-.side-btns{margin-top:12px;display:flex;flex-direction:column;gap:6px}
-.btn-sm{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-family:var(--sans);font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer}
-.btn-sm:hover{border-color:var(--pink);color:var(--pink)}
+/* Editorial 1-column full-width layout */
+.info-strip{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;
+  padding:14px 0;margin:0 0 38px;
+  border-top:1px solid #1E1B1C;border-bottom:1px solid var(--line);
+  font-size:12.5px;color:var(--ink-2);line-height:1.5;
+}
+.info-strip-left{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.info-strip-left b{color:var(--ink)}
+.info-strip-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn-sm{display:inline-flex;align-items:center;justify-content:center;padding:6px 13px;border:1px solid #1E1B1C;border-radius:999px;background:#fff;font-family:var(--sans);font-size:12px;font-weight:600;color:var(--ink);text-decoration:none;cursor:pointer;transition:background .15s ease,color .15s ease}
+.btn-sm:hover{background:#1E1B1C;color:#fff}
 
-.sec-h{margin:0 0 10px;font-family:var(--ko);font-size:14.5px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px}
-.sec-h small{font-family:var(--en);font-size:11px;letter-spacing:.18em;color:var(--sub);text-transform:uppercase;font-weight:600}
+.sec-h{margin:0 0 14px;font-family:"IBM Plex Sans KR",sans-serif;font-size:16px;font-weight:700;color:var(--ink);display:flex;align-items:baseline;gap:8px}
+.sec-h small{font-family:var(--en);font-size:11px;letter-spacing:.2em;color:var(--sub);text-transform:uppercase;font-weight:600}
 
-.board-list{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;margin-bottom:24px}
-.board-row{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;border:0;border-bottom:1px solid var(--line);background:#fff;text-align:left;font-family:var(--sans);font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
-.board-row:last-child{border-bottom:0}
-.board-row:hover{background:#FAFAFA}
-.board-row span.sub{font-size:12px;font-weight:400;color:var(--sub)}
+.board-list{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:44px}
+@media(min-width:680px){.board-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+.board-row{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:18px 20px;border:0;border-bottom:1px solid #1E1B1C;border-radius:0;
+  background:#FAFAFA;text-align:left;font-family:"IBM Plex Sans KR",sans-serif;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;
+  transition:background .16s ease;
+}
+.board-row:hover{background:#F5EFF1}
+.board-row span.sub{font-size:16px;font-weight:400;color:var(--sub)}
 
-.prod-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-@media(min-width:600px){.prod-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.prod-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;text-align:left;padding:0;cursor:pointer;display:flex;flex-direction:column;transition:transform .16s ease,border-color .16s ease}
-.prod-card:hover{border-color:var(--ink);transform:translateY(-2px)}
-.prod-sub{font-size:11px;font-weight:300;color:var(--muted);line-height:1.35;margin-top:2px;letter-spacing:-0.01em}
-.prod-thumb{width:100%;aspect-ratio:16/9;object-fit:cover;background:#F7F7F7;display:block}
-.prod-body{padding:12px 13px 14px}
-.prod-name{font-size:14px;font-weight:700;color:var(--ink)}
+.prod-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}
+@media(min-width:640px){.prod-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 18px}}
+@media(min-width:980px){.prod-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 18px}}
+.prod-card{
+  border:0;border-bottom:1px solid var(--line);border-radius:0;
+  overflow:visible;background:transparent;text-align:left;padding:0 0 14px;cursor:pointer;
+  display:flex;flex-direction:column;transition:border-color .16s ease,transform .16s ease;
+}
+.prod-card:hover{border-color:#1E1B1C;transform:translateY(-2px)}
+.prod-sub{font-size:11.5px;font-weight:400;color:var(--sub);line-height:1.4;margin-top:3px;letter-spacing:-0.01em}
+.prod-thumb{width:100%;aspect-ratio:4/3;object-fit:cover;background:#F7F7F7;display:block;border-radius:0}
+.prod-body{padding:11px 0 0;flex:1;display:flex;flex-direction:column}
+.prod-name{font-size:15px;font-weight:700;color:var(--ink)}
 .prod-meta{margin-top:4px;font-size:12px;color:var(--sub);line-height:1.5}
-.prod-cta{margin-top:8px;font-size:11.5px;font-weight:700;color:var(--pink)}
+.prod-cta{margin-top:auto;padding-top:8px;font-size:11.5px;font-weight:600;color:var(--pink)}
 
 dialog.g-modal{border:0;padding:0;margin:auto;width:min(860px,calc(100vw - 32px));max-height:min(88vh,920px);border-radius:18px;background:#fff;color:var(--ink);box-shadow:0 30px 90px -30px rgba(0,0,0,.35);overflow:hidden}
 dialog.g-modal::backdrop{background:rgba(30,27,28,.55)}
@@ -176,55 +191,52 @@ h1, h2, h3, h4, .brand-ko, .sec-bar, .step-title, .prod-name, .summary-head, .mo
   </div>
 
   <div id="guideWrap" style="display:none;">
-    <div class="layout">
-      <aside class="side-notice">
-        <h3>ଘ NOTICE ⊹˚.⋆</h3>
-        <div><b>상담 가능 시간</b><br>평일 12:00 – 16:00</div>
-        <div style="margin-top:6px;"><b>정기 휴무일</b><br><span class="em-red">수요일 · 주말 · 공휴일 OFF</span></div>
-        <div style="margin-top:8px;font-size:12px;color:var(--sub);">파일 전달 기한이 휴무일과 겹치면 직전 평일 상담 시간에 미리 연락 부탁드려요.</div>
-        <div class="side-btns">
-          <a class="btn-sm" href="https://aubeseohwa.com/faq.html" target="_blank" rel="noopener">자주 묻는 질문 (FAQ)</a>
-          <a class="btn-sm" href="http://pf.kakao.com/_LxoGxiG/chat" target="_blank" rel="noopener">카카오톡 채널 문의</a>
-        </div>
-      </aside>
-
-      <div>
-        <h2 class="sec-h">게시판 <small>Board</small></h2>
-        <div class="board-list">
-          <button type="button" class="board-row" data-modal="delivery">
-            <span>📁 파일 전달 방법</span><span class="sub">›</span>
-          </button>
-          <button type="button" class="board-row" data-modal="revision">
-            <span>✏️ 수정 단계 유의사항</span><span class="sub">›</span>
-          </button>
-        </div>
-
-        <h2 class="sec-h">제품별 가이드라인 <small>Products</small></h2>
-        <div class="prod-grid">
-          <button type="button" class="prod-card" data-modal="premovie">
-            <img class="prod-thumb" src="assets/product-04-premium-no53.jpg?v=2" alt="식전영상">
-            <div class="prod-body"><div class="prod-name">식전영상</div><div class="prod-sub">기본 / 베이직 / 포스터 / 프리미엄</div><div class="prod-cta">자세히 보기 ›</div></div>
-          </button>
-          <button type="button" class="prod-card" data-modal="serenade">
-            <img class="prod-thumb" src="assets/serenade-thumb.jpg" alt="축가영상">
-            <div class="prod-body"><div class="prod-name">축가영상</div><div class="prod-sub">세레나데</div><div class="prod-cta">자세히 보기 ›</div></div>
-          </button>
-          <button type="button" class="prod-card" data-modal="vposter">
-            <img class="prod-thumb" src="assets/product-05-videoposter.jpg?v=2" alt="영상 포스터">
-            <div class="prod-body"><div class="prod-name">영상 포스터</div><div class="prod-cta">자세히 보기 ›</div></div>
-          </button>
-          <button type="button" class="prod-card" data-modal="wposter">
-            <img class="prod-thumb" src="assets/product-wedding-poster-collage.jpg" alt="웨딩 포스터">
-            <div class="prod-body"><div class="prod-name">웨딩 포스터</div><div class="prod-cta">자세히 보기 ›</div></div>
-          </button>
-          <button type="button" class="prod-card" data-modal="thankyou">
-            <img class="prod-thumb" src="assets/product-11-thankyou-collage.jpg" alt="땡큐 카드">
-            <div class="prod-body"><div class="prod-name">땡큐 카드</div><div class="prod-cta">자세히 보기 ›</div></div>
-          </button>
-        </div>
+    <div class="info-strip">
+      <div class="info-strip-left">
+        <span><b>상담 가능</b> 평일 12:00 – 16:00</span>
+        <span><b>정기 휴무</b> <span class="em-red">수요일 · 주말 · 공휴일 OFF</span></span>
+        <span style="font-size:12px;color:var(--sub);">기한이 휴무일과 겹치면 직전 평일 미리 연락 부탁드려요.</span>
+      </div>
+      <div class="info-strip-links">
+        <a class="btn-sm" href="https://aubeseohwa.com/faq.html" target="_blank" rel="noopener">자주 묻는 질문</a>
+        <a class="btn-sm" href="http://pf.kakao.com/_LxoGxiG/chat" target="_blank" rel="noopener">카카오톡 문의</a>
       </div>
     </div>
-    <div class="foot">copyright ⓒ 2024. aubeseohwa. all rights reserved</div>
+
+    <h2 class="sec-h">게시판 <small>Board</small></h2>
+    <div class="board-list">
+      <button type="button" class="board-row" data-modal="delivery">
+        <span>📁 파일 전달 방법</span><span class="sub">›</span>
+      </button>
+      <button type="button" class="board-row" data-modal="revision">
+        <span>✏️ 수정 단계 유의사항</span><span class="sub">›</span>
+      </button>
+    </div>
+
+    <h2 class="sec-h">제품별 가이드라인 <small>Products</small></h2>
+    <div class="prod-grid">
+      <button type="button" class="prod-card" data-modal="premovie">
+        <img class="prod-thumb" src="assets/product-04-premium-no53.jpg?v=2" alt="식전영상">
+        <div class="prod-body"><div class="prod-name">식전영상</div><div class="prod-sub">기본 / 베이직 / 포스터 / 프리미엄</div><div class="prod-cta">자세히 보기 ›</div></div>
+      </button>
+      <button type="button" class="prod-card" data-modal="serenade">
+        <img class="prod-thumb" src="assets/serenade-thumb.jpg" alt="축가영상">
+        <div class="prod-body"><div class="prod-name">축가영상</div><div class="prod-sub">세레나데</div><div class="prod-cta">자세히 보기 ›</div></div>
+      </button>
+      <button type="button" class="prod-card" data-modal="vposter">
+        <img class="prod-thumb" src="assets/product-05-videoposter.jpg?v=2" alt="영상 포스터">
+        <div class="prod-body"><div class="prod-name">영상 포스터</div><div class="prod-sub">오프닝 루프</div><div class="prod-cta">자세히 보기 ›</div></div>
+      </button>
+      <button type="button" class="prod-card" data-modal="wposter">
+        <img class="prod-thumb" src="assets/product-wedding-poster-collage.jpg" alt="웨딩 포스터">
+        <div class="prod-body"><div class="prod-name">웨딩 포스터</div><div class="prod-sub">A2 / 맞춤 사이즈</div><div class="prod-cta">자세히 보기 ›</div></div>
+      </button>
+      <button type="button" class="prod-card" data-modal="thankyou">
+        <img class="prod-thumb" src="assets/product-11-thankyou-collage.jpg" alt="땡큐 카드">
+        <div class="prod-body"><div class="prod-name">땡큐 카드</div><div class="prod-sub">2장 세트 구성</div><div class="prod-cta">자세히 보기 ›</div></div>
+      </button>
+    </div>
+    <div class="foot">copyright ⓒ 2024-2027. aubeseohwa. all rights reserved</div>
   </div>
 </main>
 
