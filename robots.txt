@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /guide.html
+Disallow: /consent.html
+
+Sitemap: https://aubeseohwa.com/sitemap.xml

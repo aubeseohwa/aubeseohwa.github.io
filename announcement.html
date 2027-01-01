@@ -9,7 +9,7 @@
 <meta property="og:title" content="공지 · Announcement | 오브서화 Aube Seohwa">
 <meta property="og:description" content="오브서화(Aube Seohwa) 공지 — 브랜드 소개와 예약 안내·예약 현황, 진행 중인 이벤트 안내.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://aubeseohwa.github.io/assets/og-cover.jpg">
+<meta property="og:image" content="https://aubeseohwa.com/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/logo.png" type="image/png">
@@ -856,15 +856,16 @@ details[open] > summary .post-title{
         var closed = isClosed(d);
         var tooSoon = d < minBookDay;
         var tooFar = key > "2027-06-30";
-        var disabled = closed || tooSoon || tooFar;
+        var urgentClosed = subBizDays(d, 3) < today;
+        var disabled = closed || tooSoon || urgentClosed || tooFar;
         var bookedOut = isBookedOut(key);
         var urgent = !disabled && (bookedOut || prevOpenDay(addDays(d, -14)) < today);
         var cls = "cal-day";
-        if(closed) cls += " is-closed";
+        if(closed || urgentClosed) cls += " is-closed";
         if(urgent) cls += " is-urgent";
         if(key === ymd(today)) cls += " is-today";
         if(selected && key === ymd(selected)) cls += " is-selected";
-        var hName = HOLIDAYS[key] ? " (" + HOLIDAYS[key] + ")" : (d.getDay() === 3 ? " (수요일 휴무)" : (bookedOut ? " (일반 예약 마감 · 긴급 제작 문의)" : (urgent ? " (긴급 제작 문의)" : "")));
+        var hName = HOLIDAYS[key] ? " (" + HOLIDAYS[key] + ")" : (d.getDay() === 3 ? " (수요일 휴무)" : (urgentClosed ? " (긴급 제작 마감 · 가능 여부 카카오톡 채널 문의)" : (bookedOut ? " (일반 예약 마감 · 긴급 제작 문의)" : (urgent ? " (긴급 제작 문의)" : ""))));
         html += '<button class="' + cls + '" type="button" data-date="' + key + '"' + (disabled ? ' disabled' : '') + ' title="' + key + hName + '">' + day + '</button>';
       }
       calGrid.innerHTML = html;
