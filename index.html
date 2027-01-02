@@ -476,8 +476,8 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
     <a class="hero-shop-btn" href="products.html">SHOP</a>
   </div>
   <picture class="hero-photo-pic" aria-hidden="true">
-    <source media="(max-width: 899px)" srcset="assets/hero-editorial-2027-m.jpg?v=20270102m">
-    <img class="hero-photo" src="assets/hero-editorial-2027.png?v=20270102m" width="847" height="914" alt="" draggable="false">
+    <source media="(max-width: 899px)" srcset="assets/hero-editorial-2027-m.jpg?v=20270102o">
+    <img class="hero-photo" src="assets/hero-editorial-2027.png?v=20270102o" width="847" height="914" alt="" draggable="false">
   </picture>
 </section>
 
@@ -685,7 +685,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
   function openHomeModal(id){
     var frame = getFrame();
     if(!frame){ location.href = "products.html?product=" + encodeURIComponent(id); return; }
-    var targetUrl = "products.html?product=" + encodeURIComponent(id) + "&embed=1&v=20261231f";
+    var targetUrl = "products.html?product=" + encodeURIComponent(id) + "&embed=1&v=20270102o";
     try {
       if(frame.contentWindow && frame.contentWindow.location){
         frame.contentWindow.location.replace(targetUrl);

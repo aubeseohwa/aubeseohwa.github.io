@@ -582,7 +582,8 @@ details[open] > summary .post-title{
     <p class="sec-lead" id="calcLead">원하시는 상품을 고르고 1차 편집본 수령 희망일을 선택하면<br>자료 전달 마감 기한을 바로 확인할 수 있어요. <b>여러 상품 동시 구매 시 가장 빠른 마감일</b>을 기준으로 진행됩니다.</p>
     <div class="cal-tabs" id="calKindTabs" role="tablist" aria-label="상품별 마감 기준 선택" style="display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 12px">
       <button type="button" class="cal-tab is-on" data-kind="film" style="padding:7px 14px;border-radius:999px;border:1px solid #792C2E;background:#792C2E;color:#fff;font-family:var(--ko);font-size:12px;font-weight:700;cursor:pointer">식전영상</button>
-      <button type="button" class="cal-tab" data-kind="short" style="padding:7px 14px;border-radius:999px;border:1px solid #792C2E;background:#F4EEEE;color:#792C2E;font-family:var(--ko);font-size:12px;font-weight:700;cursor:pointer">축가영상 · 영상 포스터</button>
+      <button type="button" class="cal-tab" data-kind="serenade" style="padding:7px 14px;border-radius:999px;border:1px solid #792C2E;background:#F4EEEE;color:#792C2E;font-family:var(--ko);font-size:12px;font-weight:700;cursor:pointer">축가영상</button>
+      <button type="button" class="cal-tab" data-kind="videoposter" style="padding:7px 14px;border-radius:999px;border:1px solid #792C2E;background:#F4EEEE;color:#792C2E;font-family:var(--ko);font-size:12px;font-weight:700;cursor:pointer">영상 포스터</button>
       <button type="button" class="cal-tab" data-kind="poster" style="padding:7px 14px;border-radius:999px;border:1px solid #792C2E;background:#F4EEEE;color:#792C2E;font-family:var(--ko);font-size:12px;font-weight:700;cursor:pointer">웨딩 포스터</button>
     </div>
     <div class="calc-card">
@@ -853,7 +854,8 @@ details[open] > summary .post-title{
     if(!calGrid) return;
 
     function modeMeta(m){
-      if(m==="short") return {badge:"• DEADLINE · 축가영상·영상 포스터 기준", name:"축가영상 · 영상 포스터", dur:"평일 5일 이내", urgDays:2, urgFee:"+20,000원", normDays:5, mat:"MR 음원·사진 등", empty:"달력에서 원하시는 <b>축가영상·영상 포스터 1차 편집본 수령 날짜</b>를 눌러 보세요.<br><b>평일 5일 전 오전 9시</b>까지 자료 전달 기한을 계산해 드립니다."};
+      if(m==="serenade") return {badge:"• DEADLINE · 축가영상 기준", name:"축가영상 (Serenade)", dur:"평일 5일 이내 · 영업일 기준", urgDays:2, urgFee:"+20,000원", normDays:5, mat:"MR 음원·사진 등", empty:"달력에서 원하시는 <b>축가영상 1차 편집본 수령 날짜</b>를 눌러 보세요.<br><b>영업일 기준 5일 전 오전 9시</b>까지 자료 전달 기한을 계산해 드립니다."};
+      if(m==="videoposter") return {badge:"• DEADLINE · 영상 포스터 기준", name:"영상 포스터", dur:"평일 5일 이내 · 영업일 기준", urgDays:2, urgFee:"+20,000원", normDays:5, mat:"사진·음원", empty:"달력에서 원하시는 <b>영상 포스터 1차 편집본 수령 날짜</b>를 눌러 보세요.<br><b>영업일 기준 5일 전 오전 9시</b>까지 자료 전달 기한을 계산해 드립니다."};
       if(m==="poster") return {badge:"• DEADLINE · 웨딩 포스터 기준", name:"웨딩 포스터", dur:"평일 3일 이내", urgDays:1, urgFee:"+10,000원", normDays:3, mat:"사진·문구 등", empty:"달력에서 원하시는 <b>웨딩 포스터 수령 날짜</b>를 눌러 보세요.<br><b>평일 3일 전 오전 9시</b>까지 자료 전달 기한을 계산해 드립니다."};
       return {badge:"• DEADLINE · 식전영상 기준", name:"식전영상", dur:"평균 소요 기간 2~3주", urgDays:3, urgFee:"+50,000원", normDays:14, mat:"사진·음원·가사 해석본 등", empty:"달력에서 원하시는 <b>식전영상 1차 편집본 수령 날짜</b>를 눌러 보세요.<br>영업일 기준 <b>2~3주 전 평일 오전 9시</b>까지 자료 전달 기한을 계산해 드립니다."};
     }
