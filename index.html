@@ -32,8 +32,8 @@
   --round:"Baloo 2","Cormorant Garamond",Georgia,serif;
   --hd-h:58px;
   --pad-x:22px;
-  --pink-soft:#FAF2F3; --pink-line:#E8D1D4;
-  --accent-soft:#F6EAEB; --accent:#9A3D47; --accent-line:#DEC2C6;
+  --pink-soft:rgba(189,45,61,0.61); --pink-line:rgba(189,45,61,0.61);
+  --accent-soft:rgba(189,45,61,0.61); --accent:#bd2d3d; --accent-line:rgba(189,45,61,0.61);
   --blue-soft:#F2F9FD; --blue-line:#DCEBF5;
   --mint-soft:#F1FAF6; --mint-line:#D9EEE2;
   --butter-soft:#FFFAEA; --butter-line:#F5E8C2;
@@ -118,7 +118,8 @@ section[id]{scroll-margin-top:calc(var(--hd-h) + 8px)}
 .drawer-link:hover{background:#FAF8F7}
 .drawer-link:active{background:var(--pink-soft)}
 .drawer-link.is-home{background:var(--pink-soft)}
-.drawer-link.is-home .dl-main{color:var(--ink);font-family:var(--ko);letter-spacing:.3em}
+.drawer-link.is-home[aria-current="page"] .dl-main{color:#FFFFFF!important}
+.drawer-link.is-home .dl-main{color:#FFFFFF;font-family:var(--ko);letter-spacing:.3em}
 .dl-txt{display:flex;flex-direction:column;padding:10px 0}
 .dl-main{font-family:var(--ko);font-weight:400;font-size:14.5px;line-height:1.5;letter-spacing:.28em;color:var(--ink)}
 .dl-main{display:inline-flex;align-items:center;gap:7px}.dl-ico{display:inline-block;width:24px;height:14px;object-fit:contain;flex:none}
@@ -136,10 +137,10 @@ button.drawer-group-head{width:100%;padding:0 12px 0 24px;border:0;background:tr
 .drawer.has-expanded .drawer-group.is-current .dl-main,.drawer.has-expanded .drawer-link[aria-current="page"] .dl-main{font-weight:400}
 .drawer.has-expanded .dl-tog[aria-expanded="true"] .dl-main{font-weight:700}
 .dl-tog[aria-expanded="true"] .dl-chev{transform:rotate(90deg);color:var(--ink)}
-.drawer-sub{display:flex;flex-direction:column;padding:2px 24px 12px 32px;gap:2px;background:#FAF8F7}
+.drawer-sub{display:flex;flex-direction:column;padding:2px 24px 12px 32px;gap:2px;background:rgba(189,45,61,0.61)}
 .drawer-sub[hidden]{display:none}
-.drawer-sub a{display:block;padding:7px 0;font-family:var(--ko);font-size:12.5px;line-height:1.5;letter-spacing:.08em;color:var(--sub);transition:color .15s ease}
-.drawer-sub a:hover{color:var(--ink)}
+.drawer-sub a{display:block;padding:7px 0;font-family:var(--ko);font-size:12.5px;line-height:1.5;letter-spacing:.08em;color:#FFFFFF;opacity:.92;transition:opacity .15s ease,color .15s ease}
+.drawer-sub a:hover{color:#FFFFFF;opacity:1;font-weight:700}
 .drawer-foot{margin-top:auto;padding:36px 24px 0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:11px;line-height:1.7;letter-spacing:.03em;color:var(--sub)}
 .drawer-foot .df-handle{font-family:var(--ko);font-weight:700;font-size:13.5px;letter-spacing:.02em;color:var(--accent)}
 .drawer-foot .df-hours{display:flex;flex-direction:column;gap:2px;font-size:11px;line-height:1.7;letter-spacing:.03em;color:var(--sub)}
@@ -245,7 +246,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
   .hero-photo-pic{
     position:relative;top:auto;right:auto;bottom:auto;
     width:100%;height:auto;display:block;
-    max-width:340px;margin:8px auto 0;z-index:0;
+    margin-top:-12px;z-index:0;
   }
   .hero-photo{
     width:100%;height:auto;max-height:360px;
@@ -285,7 +286,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
 .badge{display:inline-block;padding:3px 8px 2px;border:1px solid var(--pink-line);border-radius:999px;background:var(--pink-soft);font-family:var(--en);font-weight:600;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;line-height:1.5;color:var(--ink);white-space:nowrap}
 .badge.new{background:var(--mint-soft);border-color:var(--mint-line)}
 .badge.hot{background:var(--butter-soft);border-color:var(--butter-line)}
-.badge.sale{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent);font-family:var(--ko);font-weight:700;font-size:9.5px;letter-spacing:.02em}
+.badge.sale{background:var(--accent-soft);border-color:var(--accent-line);color:#FFFFFF;font-family:var(--ko);font-weight:700;font-size:9.5px;letter-spacing:.02em}
 .np-body{display:flex;flex-direction:column;flex:1;padding:13px 14px 14px}
 .np-cat{font-size:9.5px;line-height:1.5;letter-spacing:.16em;color:var(--sub)}
 .np-name{margin-top:3px;font-family:var(--ko);font-weight:400;font-size:15.5px;line-height:1.45;letter-spacing:.005em;color:var(--ink)}
@@ -351,7 +352,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
 }
 .page-title .pt-ko{
   display:inline;
-  background:linear-gradient(transparent 58%,#FBE3EA 58%);
+  background:linear-gradient(transparent 58%,rgba(189,45,61,0.61) 58%);
   padding:0 3px;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
 }
@@ -458,7 +459,7 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
   <div class="hero-in">
     <div class="hero-title-wrap" aria-hidden="true">
       <span class="hero-line-top">
-        <img class="hero-star-left" src="assets/hero-flower-star.svg?v=20270102a" width="256" height="256" alt="">
+        <img class="hero-star-left" src="assets/hero-flower-star.svg?v=20270102b" width="256" height="256" alt="">
         <span class="hero-word">AUBE</span>
       </span>
       <span class="hero-line-bot">
@@ -473,8 +474,8 @@ main{flex:1 1 auto;display:flex;flex-direction:column}
     <a class="hero-shop-btn" href="products.html">SHOP</a>
   </div>
   <picture class="hero-photo-pic" aria-hidden="true">
-    <source media="(max-width: 899px)" srcset="assets/hero-editorial-2027-m.jpg?v=20270102a">
-    <img class="hero-photo" src="assets/hero-editorial-2027.png?v=20270102a" width="597" height="933" alt="" draggable="false">
+    <source media="(max-width: 899px)" srcset="assets/hero-editorial-2027-m.jpg?v=20270102b">
+    <img class="hero-photo" src="assets/hero-editorial-2027.png?v=20270102b" width="909" height="925" alt="" draggable="false">
   </picture>
 </section>
 

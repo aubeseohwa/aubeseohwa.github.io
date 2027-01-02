@@ -31,8 +31,8 @@
   --round:"Baloo 2","Cormorant Garamond",Georgia,serif;
   --hd-h:58px;
   --pad-x:22px;
-  --pink-soft:#FAF2F3; --pink-line:#E8D1D4;
-  --accent-soft:#F6EAEB; --accent:#9A3D47; --accent-line:#DEC2C6;
+  --pink-soft:rgba(189,45,61,0.61); --pink-line:rgba(189,45,61,0.61);
+  --accent-soft:rgba(189,45,61,0.61); --accent:#bd2d3d; --accent-line:rgba(189,45,61,0.61);
   --blue-soft:#F2F9FD; --blue-line:#DCEBF5;
   --mint-soft:#F1FAF6; --mint-line:#D9EEE2;
   --butter-soft:#FFFAEA; --butter-line:#F5E8C2;
@@ -120,7 +120,8 @@ section[id],#notice,#process{scroll-margin-top:calc(var(--hd-h) + 8px)}
 .drawer-link:hover{background:#FAF8F7}
 .drawer-link:active{background:var(--pink-soft)}
 .drawer-link.is-home{background:var(--pink-soft)}
-.drawer-link.is-home .dl-main{color:var(--ink);font-family:var(--ko);letter-spacing:.3em}
+.drawer-link.is-home[aria-current="page"] .dl-main{color:#FFFFFF!important}
+.drawer-link.is-home .dl-main{color:#FFFFFF;font-family:var(--ko);letter-spacing:.3em}
 .dl-txt{display:flex;flex-direction:column;padding:10px 0}
 .dl-main{font-family:var(--ko);font-weight:400;font-size:14.5px;line-height:1.5;letter-spacing:.28em;color:var(--ink)}
 .dl-main{display:inline-flex;align-items:center;gap:7px}.dl-ico{display:inline-block;width:24px;height:14px;object-fit:contain;flex:none}
@@ -138,10 +139,10 @@ button.drawer-group-head{width:100%;padding:0 12px 0 24px;border:0;background:tr
 .drawer.has-expanded .drawer-group.is-current .dl-main,.drawer.has-expanded .drawer-link[aria-current="page"] .dl-main{font-weight:400}
 .drawer.has-expanded .dl-tog[aria-expanded="true"] .dl-main{font-weight:700}
 .dl-tog[aria-expanded="true"] .dl-chev{transform:rotate(90deg);color:var(--ink)}
-.drawer-sub{display:flex;flex-direction:column;padding:2px 24px 12px 32px;gap:2px;background:#FAF8F7}
+.drawer-sub{display:flex;flex-direction:column;padding:2px 24px 12px 32px;gap:2px;background:rgba(189,45,61,0.61)}
 .drawer-sub[hidden]{display:none}
-.drawer-sub a{display:block;padding:7px 0;font-family:var(--ko);font-size:12.5px;line-height:1.5;letter-spacing:.08em;color:var(--sub);transition:color .15s ease}
-.drawer-sub a:hover{color:var(--ink)}
+.drawer-sub a{display:block;padding:7px 0;font-family:var(--ko);font-size:12.5px;line-height:1.5;letter-spacing:.08em;color:#FFFFFF;opacity:.92;transition:opacity .15s ease,color .15s ease}
+.drawer-sub a:hover{color:#FFFFFF;opacity:1;font-weight:700}
 .drawer-foot{margin-top:auto;padding:36px 24px 0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:11px;line-height:1.7;letter-spacing:.03em;color:var(--sub)}
 .drawer-foot .df-handle{font-family:var(--ko);font-weight:700;font-size:13.5px;letter-spacing:.02em;color:var(--accent)}
 .drawer-foot .df-hours{display:flex;flex-direction:column;gap:2px;font-size:11px;line-height:1.7;letter-spacing:.03em;color:var(--sub)}
@@ -212,7 +213,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 @media(min-width:900px){.section{padding:118px 0}}
 .sec-head{margin-bottom:38px;max-width:660px}
 .sec-head.center{text-align:center;margin-inline:auto}
-.sec-badge{display:inline-flex;align-items:center;justify-content:center;margin-bottom:0;padding:6px 14px 5px 12px;border:1px solid #F5DCE3;border-radius:999px;background:#FFF3F6;color:var(--ink);font-family:var(--en);font-weight:600;font-size:10.5px;line-height:1.4;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+.sec-badge{display:inline-flex;align-items:center;justify-content:center;margin-bottom:0;padding:6px 14px 5px 12px;border:1px solid rgba(189,45,61,0.61);border-radius:999px;background:rgba(189,45,61,0.61);color:var(--ink);font-family:var(--en);font-weight:600;font-size:10.5px;line-height:1.4;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
 @media(min-width:900px){.sec-badge{padding:7px 17px 6px 15px;font-size:12px}}
 .sec-title{font-family:var(--ko);font-weight:400;font-size:26px;line-height:1.55;letter-spacing:.005em;color:var(--ink)}
 @media(min-width:900px){.sec-title{font-size:36px;line-height:1.5}}
@@ -574,7 +575,7 @@ dialog.modal::backdrop{background:rgba(64,58,62,.5)}
 .cal-res-note{margin-top:10px;font-size:12.5px;line-height:1.65;color:var(--ink-2)}
 .cal-res-warn{
   margin-top:10px;padding:9px 12px;border-radius:8px;
-  background:#fff4f5;border:1px solid #f2cfd6;color:#9d4257;font-size:12.5px;line-height:1.55;
+  background:rgba(189,45,61,0.12);border:1px solid #f2cfd6;color:#9d4257;font-size:12.5px;line-height:1.55;
 }
 @media(max-width:520px){
   .calc-card{padding:18px 14px}
@@ -659,7 +660,7 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
 .ord-steps{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 18px;flex-wrap:nowrap}
 .ord-step{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-family:"IBM Plex Sans KR",sans-serif;font-size:12px;font-weight:600;color:#9A9295;background:#F7F5F6;border:1px solid #EAE6E8;cursor:pointer;white-space:nowrap;transition:all .18s ease}
 .ord-step b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#E4DFE1;color:#736B6E;font-size:11px;font-weight:700}
-.ord-step.is-active{color:#1E1B1C;background:#FFFFFF;border-color:#9A3D47}
+.ord-step.is-active{color:#1E1B1C;background:#FFFFFF;border-color:#bd2d3d}
 .ord-step.is-active b{background:#1E1B1C;color:#FFFFFF}
 .ord-step.is-done{color:#5E575A;background:#FDF8F9;border-color:#F0D6DE}
 .ord-step.is-done b{background:#D97A94;color:#FFFFFF}
@@ -674,7 +675,7 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
 .ord-nav-prev{background:#FFFFFF;color:#353133;border:1px solid #DCD5D8;border-radius:8px;padding:11px 16px;font-family:"IBM Plex Sans KR",sans-serif;font-size:13px;font-weight:600;cursor:pointer}
 .ord-nav-next{background:#1E1B1C;color:#FFFFFF;border:0;border-radius:8px;padding:11px 22px;font-family:"IBM Plex Sans KR",sans-serif;font-size:13px;font-weight:600;cursor:pointer}
 .ord-nav-next:disabled{opacity:.45;cursor:not-allowed}
-.order-card-title{display:inline-block!important;font-size:17px!important;font-weight:700!important;line-height:1.45!important;color:#1E1B1C!important;margin:0 0 8px!important;background:linear-gradient(transparent 56%,#FBE3EA 56%,#FBE3EA 94%,transparent 94%)!important;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 3px!important}
+.order-card-title{display:inline-block!important;font-size:17px!important;font-weight:700!important;line-height:1.45!important;color:#1E1B1C!important;margin:0 0 8px!important;background:linear-gradient(transparent 56%,rgba(189,45,61,0.61) 56%,rgba(189,45,61,0.61) 94%,transparent 94%)!important;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 3px!important}
 .order-card-sub{margin:0 0 14px!important;color:#736B6E!important;font-size:13px!important}
 .order-label{font-family:"Gowun Dodum",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif!important;font-size:12.5px!important;font-weight:400!important;color:#5E575A!important;letter-spacing:-.01em!important}
 .ord-step-err{margin:10px 0 0;font-size:12.5px;color:#B4322B;font-weight:600}
@@ -692,7 +693,7 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
 }
 .page-title .pt-ko{
   display:inline;
-  background:linear-gradient(transparent 58%,#FBE3EA 58%);
+  background:linear-gradient(transparent 58%,rgba(189,45,61,0.61) 58%);
   padding:0 3px;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
 }
@@ -975,7 +976,7 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
     <div class="ord-done-pay">
       <div class="ord-done-amt-lbl" id="ordDoneAmtLbl">입금하실 예약금</div>
       <div class="ord-done-amt" id="ordDoneAmt">100,000원</div>
-      <div class="ord-done-acct">카카오뱅크 3333-31-8109462<br>(예금주: 서화필름)</div>
+      <div class="ord-done-acct">카카오뱅크 3333-31-8109462<br>(예금주: 조수경 - 오브서화)</div>
       <button type="button" class="ord-done-copy" id="ordDoneCopyBtn">계좌번호 복사하기</button>
     </div>
     <p class="ord-done-tip">입금 후 카카오톡 채널에 <b>&lsquo;주문서 제출 및 입금 완료&rsquo;</b>라고 남겨주시면<br>확인 후 파일 정리·전달 <b>가이드라인 링크와 비밀번호</b>를 안내드리겠습니다.<br><span style="display:inline-block;margin-top:4px;font-size:11.5px;color:#8a7f83;">※ 입금 확인은 3~5분 정도 소요될 수 있습니다.</span></p>
