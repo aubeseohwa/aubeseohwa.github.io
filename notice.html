@@ -31,8 +31,8 @@
   --round:"Baloo 2","Cormorant Garamond",Georgia,serif;
   --hd-h:58px;
   --pad-x:22px;
-  --pink-soft:#FFF5F8; --pink-line:#F8E1EA;
-  --accent-soft:#F7E6EA; --accent:#B86B7E; --accent-line:#E8C5D0;
+  --pink-soft:#FAF2F3; --pink-line:#E8D1D4;
+  --accent-soft:#F6EAEB; --accent:#9A3D47; --accent-line:#DEC2C6;
   --blue-soft:#F2F9FD; --blue-line:#DCEBF5;
   --mint-soft:#F1FAF6; --mint-line:#D9EEE2;
   --butter-soft:#FFFAEA; --butter-line:#F5E8C2;
@@ -452,7 +452,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 .footer-links a{display:inline-flex;align-items:center;gap:6px;padding:3px 0;border-bottom:1px solid transparent;color:var(--ink);font-size:11.5px;transition:border-color .2s ease}
 .footer-links a:hover{border-color:var(--ink)}
 .footer-links svg{width:15px;height:15px}
-.footer-copy{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-family:var(--ko);font-weight:400;font-size:clamp(9.5px,2.6vw,11px);line-height:1.6;letter-spacing:.04em;text-transform:uppercase;white-space:normal;word-break:break-word;color:var(--accent)}
+.footer-copy{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);text-align:center;font-family:var(--ko);font-weight:400;font-size:clamp(9.5px,2.6vw,11px);line-height:1.6;letter-spacing:.04em;text-transform:uppercase;white-space:normal;word-break:break-word;color:var(--accent,var(--pink))}
 
 /* ── Product modal ────────────────── */
 dialog.modal{border:0;padding:0;margin:auto;width:min(700px,calc(100vw - 32px));max-height:min(88vh,920px);background:#fff;color:var(--ink);border-radius:24px;box-shadow:0 40px 100px -40px rgba(120,80,95,.45);overflow:hidden}
@@ -600,7 +600,7 @@ details[open] > summary .post-title{
 
 /* ── Unified bold title font (IBM Plex Sans KR) + half-pink underline on page title ── */
 .dl-main{font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif!important;font-weight:600;letter-spacing:.04em!important}
-.dl-tog[aria-expanded="true"] .dl-main,.drawer-link[aria-current="page"] .dl-main,.drawer-group.is-current .dl-main{font-weight:700!important}
+.dl-tog[aria-expanded="true"] .dl-main,.drawer-link[aria-current="page"] .dl-main,.drawer-group.is-current .dl-main{font-weight:700!important;color:var(--accent,var(--pink))!important}
 .page-title{
   font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif!important;
   font-weight:700!important;letter-spacing:-.02em!important;
@@ -611,7 +611,7 @@ details[open] > summary .post-title{
   padding:0 3px;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
 }
-.page-title small{background:none!important;font-weight:500!important}
+.page-title small{background:none!important;font-weight:500!important;color:var(--accent,var(--pink))!important}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&display=swap" rel="stylesheet">
 </head>
