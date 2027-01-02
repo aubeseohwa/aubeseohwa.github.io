@@ -31,8 +31,8 @@
   --round:"Baloo 2","Cormorant Garamond",Georgia,serif;
   --hd-h:58px;
   --pad-x:22px;
-  --pink-soft:rgba(142,27,43,0.61); --pink-line:rgba(142,27,43,0.61);
-  --accent-soft:rgba(142,27,43,0.61); --accent:#8E1B2B; --accent-line:rgba(142,27,43,0.61);
+  --pink-soft:rgba(142,27,43,0.16); --pink-line:rgba(142,27,43,0.16);
+  --accent-soft:rgba(142,27,43,0.16); --accent:#8E1B2B; --accent-line:rgba(142,27,43,0.16);
   --blue-soft:#F2F9FD; --blue-line:#DCEBF5;
   --mint-soft:#F1FAF6; --mint-line:#D9EEE2;
   --butter-soft:#FFFAEA; --butter-line:#F5E8C2;
@@ -119,9 +119,11 @@ section[id],#notice,#process{scroll-margin-top:calc(var(--hd-h) + 8px)}
 }
 .drawer-link:hover{background:#FAF8F7}
 .drawer-link:active{background:var(--pink-soft)}
-.drawer-link.is-home{background:var(--pink-soft)}
-.drawer-link.is-home[aria-current="page"] .dl-main{color:#FFFFFF!important}
-.drawer-link.is-home .dl-main{color:#FFFFFF;font-family:var(--ko);letter-spacing:.3em}
+.drawer-link.is-home{background:#FFFFFF}
+.drawer-link.is-home[aria-current="page"]{background:rgba(142,27,43,0.16)}
+.drawer.has-expanded .drawer-link.is-home,.drawer.has-expanded .drawer-link.is-home[aria-current="page"]{background:#FFFFFF!important}
+.drawer-link.is-home[aria-current="page"] .dl-main{color:var(--ink)!important}
+.drawer-link.is-home .dl-main{color:var(--ink);font-family:var(--ko);letter-spacing:.3em}
 .dl-txt{display:flex;flex-direction:column;padding:10px 0}
 .dl-main{font-family:var(--ko);font-weight:400;font-size:14.5px;line-height:1.5;letter-spacing:.28em;color:var(--ink)}
 .dl-main{display:inline-flex;align-items:center;gap:7px}.dl-ico{display:inline-block;width:24px;height:14px;object-fit:contain;flex:none}
@@ -139,10 +141,10 @@ button.drawer-group-head{width:100%;padding:0 12px 0 24px;border:0;background:tr
 .drawer.has-expanded .drawer-group.is-current .dl-main,.drawer.has-expanded .drawer-link[aria-current="page"] .dl-main{font-weight:400}
 .drawer.has-expanded .dl-tog[aria-expanded="true"] .dl-main{font-weight:700}
 .dl-tog[aria-expanded="true"] .dl-chev{transform:rotate(90deg);color:var(--ink)}
-.drawer-sub{display:flex;flex-direction:column;padding:2px 24px 12px 32px;gap:2px;background:rgba(142,27,43,0.61)}
+.drawer-sub{display:flex;flex-direction:column;padding:2px 24px 12px 32px;gap:2px;background:rgba(142,27,43,0.16)}
 .drawer-sub[hidden]{display:none}
-.drawer-sub a{display:block;padding:7px 0;font-family:var(--ko);font-size:12.5px;line-height:1.5;letter-spacing:.08em;color:#FFFFFF;opacity:.92;transition:opacity .15s ease,color .15s ease}
-.drawer-sub a:hover{color:#FFFFFF;opacity:1;font-weight:700}
+.drawer-sub a{display:block;padding:7px 0;font-family:var(--ko);font-size:12.5px;line-height:1.5;letter-spacing:.08em;color:var(--ink);opacity:.88;transition:opacity .15s ease,color .15s ease}
+.drawer-sub a:hover{color:#8E1B2B;opacity:1;font-weight:700}
 .drawer-foot{margin-top:auto;padding:36px 24px 0;display:flex;flex-direction:column;align-items:flex-start;gap:12px;font-size:11px;line-height:1.7;letter-spacing:.03em;color:var(--sub)}
 .drawer-foot .df-handle{font-family:var(--ko);font-weight:700;font-size:13.5px;letter-spacing:.02em;color:var(--accent)}
 .drawer-foot .df-hours{display:flex;flex-direction:column;gap:2px;font-size:11px;line-height:1.7;letter-spacing:.03em;color:var(--sub)}
@@ -213,7 +215,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 @media(min-width:900px){.section{padding:118px 0}}
 .sec-head{margin-bottom:38px;max-width:660px}
 .sec-head.center{text-align:center;margin-inline:auto}
-.sec-badge{display:inline-flex;align-items:center;justify-content:center;margin-bottom:0;padding:6px 14px 5px 12px;border:1px solid rgba(142,27,43,0.61);border-radius:999px;background:rgba(142,27,43,0.61);color:var(--ink);font-family:var(--en);font-weight:600;font-size:10.5px;line-height:1.4;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+.sec-badge{display:inline-flex;align-items:center;justify-content:center;margin-bottom:0;padding:6px 14px 5px 12px;border:1px solid #8E1B2B;border-radius:999px;background:#FFFFFF;color:var(--ink);font-family:var(--en);font-weight:600;font-size:10.5px;line-height:1.4;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
 @media(min-width:900px){.sec-badge{padding:7px 17px 6px 15px;font-size:12px}}
 .sec-title{font-family:var(--ko);font-weight:400;font-size:26px;line-height:1.55;letter-spacing:.005em;color:var(--ink)}
 @media(min-width:900px){.sec-title{font-size:36px;line-height:1.5}}
@@ -675,7 +677,7 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
 .ord-nav-prev{background:#FFFFFF;color:#353133;border:1px solid #DCD5D8;border-radius:8px;padding:11px 16px;font-family:"IBM Plex Sans KR",sans-serif;font-size:13px;font-weight:600;cursor:pointer}
 .ord-nav-next{background:#1E1B1C;color:#FFFFFF;border:0;border-radius:8px;padding:11px 22px;font-family:"IBM Plex Sans KR",sans-serif;font-size:13px;font-weight:600;cursor:pointer}
 .ord-nav-next:disabled{opacity:.45;cursor:not-allowed}
-.order-card-title{display:inline-block!important;font-size:17px!important;font-weight:700!important;line-height:1.45!important;color:#1E1B1C!important;margin:0 0 8px!important;background:linear-gradient(transparent 56%,rgba(142,27,43,0.61) 56%,rgba(142,27,43,0.61) 94%,transparent 94%)!important;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 3px!important}
+.order-card-title{display:inline-block!important;font-size:17px!important;font-weight:700!important;line-height:1.45!important;color:#1E1B1C!important;margin:0 0 8px!important;background:linear-gradient(transparent 56%,rgba(142,27,43,0.16) 56%,rgba(142,27,43,0.16) 94%,transparent 94%)!important;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 3px!important}
 .order-card-sub{margin:0 0 14px!important;color:#736B6E!important;font-size:13px!important}
 .order-label{font-family:"Gowun Dodum",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif!important;font-size:12.5px!important;font-weight:400!important;color:#5E575A!important;letter-spacing:-.01em!important}
 .ord-step-err{margin:10px 0 0;font-size:12.5px;color:#B4322B;font-weight:600}
@@ -693,7 +695,7 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
 }
 .page-title .pt-ko{
   display:inline;
-  background:linear-gradient(transparent 58%,rgba(142,27,43,0.61) 58%);
+  background:linear-gradient(transparent 58%,rgba(142,27,43,0.16) 58%);
   padding:0 3px;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
 }
@@ -999,7 +1001,7 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
     (function(){var t=Date.now(),s=t>=Date.parse("2027-01-01T00:00:00+09:00")&&t<=Date.parse("2027-01-31T23:59:59+09:00"),b=s?39000:55000,tg=s?" (출시 특가)":"";return { id:"cheering-video", name:"축가영상 (Serenade)", res:true, opts:[{label:"기본"+tg,price:b,origPrice:55000,deposit:30000},{label:"기본 + CD 케이스·배경 이미지 변경"+tg,price:b+10000,origPrice:65000,deposit:30000}] };})(),
     { id:"video-poster", name:"영상 포스터", res:true, opts:[{label:"기본",price:30000,deposit:20000}] },
     { id:"wedding-poster", name:"웨딩 포스터", res:false, opts:[{label:"메인 단품",price:20000,deposit:10000},{label:"메인+단색",price:25000,deposit:10000},{label:"메인+메인",price:30000,deposit:10000},{label:"메인+메인+단색",price:35000,deposit:10000}] },
-    { id:"thankyou-card", name:"땡큐 카드", res:false, opts:[{label:"기본",price:7000,deposit:0}] },
+    { id:"thankyou-card", name:"땡큐 카드", res:false, opts:[{label:"기본",price:7000,deposit:7000}] },
     { id:"composite-work", name:"합성 작업", res:false, opts:[{label:"1단계 (상담 확정)",price:5000,deposit:0},{label:"2단계 (상담 확정)",price:10000,deposit:0},{label:"3단계 (상담 확정)",price:30000,deposit:0}] }
   ];
   var RES_OPTS = [{label:"기본 해상도 (1920×1080)",add:0},{label:"그 외 해상도 (+20,000원)",add:20000}];
@@ -1066,6 +1068,7 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
     var thankyouDisc=(hasFilm&&hasThankyou)?2000:0;
     var discount=itemDisc+posterDisc+serenadeDisc+videoPosterDisc+thankyouDisc;
     var total=Math.max(0, origTotal-discount);
+    deposit=Math.min(deposit, total);
     var balance=Math.max(0, total-deposit);
     return {origTotal:origTotal, itemDiscs:itemDiscs, posterDisc:posterDisc, serenadeDisc:serenadeDisc, videoPosterDisc:videoPosterDisc, thankyouDisc:thankyouDisc, discount:discount, total:total, deposit:deposit, balance:balance};
   }
@@ -1862,10 +1865,40 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
   if(p2) p2.addEventListener("click", function(){ goStep(1); });
   var mc = document.getElementById("ordMiniCartEdit");
   if(mc) mc.addEventListener("click", function(){ goStep(1); });
+  function validateOrdStep2(){
+    var e2 = document.getElementById("ordStep2Err");
+    function fail(msg, el){
+      if(e2){ e2.textContent = msg; e2.hidden = false; }
+      if(el && typeof el.focus === "function"){ el.focus(); el.scrollIntoView({ behavior:"smooth", block:"center" }); }
+      return false;
+    }
+    var gEl = document.getElementById("ordGroom"), bEl = document.getElementById("ordBride");
+    var wEl = document.getElementById("ordWedDate"), dEl = document.getElementById("ordWishDate");
+    var depEl = document.getElementById("ordDepositor"), cEl = document.getElementById("ordCash"), cNone = document.getElementById("ordCashNone");
+    var items = [];
+    try { items = JSON.parse(localStorage.getItem("aube_estimate_cart_v1") || "[]"); } catch(e){}
+    var onlyComp = items.length > 0 && items.every(function(it){ return it.id === "composite-work"; });
+    if(gEl && !gEl.value.trim()) return fail(onlyComp ? "고객님 성함을 입력해 주세요." : "신랑님 성함을 입력해 주세요.", gEl);
+    if(!onlyComp && bEl && !bEl.value.trim()) return fail("신부님 성함을 입력해 주세요.", bEl);
+    if(!onlyComp && wEl && !wEl.value.trim()) return fail("예식일을 입력해 주세요. (예: 271217)", wEl);
+    if(dEl && !dEl.value.trim()) return fail(onlyComp ? "수령 희망일을 입력해 주세요." : "1차 편집본 수령 희망일을 입력해 주세요.", dEl);
+    if(depEl && !depEl.value.trim()) return fail("입금자명을 입력해 주세요.", depEl);
+    if(cEl && cNone && !cNone.checked && !cEl.value.trim()) return fail("현금영수증 발급 번호를 입력하거나 ‘미신청’을 체크해 주세요.", cEl);
+    // Check visible required per-item fields (song, venue)
+    var pBoxes = document.querySelectorAll("#ordPerItemBoxes .ord-pi-box");
+    for(var i = 0; i < pBoxes.length; i++){
+      var box = pBoxes[i];
+      var sInp = box.querySelector("[data-pi-song]");
+      if(sInp && !sInp.value.trim()) return fail((i+1) + "번 상품의 음원(가수 - 곡명)을 입력해 주세요.", sInp);
+      var vInp = box.querySelector("[data-pi-venue]");
+      if(vInp && !vInp.value.trim()) return fail((i+1) + "번 상품의 예식장 영문 이름을 입력해 주세요.", vInp);
+    }
+    if(e2) e2.hidden = true;
+    return true;
+  }
   var n2 = document.getElementById("ordNext2Btn");
   if(n2) n2.addEventListener("click", function(){
-    var e2 = document.getElementById("ordStep2Err");
-    if(e2) e2.hidden = true;
+    if(!validateOrdStep2()) return;
     goStep(3);
   });
   var p3 = document.getElementById("ordPrev3Btn");
@@ -1877,6 +1910,10 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
         var e1 = document.getElementById("ordStep1Err");
         if(e1){ e1.textContent = "먼저 상품을 1개 이상 선택하거나 추가해 주세요."; e1.hidden = false; }
         goStep(1);
+        return;
+      }
+      if(target === 3 && !validateOrdStep2()){
+        goStep(2);
         return;
       }
       goStep(target);
