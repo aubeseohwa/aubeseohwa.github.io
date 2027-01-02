@@ -29,8 +29,8 @@
   --ko:"Gowun Batang","Apple SD Gothic Neo","Malgun Gothic",serif;
   --hd-h:58px;
   --pad-x:22px;
-  --pink-soft:rgba(189,45,61,0.61);
-  --accent-soft:rgba(189,45,61,0.61); --accent:#bd2d3d; --accent-line:rgba(189,45,61,0.61);
+  --pink-soft:rgba(142,27,43,0.61);
+  --accent-soft:rgba(142,27,43,0.61); --accent:#8E1B2B; --accent-line:rgba(142,27,43,0.61);
   --olive:#A8B392;
   --olive-soft:#B9C0AB;
 }
@@ -127,7 +127,7 @@ button.drawer-group-head{width:100%;padding:0 12px 0 24px;border:0;background:tr
 .drawer.has-expanded .drawer-group.is-current .dl-main,.drawer.has-expanded .drawer-link[aria-current="page"] .dl-main{font-weight:400}
 .drawer.has-expanded .dl-tog[aria-expanded="true"] .dl-main{font-weight:700}
 .dl-tog[aria-expanded="true"] .dl-chev{transform:rotate(90deg);color:var(--ink)}
-.drawer-sub{display:flex;flex-direction:column;padding:2px 24px 12px 32px;gap:2px;background:rgba(189,45,61,0.61)}
+.drawer-sub{display:flex;flex-direction:column;padding:2px 24px 12px 32px;gap:2px;background:rgba(142,27,43,0.61)}
 .drawer-sub[hidden]{display:none}
 .drawer-sub a{display:block;padding:7px 0;font-family:var(--ko);font-size:12.5px;line-height:1.5;letter-spacing:.08em;color:#FFFFFF;opacity:.92;transition:opacity .15s ease,color .15s ease}
 .drawer-sub a:hover{color:#FFFFFF;opacity:1;font-weight:700}
@@ -168,7 +168,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 }
 .sec-badge{
   display:inline-flex;align-items:center;justify-content:center;
-  padding:6px 14px 5px 12px;border:1px solid rgba(189,45,61,0.61);border-radius:999px;background:rgba(189,45,61,0.61);
+  padding:6px 14px 5px 12px;border:1px solid rgba(142,27,43,0.61);border-radius:999px;background:rgba(142,27,43,0.61);
   color:var(--ink);white-space:nowrap;
 }
 @media(min-width:900px){
@@ -378,7 +378,7 @@ html.drawer-open,html.drawer-open body{overflow:hidden}
 .cal-res-note{margin-top:10px;font-size:12.5px;line-height:1.65;color:var(--ink-2)}
 .cal-res-warn{
   margin-top:10px;padding:9px 12px;border-radius:8px;
-  background:rgba(189,45,61,0.12);border:1px solid #f2cfd6;color:#9d4257;font-size:12.5px;line-height:1.55;
+  background:rgba(142,27,43,0.10);border:1px solid #f2cfd6;color:#9d4257;font-size:12.5px;line-height:1.55;
 }
 @media(max-width:520px){
   .calc-card{padding:18px 14px}
@@ -402,7 +402,7 @@ details[open] > summary .post-title{
 }
 .post-item[open] > summary .hl-txt{
   display:inline;
-  background:linear-gradient(transparent 56%,rgba(189,45,61,0.61) 56%,rgba(189,45,61,0.61) 94%,transparent 94%);
+  background:linear-gradient(transparent 56%,rgba(142,27,43,0.61) 56%,rgba(142,27,43,0.61) 94%,transparent 94%);
   -webkit-box-decoration-break:clone;
   box-decoration-break:clone;
   padding:0 3px;
@@ -411,14 +411,14 @@ details[open] > summary .post-title{
 
 /* ── Unified bold title font (IBM Plex Sans KR) + half-pink underline on page title ── */
 .dl-main{font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif!important;font-weight:600;letter-spacing:.04em!important}
-.dl-tog[aria-expanded="true"] .dl-main,.drawer-link[aria-current="page"] .dl-main,.drawer-group.is-current .dl-main{font-weight:700!important;color:var(--accent,var(--pink))!important}
+.dl-tog[aria-expanded="true"] .dl-main,.drawer-link[aria-current="page"] .dl-main,.drawer-group.is-current .dl-main{font-weight:700!important;color:var(--ink)!important}
 .page-title{
   font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif!important;
   font-weight:700!important;letter-spacing:-.02em!important;
 }
 .page-title .pt-ko{
   display:inline;
-  background:linear-gradient(transparent 58%,rgba(189,45,61,0.61) 58%);
+  background:linear-gradient(transparent 58%,rgba(142,27,43,0.61) 58%);
   padding:0 3px;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
 }

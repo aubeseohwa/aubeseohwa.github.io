@@ -31,8 +31,8 @@
   --round:"Baloo 2","Cormorant Garamond",Georgia,serif;
   --hd-h:58px;
   --pad-x:22px;
-  --pink-soft:rgba(189,45,61,0.61); --pink-line:rgba(189,45,61,0.61);
-  --accent-soft:rgba(189,45,61,0.61); --accent:#bd2d3d; --accent-line:rgba(189,45,61,0.61);
+  --pink-soft:rgba(142,27,43,0.61); --pink-line:rgba(142,27,43,0.61);
+  --accent-soft:rgba(142,27,43,0.61); --accent:#8E1B2B; --accent-line:rgba(142,27,43,0.61);
   --blue-soft:#F2F9FD; --blue-line:#DCEBF5;
   --mint-soft:#F1FAF6; --mint-line:#D9EEE2;
   --butter-soft:#FFFAEA; --butter-line:#F5E8C2;
@@ -139,7 +139,7 @@ button.drawer-group-head{width:100%;padding:0 12px 0 24px;border:0;background:tr
 .drawer.has-expanded .drawer-group.is-current .dl-main,.drawer.has-expanded .drawer-link[aria-current="page"] .dl-main{font-weight:400}
 .drawer.has-expanded .dl-tog[aria-expanded="true"] .dl-main{font-weight:700}
 .dl-tog[aria-expanded="true"] .dl-chev{transform:rotate(90deg);color:var(--ink)}
-.drawer-sub{display:flex;flex-direction:column;padding:2px 24px 12px 32px;gap:2px;background:rgba(189,45,61,0.61)}
+.drawer-sub{display:flex;flex-direction:column;padding:2px 24px 12px 32px;gap:2px;background:rgba(142,27,43,0.61)}
 .drawer-sub[hidden]{display:none}
 .drawer-sub a{display:block;padding:7px 0;font-family:var(--ko);font-size:12.5px;line-height:1.5;letter-spacing:.08em;color:#FFFFFF;opacity:.92;transition:opacity .15s ease,color .15s ease}
 .drawer-sub a:hover{color:#FFFFFF;opacity:1;font-weight:700}
@@ -583,7 +583,7 @@ br.m-br-m{display:none}
   br.m-br-m{display:inline}
 }
 /* 디자인 카피 · 무단 도용 금지 경고 */
-.m-craft-warn{margin-top:10px;padding:12px 14px 13px;border:1px solid var(--accent-line);border-left:3px solid var(--accent);border-radius:12px;background:rgba(189,45,61,0.61);word-break:keep-all}
+.m-craft-warn{margin-top:10px;padding:12px 14px 13px;border:1px solid var(--accent-line);border-left:3px solid var(--accent);border-radius:12px;background:rgba(142,27,43,0.61);word-break:keep-all}
 .m-craft-warn.is-standalone{margin-top:24px}
 .m-craft-warn-title{display:flex;align-items:center;gap:6px;margin:0 0 5px;font-family:var(--ko);font-weight:700;font-size:12.5px;line-height:1.5;letter-spacing:.02em;color:var(--accent);word-break:keep-all}
 .m-craft-warn-title::before{content:"!";flex:none;display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--en);font-weight:700;font-size:12px;line-height:1}
@@ -939,7 +939,7 @@ br.m-br-m{display:none}
 .cal-res-row strong{color:var(--ink);font-weight:600;text-align:right}
 .cal-res-row strong.accent{color:var(--accent)}
 .cal-res-note{margin-top:9px;font-size:12px;line-height:1.65;color:var(--ink-2)}
-.cal-res-warn{margin-bottom:10px;padding:9px 12px;border-radius:8px;background:rgba(189,45,61,0.12);border:1px solid #f2cfd6;color:#9d4257;font-size:12px;line-height:1.55}
+.cal-res-warn{margin-bottom:10px;padding:9px 12px;border-radius:8px;background:rgba(142,27,43,0.10);border:1px solid #f2cfd6;color:#9d4257;font-size:12px;line-height:1.55}
 @media(max-width:520px){
   .cal-res-row{flex-direction:column;gap:2px}
   .cal-res-row strong{text-align:left}
@@ -947,14 +947,14 @@ br.m-br-m{display:none}
 
 /* ── Unified bold title font (IBM Plex Sans KR) + half-pink underline on page title ── */
 .dl-main{font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif!important;font-weight:600;letter-spacing:.04em!important}
-.dl-tog[aria-expanded="true"] .dl-main,.drawer-link[aria-current="page"] .dl-main,.drawer-group.is-current .dl-main{font-weight:700!important;color:var(--accent,var(--pink))!important}
+.dl-tog[aria-expanded="true"] .dl-main,.drawer-link[aria-current="page"] .dl-main,.drawer-group.is-current .dl-main{font-weight:700!important;color:var(--ink)!important}
 .page-title{
   font-family:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif!important;
   font-weight:700!important;letter-spacing:-.02em!important;
 }
 .page-title .pt-ko{
   display:inline;
-  background:linear-gradient(transparent 58%,rgba(189,45,61,0.61) 58%);
+  background:linear-gradient(transparent 58%,rgba(142,27,43,0.61) 58%);
   padding:0 3px;
   -webkit-box-decoration-break:clone;box-decoration-break:clone;
 }
@@ -1650,7 +1650,7 @@ br.m-br-m{display:none}
     },
     {
       id:"video-poster", cat:"Wedding", name:"영상 포스터", badges:[{t:"HOT",c:"hot"}],
-      price:"₩30,000", deposit:"₩10,000",
+      price:"₩30,000", deposit:"₩20,000",
       composition:"MP4 (최종본 파일 1개)", img:"assets/product-05-videoposter.jpg?v=2",
       summary:"식전영상 ‘포스터’ 오프닝을 단독으로 담은 영상으로,\n단 1장의 사진이 음원에 맞춰 반복 연출됩니다.",
       desc:"식전영상 ‘포스터’ 디자인이 많은 사랑을 받으면서,\n해당 오프닝 장면만 단독으로 제작하고 싶으신 분들을 위해 준비한 상품입니다.\n\n음원이 재생되는 동안 ‘포스터’ 오프닝 장면이 반복 연출되고,\n단 1장의 사진 위로 파티클 효과가 더해져 화면이 더 생생하게 살아납니다.\n\n디자인 요소의 선이 얇은 편이라 배경이 복잡한 사진(나뭇잎 등)은\n디자인 요소가 잘 보이지 않을 수 있어 권장드리지 않습니다.\n사용하고 싶은 사진이 제작 가능한지 궁금하시다면,\n카카오톡 채팅방에 사진을 먼저 보내주시면 확인 후 안내해 드립니다.",
