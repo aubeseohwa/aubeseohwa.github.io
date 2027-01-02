@@ -1052,8 +1052,13 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
   function calcTotals(items){
     var origTotal=0, subtotal=0, deposit=0, itemDisc=0, itemDiscs=[];
     var hasFilm=false, hasPoster=false, hasSerenade=false, hasVideoPoster=false, hasThankyou=false;
-    items.forEach(function(it){
+    items.forEach(function(it, idx){
       var base=stripItemRes(it); var p=base.price, op=base.origPrice;
+      if(it.id==="video-poster"){
+        var stVp = itemOptsState[itemKey(it, idx)] || {};
+        var vpAdd = (Math.max(0, Number(stVp.vpExtraImg||0)) + Math.max(0, Number(stVp.vpExtraSong||0))) * 5000;
+        p += vpAdd; op += vpAdd;
+      }
       origTotal+=op; subtotal+=p; deposit+=Number(it.deposit||0);
       if(op>p){ itemDisc+=(op-p); itemDiscs.push({name:it.name, amount:(op-p)}); }
       if(it.id.indexOf("prewedding-film-")===0||it.id==="premium-film") hasFilm=true;
@@ -1259,6 +1264,12 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
           +(wv==="그 외 사이즈"?'<input type="text" class="order-inp pi-wp-custom" data-k="'+esc(k)+'" style="margin-top:6px" value="'+esc(st.wpCustom||"")+'" placeholder="예: A3, 40×60cm">':'')
           +'</div>';
       }
+      if(it.id==="video-poster"){
+        var ei = Math.max(0, Number(st.vpExtraImg||0));
+        var es = Math.max(0, Number(st.vpExtraSong||0));
+        fields+='<div class="order-field"><label class="order-label">추가 이미지 (기본 1장 · 1장당 +5,000원)</label><input type="number" min="0" max="20" class="order-inp pi-vp-img" data-k="'+esc(k)+'" value="'+ei+'" inputmode="numeric"></div>';
+        fields+='<div class="order-field"><label class="order-label">추가 음원 (기본 1곡 · 1곡당 +5,000원)</label><input type="number" min="0" max="20" class="order-inp pi-vp-song" data-k="'+esc(k)+'" value="'+es+'" inputmode="numeric"></div>';
+      }
       if(it.id==="composite-work"){
         fields+='<div class="order-field"><label class="order-label">희망 사이즈 (px)</label><input type="text" class="order-inp pi-comp" data-k="'+esc(k)+'" value="'+esc(st.compSize||"")+'" placeholder="예: 1920*1080 / 원본 비율"></div>';
       }
@@ -1279,6 +1290,8 @@ h1, h2, h3, h4, .page-title, .order-card-title, .ord-prod-box-title, .order-sum-
         else if(el.classList.contains("pi-res-custom")) itemOptsState[k].resCustom=el.value;
         else if(el.classList.contains("pi-wp")){ itemOptsState[k].wpSize=el.value; renderPerItemBoxes(loadCart()); }
         else if(el.classList.contains("pi-wp-custom")) itemOptsState[k].wpCustom=el.value;
+        else if(el.classList.contains("pi-vp-img")){ itemOptsState[k].vpExtraImg=Math.max(0, parseInt(el.value,10)||0); renderOrder(); }
+        else if(el.classList.contains("pi-vp-song")){ itemOptsState[k].vpExtraSong=Math.max(0, parseInt(el.value,10)||0); renderOrder(); }
         else if(el.classList.contains("pi-comp")) itemOptsState[k].compSize=el.value;
       });
     });
