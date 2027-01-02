@@ -2468,11 +2468,13 @@ br.m-br-m{display:none}
       var h = "";
       for(var i = 0; i < firstDow; i++) h += '<button class="cal-day is-empty" type="button" disabled tabindex="-1" aria-hidden="true"></button>';
       for(var day = 1; day <= lastDate; day++){
-        var d = new Date(viewY, viewM, day), key = ymd(d), closed = isClosed(d), disabled = closed || (d < minBookDay) || (key > "2027-06-30");
+        var d = new Date(viewY, viewM, day), key = ymd(d), closed = isClosed(d);
         var isComp = (calKind === "composite");
+        var urgentClosed = isComp ? (subBizDays(d, 1) < today) : (isShort ? (subBizDays(d, 2) < today) : (subBizDays(d, 3) < today));
+        var disabled = closed || (d < minBookDay) || urgentClosed || (key > "2027-06-30");
         var bookedOut = isComp ? false : isBookedOut(key);
         var urgent = !noUrgentMark && !disabled && (bookedOut || (isComp ? (subBizDays(d, 3) < today) : (isShort ? (subBizDays(d, 5) < today) : (prevOpenDay(addDays(d, -14)) < today))));
-        var cls = "cal-day" + (closed ? " is-closed" : "") + (urgent ? " is-urgent" : "") + (key === ymd(today) ? " is-today" : "") + (selected && key === ymd(selected) ? " is-selected" : "");
+        var cls = "cal-day" + ((closed || urgentClosed) ? " is-closed" : "") + (urgent ? " is-urgent" : "") + (key === ymd(today) ? " is-today" : "") + (selected && key === ymd(selected) ? " is-selected" : "");
         var hName = HOLIDAYS[key] ? " (" + HOLIDAYS[key] + ")" : (d.getDay() === 3 ? " (수요일 휴무)" : (urgent ? (bookedOut ? " (일반 예약 마감 · 긴급 제작 문의)" : " (긴급 제작 문의)") : ""));
         h += '<button class="' + cls + '" type="button" data-date="' + key + '"' + (disabled ? ' disabled' : '') + ' title="' + key + hName + '">' + day + '</button>';
       }
